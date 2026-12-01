@@ -51,7 +51,7 @@ class BudgetStateCalculator @Inject constructor() {
         leftoverChoices: Map<LocalDate, LeftoverChoice> = emptyMap(),
     ): BudgetState = computeBudgetState(
         settings = if (settings.period == BudgetPeriod.OPEN) {
-            settings.rollOpenHorizon(currentDate).copy(splitMode = BudgetSplitMode.DYNAMIC)
+            settings.rollOpenHorizon(currentDate).copy(splitMode = settings.effectiveSplitMode)
         } else {
             settings
         },
@@ -192,7 +192,8 @@ class BudgetStateCalculator @Inject constructor() {
                 .subtract(totalDecreasesInPeriod)
                 .subtract(totalExpensesInPeriod)
         } else if (settings.splitMode == BudgetSplitMode.DYNAMIC) {
-            originalDailyBudget.add(carryForFirstDay).add(incomeToday).subtract(spentToday)
+            val incomeLandingToday = if (settings.period == BudgetPeriod.OPEN) BigDecimal.ZERO else incomeToday
+            originalDailyBudget.add(carryForFirstDay).add(incomeLandingToday).subtract(spentToday)
                 .min(remainingBudget.setScale(2, RoundingMode.HALF_UP))
         } else {
             originalDailyBudget.add(carryForFirstDay).add(incomeToday).subtract(spentToday)

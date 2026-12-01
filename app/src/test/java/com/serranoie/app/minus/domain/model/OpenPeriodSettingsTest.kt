@@ -142,4 +142,18 @@ class OpenPeriodSettingsTest {
         assertThat(finishedLongAgo.archiveEndDate).isEqualTo(LocalDate.of(2020, 6, 19))
         assertThat(fixed.archiveEndDate).isEqualTo(LocalDate.of(2099, 6, 7))
     }
+
+    @Test
+    fun `open periods always split dynamically, fixed periods keep the saved split`() {
+        val open = open(LocalDate.of(2099, 6, 1), LocalDate.of(2099, 6, 10)).copy(splitMode = BudgetSplitMode.STATIC)
+        val fixed = BudgetSettings(
+            totalBudget = BigDecimal("1000"),
+            period = BudgetPeriod.MONTHLY,
+            startDate = LocalDate.of(2099, 6, 1),
+            splitMode = BudgetSplitMode.STATIC,
+        )
+
+        assertThat(open.effectiveSplitMode).isEqualTo(BudgetSplitMode.DYNAMIC)
+        assertThat(fixed.effectiveSplitMode).isEqualTo(BudgetSplitMode.STATIC)
+    }
 }

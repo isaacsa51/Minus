@@ -193,6 +193,8 @@ data class BudgetSettings(
     val isArchived: Boolean = false,
 ) {
     val archiveEndDate: LocalDate get() = endDate ?: getPeriodEndDate()
+    val effectiveSplitMode: BudgetSplitMode
+        get() = if (period == BudgetPeriod.OPEN) BudgetSplitMode.DYNAMIC else splitMode
 
     fun getDaysForPeriod(): Int {
         return when (period) {

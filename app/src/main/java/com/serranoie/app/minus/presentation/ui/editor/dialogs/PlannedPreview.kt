@@ -29,7 +29,7 @@ fun plannedPreview(
 ): PlannedPreview? {
     if (settings == null || state == null || amount == null) return null
     if (day.isAfter(settings.getPeriodEndDate())) return PlannedPreview.OtherPeriod(day)
-    if (settings.splitMode == BudgetSplitMode.DYNAMIC && state.daysRemaining > 0) {
+    if (settings.effectiveSplitMode == BudgetSplitMode.DYNAMIC && state.daysRemaining > 0) {
         val held = amount.divide(BigDecimal(state.daysRemaining), 2, RoundingMode.HALF_UP)
         return PlannedPreview.Daily(state.dailyBudget, state.dailyBudget.subtract(held))
     }
