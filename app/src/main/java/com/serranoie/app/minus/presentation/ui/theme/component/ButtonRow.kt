@@ -1,5 +1,6 @@
 package com.serranoie.app.minus.presentation.ui.theme.component
 
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,11 +32,13 @@ fun ButtonRow(
     description: String? = null,
     icon: ImageVector? = null,
     position: PaddedListItemPosition = PaddedListItemPosition.Single,
+    shape: Shape? = null,
     endContent: @Composable (() -> Unit)? = null,
 ) {
     CustomPaddedListItem(
         onClick = onClick,
         position = position,
+        customShape = shape,
         modifier = modifier,
         background = MaterialTheme.colorScheme.surfaceContainer,
         contentColor = MaterialTheme.colorScheme.onSurface,

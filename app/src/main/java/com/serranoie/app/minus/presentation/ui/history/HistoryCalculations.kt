@@ -1,10 +1,12 @@
 package com.serranoie.app.minus.presentation.ui.history
 
+import com.serranoie.app.minus.presentation.ui.theme.component.budget.splitIncomeAndExpenses
 import com.serranoie.app.minus.domain.model.PaidRecurrentOccurrence
 import com.serranoie.app.minus.domain.model.RecurrentFrequency
 import com.serranoie.app.minus.domain.model.Transaction
 import com.serranoie.app.minus.domain.time.CalendarSystem
 import com.serranoie.app.minus.presentation.ui.theme.component.expense.UpcomingRecurrentItem
+import java.math.BigDecimal
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -266,3 +268,34 @@ internal fun splitRecurringAndOneTime(
 
     return Triple(paidCharges, upcomingCharges, oneTimeSpends)
 }
+
+data class MonthTotals(val income: BigDecimal, val spent: BigDecimal) {
+    val net: BigDecimal get() = income - spent
+    val incomeShare: Float
+        get() = (income + spent).takeIf { it.signum() > 0 }?.let { income.toFloat() / it.toFloat() } ?: 0f
+}
+
+internal fun openCardSince(startDate: LocalDate, today: LocalDate, calendar: CalendarSystem): LocalDate =
+    maxOf(startDate, calendar.firstDayOfMonth(today))
+
+internal fun splitOpenPeriodByMonth(
+    transactions: List<Transaction>,
+    today: LocalDate,
+    calendar: CalendarSystem,
+): Pair<List<Transaction>, List<Transaction>> {
+    val monthStart = calendar.firstDayOfMonth(today)
+    return transactions.partition { transaction ->
+        transaction.date?.toLocalDate()?.isBefore(monthStart) != true
+    }
+}
+
+internal fun monthTotals(
+    transactions: List<Transaction>,
+    calendar: CalendarSystem,
+): Map<LocalDate, MonthTotals> = transactions
+    .mapNotNull { transaction -> transaction.date?.let { calendar.firstDayOfMonth(it.toLocalDate()) to transaction } }
+    .groupBy({ it.first }, { it.second })
+    .toSortedMap(compareByDescending { it })
+    .mapValues { (_, monthTransactions) ->
+        splitIncomeAndExpenses(monthTransactions).let { MonthTotals(income = it.totalIncome, spent = it.totalExpenses) }
+    }
