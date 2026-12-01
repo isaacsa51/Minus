@@ -770,4 +770,21 @@ class BudgetStateCalculatorTest {
 
         assertThat(state.remainingToday).isEqualTo(BigDecimal("1300.00"))
     }
+
+    @Test
+    fun `dynamic slice does not add todays income a second time`() {
+        val today = LocalDate.of(2026, 7, 5)
+        val state = calculator.calculateBudgetState(
+            settings = openSettings(LocalDate.of(2026, 7, 1), LocalDate.of(2026, 7, 9)),
+            transactions = listOf(
+                transaction(BigDecimal("-500"), today),
+                transaction(BigDecimal("200"), today),
+            ),
+            currentDate = today,
+        )
+
+        assertThat(state.daysRemaining).isEqualTo(5)
+        assertThat(state.dailyBudget).isEqualTo(BigDecimal("300.00"))
+        assertThat(state.remainingToday).isEqualTo(BigDecimal("100.00"))
+    }
 }

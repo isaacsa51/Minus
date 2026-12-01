@@ -535,7 +535,7 @@ private fun ViewBudgetContent(
 
             Spacer(modifier = Modifier.height(4.dp))
 
-            val splitMode = budgetSettings?.splitMode ?: BudgetSplitMode.DYNAMIC
+            val splitMode = budgetSettings?.effectiveSplitMode ?: BudgetSplitMode.DYNAMIC
             val formulaTip = stringResource(R.string.budget_formula_tip_hold_pill)
             val openFormula = if (onShowFormula != null && budgetState != null) {
                 val request = BudgetFormulaRequest(

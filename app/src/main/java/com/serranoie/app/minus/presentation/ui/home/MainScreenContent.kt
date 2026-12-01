@@ -559,7 +559,7 @@ private fun ReceiptCameraHost(
         startHeightPx = startHeightPx,
         budgetState = budgetUiState.budgetState,
         viewPeriod = selectedViewPeriod ?: BudgetPeriod.DAILY,
-        splitMode = budgetUiState.budgetSettings?.splitMode ?: BudgetSplitMode.DYNAMIC,
+        splitMode = budgetUiState.budgetSettings?.effectiveSplitMode ?: BudgetSplitMode.DYNAMIC,
         currencyCode = budgetUiState.budgetSettings?.currencyCode ?: "USD",
         onClose = scanner.close,
         onCapture = scanner.capture,

@@ -93,7 +93,7 @@ class BudgetWidgetUpdater @Inject constructor(
         val metrics = calculateBudgetMetrics(
             state = budgetState,
             period = viewPeriod,
-            splitMode = settings.splitMode,
+            splitMode = settings.effectiveSplitMode,
             draftSpend = draftAmount,
         )
         updateBudgetPillWidget(
@@ -122,7 +122,7 @@ class BudgetWidgetUpdater @Inject constructor(
             return
         }
         val viewPeriod = settings.resolveViewPeriod(baseState.selectedViewPeriod)
-        val metrics = calculateBudgetMetrics(state = budgetState, period = viewPeriod, splitMode = settings.splitMode)
+        val metrics = calculateBudgetMetrics(state = budgetState, period = viewPeriod, splitMode = settings.effectiveSplitMode)
         val today = LocalDate.now()
         val paidOccurrences = runCatching { budgetRepository.getPaidRecurrentOccurrences().first() }
             .onFailure {

@@ -1,5 +1,6 @@
 package com.serranoie.app.minus.domain.calculator
 
+import org.junit.Assert.assertTrue
 import com.serranoie.app.minus.domain.model.BudgetPeriod
 import com.serranoie.app.minus.domain.model.BudgetSettings
 import com.serranoie.app.minus.domain.model.PeriodMappingMode
@@ -64,5 +65,41 @@ class TransactionPeriodMapperTest {
         )
 
         assertEquals(3, keys.size)
+    }
+
+    @Test
+    fun mapDate_openBudget_dayBeforeStartDayStaysInThePeriodThatHoldsIt() {
+        val open = BudgetSettings(
+            totalBudget = BigDecimal("1000"),
+            period = BudgetPeriod.OPEN,
+            startDate = LocalDate.of(2026, 3, 15),
+        )
+
+        val key = TransactionPeriodMapper.mapDate(LocalDate.of(2026, 4, 2), open, PeriodMappingMode.ACTIVE_BUDGET)
+
+        assertEquals(LocalDate.of(2026, 3, 15), key.startDate)
+        assertEquals(LocalDate.of(2026, 4, 14), key.endDate)
+    }
+
+    @Test
+    fun mapDate_monthlyAndOpen_everyKeyContainsItsDate() {
+        for (period in listOf(BudgetPeriod.MONTHLY, BudgetPeriod.OPEN)) {
+            for (startDay in listOf(1, 15, 29, 30, 31)) {
+                val budget = BudgetSettings(
+                    totalBudget = BigDecimal("1000"),
+                    period = period,
+                    startDate = LocalDate.of(2026, 1, startDay),
+                )
+                var date = LocalDate.of(2025, 11, 1)
+                while (date.isBefore(LocalDate.of(2028, 3, 1))) {
+                    val key = TransactionPeriodMapper.mapDate(date, budget, PeriodMappingMode.ACTIVE_BUDGET)
+                    assertTrue(
+                        "$period start day $startDay: $date not in ${key.startDate}..${key.endDate}",
+                        !key.startDate.isAfter(date) && !key.endDate.isBefore(date),
+                    )
+                    date = date.plusDays(1)
+                }
+            }
+        }
     }
 }

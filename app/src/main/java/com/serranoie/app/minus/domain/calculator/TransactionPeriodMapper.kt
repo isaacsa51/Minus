@@ -51,23 +51,23 @@ object TransactionPeriodMapper {
                 baseStart.plusWeeks(offsetBiWeeks * 2)
             }
 
-            BudgetPeriod.MONTHLY, BudgetPeriod.OPEN -> {
-                val monthsDiff = java.time.temporal.ChronoUnit.MONTHS.between(
-                    baseStart.withDayOfMonth(1),
-                    date.withDayOfMonth(1)
-                )
-                baseStart.plusMonths(monthsDiff)
-            }
+            BudgetPeriod.MONTHLY, BudgetPeriod.OPEN -> baseStart.plusMonths(monthsSinceStart(baseStart, date))
         }
 
         val end = when (period) {
             BudgetPeriod.DAILY -> start
             BudgetPeriod.WEEKLY -> start.plusDays(6)
             BudgetPeriod.BIWEEKLY -> start.plusDays(13)
-            BudgetPeriod.MONTHLY, BudgetPeriod.OPEN -> start.plusMonths(1).minusDays(1)
+            BudgetPeriod.MONTHLY, BudgetPeriod.OPEN ->
+                baseStart.plusMonths(monthsSinceStart(baseStart, date) + 1).minusDays(1)
         }
 
         return PeriodKey(startDate = start, endDate = end, period = period)
+    }
+
+    private fun monthsSinceStart(baseStart: LocalDate, date: LocalDate): Long {
+        val months = java.time.temporal.ChronoUnit.MONTHS.between(baseStart.withDayOfMonth(1), date.withDayOfMonth(1))
+        return if (baseStart.plusMonths(months).isAfter(date)) months - 1 else months
     }
 
     private fun mapByCalendar(date: LocalDate, budgetPeriod: BudgetPeriod): PeriodKey {
