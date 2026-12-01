@@ -51,7 +51,7 @@ object TransactionPeriodMapper {
                 baseStart.plusWeeks(offsetBiWeeks * 2)
             }
 
-            BudgetPeriod.MONTHLY -> {
+            BudgetPeriod.MONTHLY, BudgetPeriod.OPEN -> {
                 val monthsDiff = java.time.temporal.ChronoUnit.MONTHS.between(
                     baseStart.withDayOfMonth(1),
                     date.withDayOfMonth(1)
@@ -64,7 +64,7 @@ object TransactionPeriodMapper {
             BudgetPeriod.DAILY -> start
             BudgetPeriod.WEEKLY -> start.plusDays(6)
             BudgetPeriod.BIWEEKLY -> start.plusDays(13)
-            BudgetPeriod.MONTHLY -> start.plusMonths(1).minusDays(1)
+            BudgetPeriod.MONTHLY, BudgetPeriod.OPEN -> start.plusMonths(1).minusDays(1)
         }
 
         return PeriodKey(startDate = start, endDate = end, period = period)
@@ -82,14 +82,14 @@ object TransactionPeriodMapper {
                 if (weekOfYear % 2 == 0) weekStart.minusWeeks(1) else weekStart
             }
 
-            BudgetPeriod.MONTHLY -> date.withDayOfMonth(1)
+            BudgetPeriod.MONTHLY, BudgetPeriod.OPEN -> date.withDayOfMonth(1)
         }
 
         val end = when (period) {
             BudgetPeriod.DAILY -> start
             BudgetPeriod.WEEKLY -> start.plusDays(6)
             BudgetPeriod.BIWEEKLY -> start.plusDays(13)
-            BudgetPeriod.MONTHLY -> start.plusMonths(1).minusDays(1)
+            BudgetPeriod.MONTHLY, BudgetPeriod.OPEN -> start.plusMonths(1).minusDays(1)
         }
 
         return PeriodKey(startDate = start, endDate = end, period = period)

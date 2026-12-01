@@ -3,6 +3,7 @@ package com.serranoie.app.minus.domain.time
 import com.serranoie.app.minus.data.repository.BudgetRepository
 import com.serranoie.app.minus.data.repository.SettingsRepository
 import com.serranoie.app.minus.domain.calculator.pocketEntry
+import com.serranoie.app.minus.domain.model.BudgetPeriod
 import com.serranoie.app.minus.domain.model.BudgetSettings
 import com.serranoie.app.minus.domain.model.RemainingBudgetStrategy
 import com.serranoie.app.minus.domain.model.SavingsPocket
@@ -157,8 +158,11 @@ class MidnightPeriodChecker @Inject constructor(
         val today = LocalDate.now()
 
         val userSettings = settingsRepository.getSettings()
+        val settings = budgetRepository.getBudgetSettingsSync()
 
-        if (userSettings.earlyFinishActive || userSettings.periodEndAlreadyHandled) {
+        if (userSettings.earlyFinishActive || userSettings.periodEndAlreadyHandled ||
+            settings?.period == BudgetPeriod.OPEN
+        ) {
             if (transitionOccurred) {
                 settingsRepository.setMidnightTransitionOccurred(false)
             }
@@ -170,7 +174,6 @@ class MidnightPeriodChecker @Inject constructor(
             )
         }
 
-        val settings = budgetRepository.getBudgetSettingsSync()
         val settingsEndDate = settings?.getPeriodEndDate()
 
         val endDateMillis = settingsRepository.observeBudgetEndDate().first()

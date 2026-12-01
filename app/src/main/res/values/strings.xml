@@ -331,6 +331,8 @@
     <string name="budget_period_weekly">Weekly</string>
     <string name="budget_period_biweekly">Biweekly</string>
     <string name="budget_period_monthly">Monthly</string>
+    <string name="budget_period_open">Open</string>
+    <string name="budget_period_label_balance">Balance</string>
 
     <string name="budget_period_label_today">Today</string>
     <string name="budget_period_label_this_week">This week</string>

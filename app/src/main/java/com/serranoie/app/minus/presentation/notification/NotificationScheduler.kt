@@ -13,6 +13,7 @@ import androidx.work.WorkManager
 import androidx.work.workDataOf
 import com.serranoie.app.minus.data.repository.BudgetRepository
 import com.serranoie.app.minus.data.repository.SettingsRepository
+import com.serranoie.app.minus.domain.model.BudgetPeriod
 import com.serranoie.app.minus.domain.calculator.savingsReminderTriggerAt
 import com.serranoie.app.minus.domain.model.CreditCard
 import com.serranoie.app.minus.domain.model.RecurrentFrequency
@@ -129,7 +130,7 @@ class NotificationScheduler @Inject constructor(
         scope.launch {
             try {
                 val settings = budgetRepository.getBudgetSettingsSync()
-                if (settings != null) {
+                if (settings != null && settings.period != BudgetPeriod.OPEN) {
                     schedulePeriodEndNotification(settings.getPeriodEndDate())
                 } else {
                     cancelPeriodEndNotification()

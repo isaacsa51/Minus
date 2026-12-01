@@ -5,11 +5,14 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.platform.LocalConfiguration
 import java.math.BigDecimal
 import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 import java.util.Currency
 import java.util.Locale
 
 enum class BudgetPeriod {
-    DAILY, WEEKLY, BIWEEKLY, MONTHLY
+    DAILY, WEEKLY, BIWEEKLY, MONTHLY, OPEN;
+
+    val isDailyBlock: Boolean get() = this == DAILY || this == OPEN
 }
 
 enum class RemainingBudgetStrategy {
@@ -160,6 +163,19 @@ data class SupportedCurrency(
     }
 }
 
+/**
+ * The split the pill and widget show. An OPEN period has no split picker, so a choice persisted
+ * while a fixed period was active is ignored and the OPEN view (Balance, or daily while a horizon
+ * is still ahead) wins.
+ */
+fun BudgetSettings?.resolveViewPeriod(
+    selected: BudgetPeriod?,
+    today: LocalDate = LocalDate.now(),
+): BudgetPeriod {
+    if (this != null && period == BudgetPeriod.OPEN) return viewPeriod(today)
+    return selected ?: this?.viewPeriod(today) ?: BudgetPeriod.DAILY
+}
+
 data class BudgetSettings(
     val totalBudget: BigDecimal,
     val period: BudgetPeriod,
@@ -181,8 +197,17 @@ data class BudgetSettings(
             BudgetPeriod.WEEKLY -> 7
             BudgetPeriod.BIWEEKLY -> 14
             BudgetPeriod.MONTHLY -> 30
+            BudgetPeriod.OPEN -> endDate?.let { ChronoUnit.DAYS.between(startDate, it).toInt() + 1 } ?: 1
         }.coerceAtLeast(daysInPeriod)
     }
+
+    /** An OPEN period is complete without an end date; fixed periods need one. */
+    val isConfigured: Boolean get() = period == BudgetPeriod.OPEN || endDate != null
+
+    fun hasEnded(today: LocalDate): Boolean = period != BudgetPeriod.OPEN && today.isAfter(getPeriodEndDate())
+
+    fun rollOpenHorizon(today: LocalDate): BudgetSettings =
+        if (period == BudgetPeriod.OPEN) copy(endDate = getPeriodEndDate(today)) else this
 
     fun calculateDailyBudget(): BigDecimal {
         val days = getDaysForPeriod()
@@ -193,8 +218,15 @@ data class BudgetSettings(
         }
     }
 
-    fun getPeriodEndDate(): LocalDate {
-        return endDate ?: startDate.plusDays(getDaysForPeriod().toLong() - 1)
+    fun getPeriodEndDate(today: LocalDate = LocalDate.now()): LocalDate = when {
+        period == BudgetPeriod.OPEN -> maxOf(endDate ?: today, today)
+        else -> endDate ?: startDate.plusDays(getDaysForPeriod().toLong() - 1)
+    }
+
+    fun viewPeriod(today: LocalDate = LocalDate.now()): BudgetPeriod = when {
+        period != BudgetPeriod.OPEN -> period
+        getPeriodEndDate(today).isAfter(today) -> BudgetPeriod.DAILY
+        else -> BudgetPeriod.OPEN
     }
 
     companion object {

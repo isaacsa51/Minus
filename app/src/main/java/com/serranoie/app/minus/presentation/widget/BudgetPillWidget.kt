@@ -353,20 +353,21 @@ private fun String.toBigDecimalOrNull(): BigDecimal? = runCatching { BigDecimal(
 
 internal fun BudgetPeriod.periodLabelRes(): Int = when (this) {
     BudgetPeriod.DAILY -> R.string.budget_period_label_today
+    BudgetPeriod.OPEN -> R.string.budget_period_label_balance
     BudgetPeriod.WEEKLY -> R.string.budget_period_label_this_week
     BudgetPeriod.BIWEEKLY -> R.string.budget_period_label_this_biweek
     BudgetPeriod.MONTHLY -> R.string.budget_period_label_this_month
 }
 
 internal fun BudgetPeriod.exceededLabelRes(): Int = when (this) {
-    BudgetPeriod.DAILY -> R.string.budget_pill_label_daily_exceeded
+    BudgetPeriod.DAILY, BudgetPeriod.OPEN -> R.string.budget_pill_label_daily_exceeded
     BudgetPeriod.WEEKLY -> R.string.budget_pill_label_weekly_exceeded
     BudgetPeriod.BIWEEKLY -> R.string.budget_pill_label_biweekly_exceeded
     BudgetPeriod.MONTHLY -> R.string.budget_pill_label_monthly_exceeded
 }
 
 private fun BudgetPeriod.nextAllocationRes(): Int = when (this) {
-    BudgetPeriod.DAILY -> R.string.budget_pill_next_daily
+    BudgetPeriod.DAILY, BudgetPeriod.OPEN -> R.string.budget_pill_next_daily
     BudgetPeriod.WEEKLY -> R.string.budget_pill_next_weekly
     BudgetPeriod.BIWEEKLY -> R.string.budget_pill_next_biweekly
     BudgetPeriod.MONTHLY -> R.string.budget_pill_next_monthly

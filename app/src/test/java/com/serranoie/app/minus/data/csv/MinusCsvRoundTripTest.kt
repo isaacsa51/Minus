@@ -287,6 +287,35 @@ class MinusCsvRoundTripTest {
     }
 
     @Test
+    fun `an open period without horizon comes back open and still without horizon`() {
+        val settings = BudgetSettings(
+            totalBudget = BigDecimal("900.00"),
+            period = BudgetPeriod.OPEN,
+            startDate = LocalDate.of(2026, 3, 2),
+            endDate = null,
+        )
+
+        val parsed = roundTrip(metadata = CsvBackupMetadata(settings, 0L, 0L)).metadata!!
+
+        assertThat(parsed.budgetSettings.period).isEqualTo(BudgetPeriod.OPEN)
+        assertThat(parsed.budgetSettings.endDate).isNull()
+    }
+
+    @Test
+    fun `an open period keeps its horizon through the round trip`() {
+        val settings = BudgetSettings(
+            totalBudget = BigDecimal("900.00"),
+            period = BudgetPeriod.OPEN,
+            startDate = LocalDate.of(2026, 3, 2),
+            endDate = LocalDate.of(2099, 3, 20),
+        )
+
+        val parsed = roundTrip(metadata = CsvBackupMetadata(settings, 0L, 0L)).metadata!!
+
+        assertThat(parsed.budgetSettings.endDate).isEqualTo(LocalDate.of(2099, 3, 20))
+    }
+
+    @Test
     fun `metadata with no end date comes back with the derived period end date`() {
         val settings = BudgetSettings(
             totalBudget = BigDecimal("900.00"),

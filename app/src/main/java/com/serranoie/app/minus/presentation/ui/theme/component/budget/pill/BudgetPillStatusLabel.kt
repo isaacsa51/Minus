@@ -105,7 +105,7 @@ internal fun StatusLabel(
         budgetState == null -> stringResource(R.string.budget_pill_no_budget)
         isOverSubPeriodAllocation -> stringResource(
             when (budgetPeriod) {
-                BudgetPeriod.DAILY -> R.string.budget_pill_label_daily_exceeded
+                BudgetPeriod.DAILY, BudgetPeriod.OPEN -> R.string.budget_pill_label_daily_exceeded
                 BudgetPeriod.WEEKLY -> R.string.budget_pill_label_weekly_exceeded
                 BudgetPeriod.BIWEEKLY -> R.string.budget_pill_label_biweekly_exceeded
                 BudgetPeriod.MONTHLY -> R.string.budget_pill_label_monthly_exceeded

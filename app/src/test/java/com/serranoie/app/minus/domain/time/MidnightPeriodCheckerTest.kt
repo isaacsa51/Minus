@@ -117,6 +117,22 @@ class MidnightPeriodCheckerTest {
     }
 
     @Test
+    fun `an open period past its horizon is never flagged as ended and a stale transition flag is cleared`() = runTest {
+        val pastHorizon = LocalDate.now().minusDays(3)
+        stubEndDate(pastHorizon)
+        coEvery { budgetRepository.getBudgetSettingsSync() } returns
+            settingsEndingOn(pastHorizon).copy(period = BudgetPeriod.OPEN)
+        coEvery { settingsRepository.observeMidnightTransitionOccurred() } returns flowOf(true)
+        coEvery { settingsRepository.getSettings() } returns UserSettings.DEFAULT
+        coEvery { budgetRepository.getTransactions() } returns flowOf(emptyList())
+
+        val state = checker.resolveEndingPeriodState()
+
+        assertThat(state.shouldHandleEndingPeriod).isFalse()
+        coVerify { settingsRepository.setMidnightTransitionOccurred(false) }
+    }
+
+    @Test
     fun `when a period is still active (no early finish, end date in the future) then it is not flagged as ended`() = runTest {
         val futureEndDate = LocalDate.now().plusDays(10)
         stubEndDate(futureEndDate)

@@ -49,8 +49,30 @@ class BudgetStateCalculator @Inject constructor() {
         allTransactions: List<Transaction> = transactions,
         reserveUpcomingCharges: Boolean = false,
         leftoverChoices: Map<LocalDate, LeftoverChoice> = emptyMap(),
+    ): BudgetState = computeBudgetState(
+        settings = if (settings.period == BudgetPeriod.OPEN) {
+            settings.rollOpenHorizon(currentDate).copy(splitMode = BudgetSplitMode.DYNAMIC)
+        } else {
+            settings
+        },
+        transactions = transactions,
+        currentDate = currentDate,
+        paidOccurrences = paidOccurrences,
+        allTransactions = allTransactions,
+        reserveUpcomingCharges = reserveUpcomingCharges,
+        leftoverChoices = leftoverChoices,
+    )
+
+    private fun computeBudgetState(
+        settings: BudgetSettings,
+        transactions: List<Transaction>,
+        currentDate: LocalDate,
+        paidOccurrences: Set<PaidRecurrentOccurrence>,
+        allTransactions: List<Transaction>,
+        reserveUpcomingCharges: Boolean,
+        leftoverChoices: Map<LocalDate, LeftoverChoice>,
     ): BudgetState {
-        val periodEnd = settings.getPeriodEndDate()
+        val periodEnd = settings.getPeriodEndDate(currentDate)
         val daysRemaining = ChronoUnit.DAYS.between(currentDate, periodEnd).toInt() + 1
         val originalTotalDays = ChronoUnit.DAYS.between(settings.startDate, periodEnd).toInt() + 1
 
@@ -169,6 +191,9 @@ class BudgetStateCalculator @Inject constructor() {
                 .add(totalIncomeInPeriod)
                 .subtract(totalDecreasesInPeriod)
                 .subtract(totalExpensesInPeriod)
+        } else if (settings.splitMode == BudgetSplitMode.DYNAMIC) {
+            originalDailyBudget.add(carryForFirstDay).add(incomeToday).subtract(spentToday)
+                .min(remainingBudget.setScale(2, RoundingMode.HALF_UP))
         } else {
             originalDailyBudget.add(carryForFirstDay).add(incomeToday).subtract(spentToday)
         }
@@ -217,7 +242,7 @@ class BudgetStateCalculator @Inject constructor() {
         choices: Map<LocalDate, LeftoverChoice>,
     ): LeftoverReplay {
         val start = settings.startDate
-        val end = settings.getPeriodEndDate()
+        val end = settings.getPeriodEndDate(currentDate)
         val base = if (totalDays > 0) {
             splitBudget.divide(BigDecimal(totalDays), MathContext.DECIMAL64)
         } else {

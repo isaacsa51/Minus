@@ -724,4 +724,50 @@ class BudgetStateCalculatorTest {
         assertThat(state.totalSpentInPeriod).isEqualTo(BigDecimal("300.00"))
         assertThat(state.remainingToday).isEqualTo(BigDecimal("100.00"))
     }
+
+    private fun openSettings(start: LocalDate, end: LocalDate?) = settings(
+        totalBudget = BigDecimal("1000"),
+        start = start,
+        end = end,
+        splitMode = BudgetSplitMode.STATIC,
+    ).copy(period = BudgetPeriod.OPEN)
+
+    @Test
+    fun `open period with horizon always splits dynamically`() {
+        val state = calculator.calculateBudgetState(
+            settings = openSettings(LocalDate.of(2026, 7, 1), LocalDate.of(2026, 7, 10)),
+            transactions = listOf(transaction(BigDecimal("300"), LocalDate.of(2026, 7, 2))),
+            currentDate = LocalDate.of(2026, 7, 6),
+        )
+
+        assertThat(state.dailyBudget).isEqualTo(BigDecimal("140.00"))
+        assertThat(state.daysRemaining).isEqualTo(5)
+    }
+
+    @Test
+    fun `open period past its horizon shows the whole balance today`() {
+        val state = calculator.calculateBudgetState(
+            settings = openSettings(LocalDate.of(2026, 7, 1), LocalDate.of(2026, 7, 3)),
+            transactions = listOf(transaction(BigDecimal("200"), LocalDate.of(2026, 7, 2))),
+            currentDate = LocalDate.of(2026, 7, 20),
+        )
+
+        assertThat(state.daysRemaining).isEqualTo(1)
+        assertThat(state.remainingToday).isEqualTo(BigDecimal("800.00"))
+    }
+
+    @Test
+    fun `open period counts income received today once`() {
+        val today = LocalDate.of(2026, 7, 5)
+        val state = calculator.calculateBudgetState(
+            settings = openSettings(LocalDate.of(2026, 7, 1), today),
+            transactions = listOf(
+                transaction(BigDecimal("-500"), today),
+                transaction(BigDecimal("200"), today),
+            ),
+            currentDate = today,
+        )
+
+        assertThat(state.remainingToday).isEqualTo(BigDecimal("1300.00"))
+    }
 }

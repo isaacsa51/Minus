@@ -3,6 +3,7 @@ package com.serranoie.app.minus.presentation.ui.budget
 import android.content.Context
 import com.serranoie.app.minus.data.repository.BudgetRepository
 import com.serranoie.app.minus.domain.model.BudgetPeriod
+import com.serranoie.app.minus.domain.model.resolveViewPeriod
 import com.serranoie.app.minus.domain.model.PaidRecurrentOccurrence
 import com.serranoie.app.minus.domain.model.Transaction
 import com.serranoie.app.minus.domain.time.CalendarSystem
@@ -71,7 +72,7 @@ class BudgetWidgetUpdater @Inject constructor(
     private suspend fun updateBudgetPill(baseState: BudgetUiState, currency: String) {
         val settings = baseState.budgetSettings
         val budgetState = baseState.budgetState
-        val viewPeriod = baseState.selectedViewPeriod ?: settings?.period ?: BudgetPeriod.DAILY
+        val viewPeriod = settings.resolveViewPeriod(baseState.selectedViewPeriod)
 
         if (settings == null || budgetState == null) {
             updateBudgetPillWidget(
@@ -120,7 +121,7 @@ class BudgetWidgetUpdater @Inject constructor(
             IslandBudgetStore.update(context, null)
             return
         }
-        val viewPeriod = baseState.selectedViewPeriod ?: settings.period
+        val viewPeriod = settings.resolveViewPeriod(baseState.selectedViewPeriod)
         val metrics = calculateBudgetMetrics(state = budgetState, period = viewPeriod, splitMode = settings.splitMode)
         val today = LocalDate.now()
         val paidOccurrences = runCatching { budgetRepository.getPaidRecurrentOccurrences().first() }
