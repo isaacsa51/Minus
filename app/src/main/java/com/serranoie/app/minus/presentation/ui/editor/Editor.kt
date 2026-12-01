@@ -629,6 +629,7 @@ fun Editor(
                 pendingExpensesCount = uiState.pendingExpensesForNextPeriod.size,
                 currencyCode = uiState.budgetSettings?.currencyCode ?: "USD",
                 startInEditMode = forceBudgetPeriodSheetSetup,
+                transactions = uiState.transactions,
                 onPeriodSelected = { newPeriod ->
                     onPeriodSelected(newPeriod)
                 },
