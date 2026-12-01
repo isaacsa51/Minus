@@ -1245,6 +1245,7 @@ private fun periodLabel(period: BudgetPeriod): String = stringResource(
         BudgetPeriod.WEEKLY -> R.string.budget_period_weekly
         BudgetPeriod.BIWEEKLY -> R.string.budget_period_biweekly
         BudgetPeriod.MONTHLY -> R.string.budget_period_monthly
+        BudgetPeriod.OPEN -> R.string.budget_period_open
     }
 )
 

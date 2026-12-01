@@ -37,7 +37,7 @@ import java.util.Locale
 const val BUDGET_PERIOD_CALCULATED_CARD_TAG = "BudgetPeriodSheet.CalculatedCard"
 
 private fun BudgetPeriod.periodBlockDays(): Int = when (this) {
-    BudgetPeriod.DAILY -> 1
+    BudgetPeriod.DAILY, BudgetPeriod.OPEN -> 1
     BudgetPeriod.WEEKLY -> 7
     BudgetPeriod.BIWEEKLY -> 14
     BudgetPeriod.MONTHLY -> 30
@@ -60,7 +60,7 @@ fun CalculatedSplitCard(
     val periodBlockDays = periodCache.periodBlockDays()
     val periodWord = stringResource(
         when (periodCache) {
-            BudgetPeriod.DAILY -> R.string.budget_split_period_daily
+            BudgetPeriod.DAILY, BudgetPeriod.OPEN -> R.string.budget_split_period_daily
             BudgetPeriod.WEEKLY -> R.string.budget_split_period_weekly
             BudgetPeriod.BIWEEKLY -> R.string.budget_split_period_biweekly
             BudgetPeriod.MONTHLY -> R.string.budget_split_period_monthly

@@ -7,7 +7,7 @@ import java.math.BigDecimal
 import java.math.RoundingMode
 
 fun BudgetPeriod.toDays(): Int = when (this) {
-    BudgetPeriod.DAILY -> 1
+    BudgetPeriod.DAILY, BudgetPeriod.OPEN -> 1
     BudgetPeriod.WEEKLY -> 7
     BudgetPeriod.BIWEEKLY -> 14
     BudgetPeriod.MONTHLY -> 30
@@ -42,7 +42,7 @@ fun earnedAllowance(splitBudget: BigDecimal, throughDay: Int, totalDays: Int): B
     share(splitBudget, minOf(throughDay, totalDays).coerceAtLeast(0), totalDays)
 
 internal fun BudgetState.spentIn(period: BudgetPeriod): BigDecimal = when (period) {
-    BudgetPeriod.DAILY -> totalSpentToday
+    BudgetPeriod.DAILY, BudgetPeriod.OPEN -> totalSpentToday
     BudgetPeriod.WEEKLY -> totalSpentThisWeek
     BudgetPeriod.BIWEEKLY -> totalSpentThisBiweek
     BudgetPeriod.MONTHLY -> totalSpentThisMonth
@@ -84,7 +84,7 @@ data class DynamicAllocations(
     val isTodayOverDailyAllocation: Boolean,
 ) {
     fun forPeriod(period: BudgetPeriod): BigDecimal = when (period) {
-        BudgetPeriod.DAILY -> dailyAllocation
+        BudgetPeriod.DAILY, BudgetPeriod.OPEN -> dailyAllocation
         BudgetPeriod.WEEKLY -> weeklyAllocation
         BudgetPeriod.BIWEEKLY -> biweeklyAllocation
         BudgetPeriod.MONTHLY -> monthlyAllocation
@@ -143,7 +143,7 @@ data class NextBlockAllocations(
     val monthlyAllocation: BigDecimal,
 ) {
     fun forPeriod(period: BudgetPeriod): BigDecimal = when (period) {
-        BudgetPeriod.DAILY -> dailyAllocation
+        BudgetPeriod.DAILY, BudgetPeriod.OPEN -> dailyAllocation
         BudgetPeriod.WEEKLY -> weeklyAllocation
         BudgetPeriod.BIWEEKLY -> biweeklyAllocation
         BudgetPeriod.MONTHLY -> monthlyAllocation

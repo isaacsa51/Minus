@@ -69,7 +69,7 @@ class MidnightPeriodTransitionReceiver : BroadcastReceiver() {
                 val periodEnd = settings.getPeriodEndDate()
                 val today = LocalDate.now()
 
-                if (!today.isAfter(periodEnd)) {
+                if (!settings.hasEnded(today)) {
                     logcat { "Period has not ended yet (end=$periodEnd, today=$today), skipping" }
                     return@launch
                 }

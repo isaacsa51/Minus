@@ -524,7 +524,7 @@ private fun FormulaTermView(
 @Composable
 private fun FormulaTerm.Count.label(): String = pluralStringResource(
     when (unit) {
-        BudgetPeriod.DAILY -> R.plurals.days
+        BudgetPeriod.DAILY, BudgetPeriod.OPEN -> R.plurals.days
         BudgetPeriod.WEEKLY -> R.plurals.budget_formula_weeks
         BudgetPeriod.BIWEEKLY -> R.plurals.budget_formula_biweeks
         BudgetPeriod.MONTHLY -> R.plurals.budget_formula_months
@@ -553,7 +553,7 @@ private fun FormulaRow.captionText(periodName: String, period: BudgetPeriod): St
         FormulaCaption.SPREAD_LEFTOVER -> stringResource(R.string.budget_formula_caption_spread_leftover)
         FormulaCaption.NEXT_BLOCK -> stringResource(
             when (period) {
-                BudgetPeriod.DAILY -> R.string.budget_pill_next_daily
+                BudgetPeriod.DAILY, BudgetPeriod.OPEN -> R.string.budget_pill_next_daily
                 BudgetPeriod.WEEKLY -> R.string.budget_pill_next_weekly
                 BudgetPeriod.BIWEEKLY -> R.string.budget_pill_next_biweekly
                 BudgetPeriod.MONTHLY -> R.string.budget_pill_next_monthly
@@ -567,6 +567,7 @@ private fun BudgetPeriod.nameRes(): Int = when (this) {
     BudgetPeriod.WEEKLY -> R.string.budget_period_weekly
     BudgetPeriod.BIWEEKLY -> R.string.budget_period_biweekly
     BudgetPeriod.MONTHLY -> R.string.budget_period_monthly
+    BudgetPeriod.OPEN -> R.string.budget_period_open
 }
 
 @Preview(showBackground = true)

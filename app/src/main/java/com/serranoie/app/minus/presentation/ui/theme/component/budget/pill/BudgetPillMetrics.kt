@@ -35,7 +35,7 @@ internal fun calculateBudgetMetrics(
     val hasDraft = draftSpend.signum() != 0
 
     val multiplier = when (period) {
-        BudgetPeriod.DAILY -> BigDecimal.ONE
+        BudgetPeriod.DAILY, BudgetPeriod.OPEN -> BigDecimal.ONE
         BudgetPeriod.WEEKLY -> BigDecimal(7)
         BudgetPeriod.BIWEEKLY -> BigDecimal(14)
         BudgetPeriod.MONTHLY -> BigDecimal(30)
@@ -68,7 +68,7 @@ internal fun calculateBudgetMetrics(
 
     val isOverSubPeriod = when (splitMode) {
         BudgetSplitMode.DYNAMIC -> when (period) {
-            BudgetPeriod.DAILY -> dynamic?.isTodayOverDailyAllocation == true
+            BudgetPeriod.DAILY, BudgetPeriod.OPEN -> dynamic?.isTodayOverDailyAllocation == true
             else -> dynamicAllocation.signum() == 1 && periodSpent > dynamicAllocation
         }
 
@@ -117,7 +117,7 @@ internal fun resolveExhaustedMessage(
 
     return when (splitMode) {
         BudgetSplitMode.STATIC, BudgetSplitMode.CARRY_OVER, BudgetSplitMode.ASK_ME -> {
-            if (period == BudgetPeriod.DAILY || isExhausted(period)) return null
+            if (period.isDailyBlock || isExhausted(period)) return null
 
             val labels = buildList {
                 if (isExhausted(BudgetPeriod.DAILY)) add(stringResource(R.string.budget_pill_exhausted_daily_label))
@@ -147,7 +147,7 @@ internal fun resolveExhaustedMessage(
                 state.totalSpentThisMonth > a.monthlyAllocation && a.monthlyAllocation > BigDecimal.ZERO
 
             val currentOver = when (period) {
-                BudgetPeriod.DAILY -> isOverDaily
+                BudgetPeriod.DAILY, BudgetPeriod.OPEN -> isOverDaily
                 BudgetPeriod.WEEKLY -> isOverWeekly
                 BudgetPeriod.BIWEEKLY -> isOverBiweekly
                 BudgetPeriod.MONTHLY -> isOverMonthly

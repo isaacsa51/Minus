@@ -58,12 +58,14 @@ fun BudgetPeriod.label(): String = when (this) {
     BudgetPeriod.WEEKLY -> stringResource(R.string.budget_period_weekly)
     BudgetPeriod.BIWEEKLY -> stringResource(R.string.budget_period_biweekly)
     BudgetPeriod.MONTHLY -> stringResource(R.string.budget_period_monthly)
+    BudgetPeriod.OPEN -> stringResource(R.string.budget_period_open)
 }
 
 @Composable
 @ReadOnlyComposable
 fun BudgetPeriod.periodLabel(): String = when (this) {
     BudgetPeriod.DAILY -> stringResource(R.string.budget_period_label_today)
+    BudgetPeriod.OPEN -> stringResource(R.string.budget_period_label_balance)
     BudgetPeriod.WEEKLY -> stringResource(R.string.budget_period_label_this_week)
     BudgetPeriod.BIWEEKLY -> stringResource(R.string.budget_period_label_this_biweek)
     BudgetPeriod.MONTHLY -> stringResource(R.string.budget_period_label_this_month)

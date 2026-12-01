@@ -1,6 +1,7 @@
 package com.serranoie.app.minus.data.csv
 
 import com.serranoie.app.minus.data.csv.MinusCsvContract as C
+import com.serranoie.app.minus.domain.model.BudgetPeriod
 import com.serranoie.app.minus.domain.model.ArchivedBudget
 import com.serranoie.app.minus.domain.model.PaidRecurrentOccurrence
 import com.serranoie.app.minus.domain.model.SavingsPocket
@@ -38,7 +39,11 @@ class MinusCsvExporter {
                         C.COL_BUDGET_TOTAL to s.totalBudget.toPlainString(),
                         C.COL_BUDGET_PERIOD to s.period.name,
                         C.COL_BUDGET_START_DATE to s.startDate.format(dateFormatter),
-                        C.COL_BUDGET_END_DATE to s.getPeriodEndDate().format(dateFormatter),
+                        C.COL_BUDGET_END_DATE to if (s.period == BudgetPeriod.OPEN) {
+                            s.endDate?.format(dateFormatter).orEmpty()
+                        } else {
+                            s.getPeriodEndDate().format(dateFormatter)
+                        },
                         C.COL_CURRENCY_CODE to s.currencyCode,
                         C.COL_DAYS_IN_PERIOD to s.daysInPeriod.toString(),
                         C.COL_ROLLOVER_ENABLED to s.rollOverEnabled.flag(),

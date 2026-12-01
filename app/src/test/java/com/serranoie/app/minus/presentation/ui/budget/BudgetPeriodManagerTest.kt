@@ -381,6 +381,49 @@ class BudgetPeriodManagerTest {
         }
 
     @Test
+    fun `moving the expired horizon of an open period keeps the same period`() =
+        runTest {
+            val today = LocalDate.now()
+            val openSettings = budget(
+                strategy = RemainingBudgetStrategy.ASK_ALWAYS,
+                startDate = today.minusDays(40),
+                endDate = today.minusDays(5),
+            ).copy(period = BudgetPeriod.OPEN)
+            coEvery { budgetRepository.getBudgetSettingsSync() } returns openSettings
+            coEvery { budgetRepository.getTransactions() } returns flowOf(emptyList())
+            userSettings = userSettings.copy(currentPeriodId = 777L, currentPeriodStartedAt = 1L)
+
+            val result = periodManager.persistBudgetSettings(
+                openSettings.copy(endDate = today.plusDays(14)),
+                forceNewPeriodBoundary = false,
+            )
+
+            coVerify(exactly = 0) { budgetRepository.archiveCurrentPeriod(any(), any(), any()) }
+            assertThat(result.periodId).isEqualTo(777L)
+        }
+
+    @Test
+    fun `saving an open period cancels the period-end alarm instead of scheduling it`() =
+        runTest {
+            val today = LocalDate.now()
+            val fixed = budget(
+                strategy = RemainingBudgetStrategy.ASK_ALWAYS,
+                startDate = today.minusDays(3),
+                endDate = today.plusDays(10),
+            )
+            coEvery { budgetRepository.getBudgetSettingsSync() } returns fixed
+            coEvery { budgetRepository.getTransactions() } returns flowOf(emptyList())
+
+            periodManager.persistBudgetSettings(
+                fixed.copy(period = BudgetPeriod.OPEN, startDate = today, endDate = null),
+                forceNewPeriodBoundary = true,
+            )
+
+            verify { notificationScheduler.cancelPeriodEndNotification() }
+            verify(exactly = 0) { notificationScheduler.schedulePeriodEndNotification(any(), any()) }
+        }
+
+    @Test
     fun `when Analytics clears the early-finish flag before the new period is saved then the surplus still carries over`() =
         runTest {
             val today = LocalDate.now()

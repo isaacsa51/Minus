@@ -2,6 +2,7 @@ package com.serranoie.app.minus.presentation.ui.budget
 
 import com.serranoie.app.minus.data.repository.BudgetRepository
 import com.serranoie.app.minus.data.repository.SettingsRepository
+import com.serranoie.app.minus.domain.model.BudgetPeriod
 import com.serranoie.app.minus.domain.model.BudgetSettings
 import com.serranoie.app.minus.domain.model.RemainingBudgetStrategy
 import com.serranoie.app.minus.domain.time.MidnightPeriodChecker
@@ -30,11 +31,17 @@ class BudgetPeriodManager @Inject constructor(
     private val midnightPeriodChecker: MidnightPeriodChecker,
 ) {
 
-    suspend fun updatePeriodEndNotificationTime(hour: Int, minute: Int) {
-        settingsRepository.setNotificationTime(hour, minute)
-        budgetRepository.getBudgetSettingsSync()?.let { settings ->
+    private fun syncPeriodEndAlarm(settings: BudgetSettings) {
+        if (settings.period == BudgetPeriod.OPEN) {
+            notificationScheduler.cancelPeriodEndNotification()
+        } else {
             notificationScheduler.schedulePeriodEndNotification(settings.getPeriodEndDate())
         }
+    }
+
+    suspend fun updatePeriodEndNotificationTime(hour: Int, minute: Int) {
+        settingsRepository.setNotificationTime(hour, minute)
+        budgetRepository.getBudgetSettingsSync()?.let(::syncPeriodEndAlarm)
         notificationScheduler.scheduleSavingsReminder()
     }
 
@@ -91,7 +98,7 @@ class BudgetPeriodManager @Inject constructor(
         val previousPeriodOver = previousSettings != null && (
                 userSettings.earlyFinishActive ||
                         userSettings.periodEndAlreadyHandled ||
-                        LocalDate.now().isAfter(previousSettings.getPeriodEndDate())
+                        previousSettings.hasEnded(LocalDate.now())
                 )
         val periodWindowChanged = previousSettings != null && (
                 previousSettings.startDate != settings.startDate ||
@@ -198,7 +205,7 @@ class BudgetPeriodManager @Inject constructor(
             budgetRepository.assignQueuedTransactionsToPeriod(periodId)
         }
 
-        notificationScheduler.schedulePeriodEndNotification(periodEndDate)
+        syncPeriodEndAlarm(effectiveSettings)
         notificationScheduler.scheduleCreditCutoffReminder()
         notificationScheduler.scheduleSavingsReminder()
         PeriodBoundaryResult(periodStartMillis = periodStartMillis, periodId = periodId)

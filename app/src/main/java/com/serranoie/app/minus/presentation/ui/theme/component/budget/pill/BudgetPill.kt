@@ -129,7 +129,7 @@ private data class PillFace(
 fun BudgetPill(
     budgetState: BudgetState?,
     budgetSettings: BudgetSettings? = null,
-    viewPeriod: BudgetPeriod = budgetSettings?.period ?: BudgetPeriod.DAILY,
+    viewPeriod: BudgetPeriod = budgetSettings?.viewPeriod() ?: BudgetPeriod.DAILY,
     currencyCode: String,
     onOpenBudgetSheet: () -> Unit = {},
     bigVariant: Boolean = false,
@@ -149,7 +149,7 @@ fun BudgetPill(
     val isNoBudget = budgetState == null || (hasUnresolvedSurplus && periodExpired)
     val showSurplusFace = hasUnresolvedSurplus && unresolvedSurplusAmount != null
 
-    val canAlternate = viewPeriod != BudgetPeriod.DAILY && !isNoBudget && !centerRemainingAmount &&
+    val canAlternate = !viewPeriod.isDailyBlock && !isNoBudget && !centerRemainingAmount &&
         calculationPreview == null && !showSurplusFace
     var showToday by remember { mutableStateOf(false) }
     var swipeDirection by remember { mutableIntStateOf(0) }
@@ -196,7 +196,7 @@ fun BudgetPill(
     val projectionLabel = metrics.nextPeriodAllocation?.let {
         stringResource(
             when (shownPeriod) {
-                BudgetPeriod.DAILY -> R.string.budget_pill_next_daily
+                BudgetPeriod.DAILY, BudgetPeriod.OPEN -> R.string.budget_pill_next_daily
                 BudgetPeriod.WEEKLY -> R.string.budget_pill_next_weekly
                 BudgetPeriod.BIWEEKLY -> R.string.budget_pill_next_biweekly
                 BudgetPeriod.MONTHLY -> R.string.budget_pill_next_monthly
@@ -461,7 +461,7 @@ fun BudgetPill(
                 }
             }
             val formulaHint = stringResource(R.string.budget_formula_hold_hint)
-            val otherFaceLabel = (if (shownPeriod == BudgetPeriod.DAILY) viewPeriod else BudgetPeriod.DAILY).periodLabel()
+            val otherFaceLabel = (if (shownPeriod.isDailyBlock) viewPeriod else BudgetPeriod.DAILY).periodLabel()
 
             Card(
                 modifier = Modifier
