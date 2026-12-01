@@ -530,7 +530,7 @@ class BudgetRepositoryImpl @Inject constructor(
             totalBudget = settings.totalBudget.toPlainString(),
             spentAmount = spentAmount.toPlainString(),
             startDate = settings.startDate.toEpochDay() * 86400000,
-            endDate = settings.getPeriodEndDate().toEpochDay() * 86400000,
+            endDate = settings.archiveEndDate.toEpochDay() * 86400000,
             currencyCode = settings.currencyCode,
             periodType = settings.period.name
         )

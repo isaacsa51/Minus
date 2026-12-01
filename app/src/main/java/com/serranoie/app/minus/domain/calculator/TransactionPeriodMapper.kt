@@ -106,7 +106,7 @@ object TransactionPeriodMapper {
         }
 
         val periodStart = budgetSettings.startDate
-        val periodEnd = budgetSettings.getPeriodEndDate()
+        val periodEnd = budgetSettings.getPeriodEndDate(today)
         val effectiveEnd =
             listOfNotNull(transaction.recurrentEndDate?.toLocalDate(), periodEnd, today).minOrNull()
                 ?: periodEnd

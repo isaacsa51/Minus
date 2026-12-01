@@ -382,7 +382,8 @@ class AnalyticsViewModel @Inject constructor(
             period = periodType,
             startDate = startDate,
             endDate = endDate,
-            currencyCode = currencyCode
+            currencyCode = currencyCode,
+            isArchived = true,
         )
     }
 

@@ -120,4 +120,26 @@ class OpenPeriodSettingsTest {
         assertThat(monthly.resolveViewPeriod(null, today)).isEqualTo(BudgetPeriod.MONTHLY)
         assertThat(none.resolveViewPeriod(null, today)).isEqualTo(BudgetPeriod.DAILY)
     }
+
+    @Test
+    fun `archived open period keeps its stored end instead of stretching to today`() {
+        val archived = open(LocalDate.of(2099, 6, 1), LocalDate.of(2099, 6, 10)).copy(isArchived = true)
+        val today = LocalDate.of(2099, 6, 20)
+
+        assertThat(archived.getPeriodEndDate(today)).isEqualTo(LocalDate.of(2099, 6, 10))
+        assertThat(archived.hasEnded(today)).isTrue()
+    }
+
+    @Test
+    fun `archive boundary is the stored end date, falling back to the computed end`() {
+        val finishedLongAgo = open(LocalDate.of(2020, 6, 1), LocalDate.of(2020, 6, 19))
+        val fixed = BudgetSettings(
+            totalBudget = BigDecimal("1000"),
+            period = BudgetPeriod.WEEKLY,
+            startDate = LocalDate.of(2099, 6, 1),
+        )
+
+        assertThat(finishedLongAgo.archiveEndDate).isEqualTo(LocalDate.of(2020, 6, 19))
+        assertThat(fixed.archiveEndDate).isEqualTo(LocalDate.of(2099, 6, 7))
+    }
 }
