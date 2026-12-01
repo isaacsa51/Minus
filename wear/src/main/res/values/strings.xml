@@ -16,8 +16,11 @@
     <string name="overview_budget_title_biweekly">Biweekly budget</string>
     <string name="overview_budget_title_monthly">Monthly budget</string>
     <string name="overview_budget_title_generic">Budget</string>
+    <string name="overview_budget_title_open">Open budget</string>
 
     <string name="overview_ends_today">ends today</string>
+    <string name="overview_whole_balance">whole balance</string>
+    <string name="overview_no_end_date">no end date</string>
     <plurals name="overview_days_left">
         <item quantity="one">%d day left</item>
         <item quantity="other">%d days left</item>

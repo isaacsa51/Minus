@@ -115,7 +115,7 @@ internal fun buildBudgetFormula(request: BudgetFormulaRequest): List<FormulaRow>
                 addCarryOverRows(state, period, metrics)
                 return@buildList
             }
-            if (period != BudgetPeriod.DAILY) {
+            if (!period.isDailyBlock) {
                 val terms = listOf(
                     FormulaTerm.Amount(state.dailyBudget),
                     FormulaTerm.Op("×"),
@@ -155,7 +155,7 @@ internal fun buildBudgetFormula(request: BudgetFormulaRequest): List<FormulaRow>
             val window = blockWindow(state.periodTotalDays, state.daysRemaining, period.toDays())
             val blockEnd = settings?.getPeriodEndDate()?.minusDays(window.daysAfter.toLong())
             val reserved = state.reservedCharges.filter { charge ->
-                period == BudgetPeriod.DAILY || (blockEnd != null && charge.date?.toLocalDate()
+                period.isDailyBlock || (blockEnd != null && charge.date?.toLocalDate()
                     ?.isAfter(blockEnd) == true)
             }
             val reservedTotal = reserved.sumOf { it.amount }
@@ -231,7 +231,7 @@ private fun MutableList<FormulaRow>.addCarryOverRows(
 ) {
     val days = blockWindow(state.periodTotalDays, state.daysRemaining, period.toDays()).daysInBlock
     val allowance = state.dailyBudget.multiply(BigDecimal(days))
-    if (period != BudgetPeriod.DAILY) {
+    if (!period.isDailyBlock) {
         val terms = listOf(
             FormulaTerm.Amount(state.dailyBudget),
             FormulaTerm.Op("×"),

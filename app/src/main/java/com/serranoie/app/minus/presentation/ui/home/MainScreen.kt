@@ -12,6 +12,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.serranoie.app.minus.R
 import com.serranoie.app.minus.domain.model.BudgetPeriod
+import com.serranoie.app.minus.domain.model.resolveViewPeriod
 import com.serranoie.app.minus.domain.shortcut.LauncherShortcut
 import com.serranoie.app.minus.presentation.ui.budget.BudgetViewModel
 import com.serranoie.app.minus.presentation.ui.budget.mvi.intent.BudgetEditorIntent
@@ -61,8 +62,7 @@ fun MainScreen(
     )
 
     val effectiveSelectedPeriod =
-        mainScreenState.selectedViewPeriod ?: budgetUiState.budgetSettings?.period
-        ?: BudgetPeriod.DAILY
+        budgetUiState.budgetSettings.resolveViewPeriod(mainScreenState.selectedViewPeriod)
 
     LaunchedEffect(Unit) {
         onRequestNotificationPermission()

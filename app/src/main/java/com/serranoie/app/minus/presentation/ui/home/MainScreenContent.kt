@@ -92,6 +92,7 @@ import androidx.wear.compose.material.rememberSwipeableState
 import com.serranoie.app.minus.R
 import com.serranoie.app.minus.domain.calculator.pickCategory
 import com.serranoie.app.minus.domain.model.BudgetPeriod
+import com.serranoie.app.minus.domain.model.resolveViewPeriod
 import com.serranoie.app.minus.domain.model.BudgetSettings
 import com.serranoie.app.minus.domain.model.BudgetSplitMode
 import com.serranoie.app.minus.domain.model.BudgetState
@@ -159,7 +160,7 @@ fun MainScreenContent(
     val newCategoryTagEnabled = mainScreenState.newCategoryTagEnabled
     val showBudgetPeriodSheet = mainScreenState.showBudgetPeriodSheet
     val forceBudgetPeriodSheetSetup = mainScreenState.forceBudgetPeriodSheetSetup
-    val selectedViewPeriod = mainScreenState.selectedViewPeriod
+    val selectedViewPeriod = budgetUiState.budgetSettings.resolveViewPeriod(mainScreenState.selectedViewPeriod)
 
     val topSheetState = rememberSwipeableState(TopSheetValue.HalfExpanded)
     var nightMode by remember { mutableStateOf(false) }

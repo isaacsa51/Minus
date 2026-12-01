@@ -70,6 +70,39 @@ class BudgetPillScreenshotTest {
     }
 
     @Test
+    fun budgetPillOpenWholeBalance() {
+        Locale.setDefault(Locale.US)
+        paparazzi.snapshot {
+            MinusTheme {
+                Box(modifier = Modifier.padding(16.dp)) {
+                    BudgetPill(
+                        budgetState = BudgetState(
+                            remainingToday = BigDecimal("1300.00"),
+                            totalSpentToday = BigDecimal("200.00"),
+                            dailyBudget = BigDecimal("1500.00"),
+                            daysRemaining = 1,
+                            progress = 0.13f,
+                            isOverBudget = false,
+                            totalBudget = BigDecimal("1500.00"),
+                            totalSpentInPeriod = BigDecimal("200.00"),
+                            periodTotalDays = 1,
+                        ),
+                        budgetSettings = BudgetSettings(
+                            totalBudget = BigDecimal("1000.00"),
+                            period = BudgetPeriod.OPEN,
+                            startDate = LocalDate.of(2026, 1, 1),
+                            currencyCode = "USD",
+                        ),
+                        viewPeriod = BudgetPeriod.OPEN,
+                        currencyCode = "USD",
+                        onOpenBudgetSheet = { },
+                    )
+                }
+            }
+        }
+    }
+
+    @Test
     fun budgetPillOverBudget() {
         Locale.setDefault(Locale.US)
         paparazzi.snapshot {
