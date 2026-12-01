@@ -1597,8 +1597,7 @@ private fun MainScreenEditorSection(
         onPendingLeftoverClick = { budgetPeriodState.onLeftoverChoiceVisible(true) },
         leftoverChoiceOpen = budgetPeriodState.showLeftoverChoice,
         onOpenWallet = {
-            val noBudget =
-                budgetUiState.budgetSettings == null || budgetUiState.budgetSettings.endDate == null
+            val noBudget = budgetUiState.budgetSettings?.isConfigured != true
             actions.onProcessIntent(
                 MainScreenUiIntent.ShowBudgetPeriodSheet(forceSetup = noBudget)
             )
@@ -1609,8 +1608,7 @@ private fun MainScreenEditorSection(
         selectedViewPeriod = budgetPeriodState.selectedViewPeriod,
         onPeriodSelected = budgetPeriodState.onPeriodSelected,
         onShowBudgetPeriodSheet = {
-            val noBudget =
-                budgetUiState.budgetSettings == null || budgetUiState.budgetSettings.endDate == null
+            val noBudget = budgetUiState.budgetSettings?.isConfigured != true
             actions.onProcessIntent(
                 MainScreenUiIntent.ShowBudgetPeriodSheet(forceSetup = noBudget)
             )

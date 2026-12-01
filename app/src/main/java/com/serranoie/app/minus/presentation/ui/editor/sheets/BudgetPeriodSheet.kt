@@ -2,6 +2,12 @@
 
 package com.serranoie.app.minus.presentation.ui.editor.sheets
 
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.tween
+import com.serranoie.app.minus.presentation.ui.theme.component.MorphCornerShape
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.MutableTransitionState
 import android.content.res.Configuration
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -12,6 +18,8 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,9 +42,11 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.outlined.AllInclusive
 import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.MonetizationOn
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
@@ -57,6 +67,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.ToggleButton
@@ -73,6 +84,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -101,6 +113,7 @@ import com.serranoie.app.minus.navigation.predictiveDismiss
 import com.serranoie.app.minus.navigation.rememberPredictiveDismiss
 import com.serranoie.app.minus.domain.model.BudgetPeriod
 import com.serranoie.app.minus.domain.model.BudgetSettings
+import com.serranoie.app.minus.domain.model.Transaction
 import com.serranoie.app.minus.domain.model.BudgetSplitMode
 import com.serranoie.app.minus.domain.model.BudgetState
 import com.serranoie.app.minus.domain.model.RemainingBudgetStrategy
@@ -116,9 +129,12 @@ import com.serranoie.app.minus.presentation.ui.theme.bodySmallCondensed
 import com.serranoie.app.minus.presentation.ui.theme.colorButton
 import com.serranoie.app.minus.presentation.ui.theme.displaySmallCondensed
 import com.serranoie.app.minus.presentation.ui.theme.component.ButtonRow
+import com.serranoie.app.minus.presentation.ui.theme.component.CustomPaddedListItem
 import com.serranoie.app.minus.presentation.ui.theme.component.PaddedListItemPosition
+import com.serranoie.app.minus.presentation.ui.theme.component.toShape
 import com.serranoie.app.minus.presentation.ui.theme.component.budget.SpendBudgetCard
 import com.serranoie.app.minus.presentation.ui.theme.component.budget.TotalBudgetCard
+import com.serranoie.app.minus.presentation.ui.theme.component.budget.IncomeExpenseCard
 import com.serranoie.app.minus.presentation.ui.theme.component.budget.formula.BudgetFormulaRequest
 import com.serranoie.app.minus.presentation.ui.theme.component.date.DaysLeftCard
 import com.serranoie.app.minus.presentation.ui.theme.labelMediumCondensed
@@ -126,6 +142,7 @@ import com.serranoie.app.minus.presentation.ui.theme.labelSmallCondensed
 import com.serranoie.app.minus.presentation.ui.theme.titleMediumCondensed
 import com.serranoie.app.minus.presentation.util.Utils.confirmFeedback
 import com.serranoie.app.minus.presentation.util.Utils.weakHapticFeedback
+import com.serranoie.app.minus.presentation.util.Utils.toggleFeedback
 import com.serranoie.app.minus.presentation.util.font.format.CurrencyAmountInputVisualTransformation
 import com.serranoie.app.minus.presentation.util.font.format.localizedFormatter
 import com.serranoie.app.minus.presentation.util.font.format.symbolOnlyCurrencyFormat
@@ -145,6 +162,8 @@ const val BUDGET_PERIOD_APPLY_BUTTON_TAG = "BudgetPeriodSheet.ApplyButton"
 const val BUDGET_PERIOD_BUDGET_INPUT_TAG = "BudgetPeriodSheet.BudgetInput"
 const val BUDGET_PERIOD_PREVIOUS_VALUES_TAG = "BudgetPeriodSheet.PreviousValues"
 const val BUDGET_PERIOD_DATE_ROW_TAG = "BudgetPeriodSheet.DateRow"
+const val BUDGET_PERIOD_OPEN_TOGGLE_TAG = "BudgetPeriodSheet.OpenToggle"
+const val BUDGET_PERIOD_CLEAR_HORIZON_TAG = "BudgetPeriodSheet.ClearHorizon"
 const val BUDGET_PERIOD_CURRENCY_ROW_TAG = "BudgetPeriodSheet.CurrencyRow"
 const val BUDGET_PERIOD_NEXT_BUTTON_TAG = "BudgetPeriodSheet.NextButton"
 const val BUDGET_PERIOD_SPLIT_TOGGLE_ROW_TAG = "BudgetPeriodSheet.SplitToggleRow"
@@ -168,6 +187,7 @@ fun BudgetPeriodSheet(
     startInEditMode: Boolean = false,
     pendingExpensesCount: Int = 0,
     onShowFormula: ((BudgetFormulaRequest) -> Unit)? = null,
+    transactions: List<Transaction> = emptyList(),
 ) {
     val haptic = LocalHapticFeedback.current
     val currencyFormat = remember(currencyCode) {
@@ -278,6 +298,7 @@ fun BudgetPeriodSheet(
                 endDateAsDate = endDateAsDate,
                 available = available,
                 onShowFormula = onShowFormula,
+                transactions = transactions,
                 onPeriodSelected = { p ->
                     logcat { "User selected period chip: $p (previous=$periodCache)" }
                     periodCache = p
@@ -356,6 +377,7 @@ private fun ViewBudgetContent(
     onFinishEarlyClick: () -> Unit,
     showFinishEarly: Boolean,
     onShowFormula: ((BudgetFormulaRequest) -> Unit)?,
+    transactions: List<Transaction>,
 ) {
     val view = LocalView.current
     Column(
@@ -404,70 +426,79 @@ private fun ViewBudgetContent(
             currency = currencyCode,
         )
 
-        Row(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .height(120.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(
+        if (budgetSettings?.period == BudgetPeriod.OPEN) {
+            IncomeExpenseCard(
+                transactions = transactions,
+                currency = currencyCode,
+                since = budgetSettings.startDate,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        } else {
+            Row(
                 modifier =
                     Modifier
-                        .weight(1.65f)
-                        .fillMaxHeight(),
-                contentAlignment = Alignment.Center,
+                        .fillMaxWidth()
+                        .height(120.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                TotalBudgetCard(
-                    budget = totalBudget,
-                    budgetState = budgetState,
-                    budgetSettings = budgetSettings,
-                    currencyCode = currencyCode,
-                    bigVariant = false,
-                    modifier = Modifier.fillMaxWidth(),
-                    startDate = startDateAsDate,
-                    finishDate = endDateAsDate,
-                )
-            }
-
-            if (endDateAsDate != null) {
                 Box(
                     modifier =
                         Modifier
-                            .weight(1f)
+                            .weight(1.65f)
                             .fillMaxHeight(),
                     contentAlignment = Alignment.Center,
                 ) {
-                    DaysLeftCard(
+                    TotalBudgetCard(
+                        budget = totalBudget,
+                        budgetState = budgetState,
+                        budgetSettings = budgetSettings,
+                        currencyCode = currencyCode,
+                        bigVariant = false,
+                        modifier = Modifier.fillMaxWidth(),
                         startDate = startDateAsDate,
                         finishDate = endDateAsDate,
                     )
                 }
-            } else {
-                // NOTE: this behavior shouldn't happen, sheet need to render new budget state.
-                Card(
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .height(120.dp),
-                    colors =
-                        CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                        ),
-                    shape = MaterialTheme.shapes.medium,
-                ) {
+
+                if (endDateAsDate != null) {
                     Box(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .fillMaxHeight(),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(
-                            text = stringResource(R.string.no_ending_date),
-                            style = MaterialTheme.typography.bodySmallEmphasized,
-                            textAlign = TextAlign.Center,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(16.dp),
+                        DaysLeftCard(
+                            startDate = startDateAsDate,
+                            finishDate = endDateAsDate,
                         )
+                    }
+                } else {
+                    // NOTE: this behavior shouldn't happen, sheet need to render new budget state.
+                    Card(
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .height(120.dp),
+                        colors =
+                            CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                            ),
+                        shape = MaterialTheme.shapes.medium,
+                    ) {
+                        Box(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = stringResource(R.string.no_ending_date),
+                                style = MaterialTheme.typography.bodySmallEmphasized,
+                                textAlign = TextAlign.Center,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(16.dp),
+                            )
+                        }
                     }
                 }
             }
@@ -475,92 +506,94 @@ private fun ViewBudgetContent(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Text(
-            text = stringResource(R.string.budget_split_logic),
-            style = MaterialTheme.typography.titleMediumCondensed,
-            modifier = Modifier.padding(bottom = 12.dp),
-        )
+        if (budgetSettings?.period != BudgetPeriod.OPEN) {
+            Text(
+                text = stringResource(R.string.budget_split_logic),
+                style = MaterialTheme.typography.titleMediumCondensed,
+                modifier = Modifier.padding(bottom = 12.dp),
+            )
 
-        if (totalDays > 0 && available.isNotEmpty()) {
-            FlowRow(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .selectableGroup()
-                    .testTag(BUDGET_PERIOD_SPLIT_TOGGLE_ROW_TAG),
-                horizontalArrangement = Arrangement.spacedBy(
-                    ButtonGroupDefaults.ConnectedSpaceBetween
-                ),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                available.forEachIndexed { index, p ->
-                    val isSelected = p == periodCache
-                    ToggleButton(
-                        checked = isSelected,
-                        onCheckedChange = {
-                            view.confirmFeedback()
-                            onPeriodSelected(p)
-                        },
-                        shapes = when (index) {
-                            0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                            available.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-                            else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                        },
-                        modifier = Modifier
-                            .weight(1f)
-                            .semantics {
-                                role = Role.RadioButton
-                                selected = isSelected
-                            }
-                            .testTag(budgetPeriodToggleTag(p)),
-                        colors = ToggleButtonDefaults.toggleButtonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                            checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                    ) {
-                        Text(
-                            text = periodLabel(p),
-                            style = if (isSelected) {
-                                MaterialTheme.typography.labelMediumEmphasized
-                            } else {
-                                MaterialTheme.typography.labelMediumCondensed
+            if (totalDays > 0 && available.isNotEmpty()) {
+                FlowRow(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .selectableGroup()
+                        .testTag(BUDGET_PERIOD_SPLIT_TOGGLE_ROW_TAG),
+                    horizontalArrangement = Arrangement.spacedBy(
+                        ButtonGroupDefaults.ConnectedSpaceBetween
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    available.forEachIndexed { index, p ->
+                        val isSelected = p == periodCache
+                        ToggleButton(
+                            checked = isSelected,
+                            onCheckedChange = {
+                                view.confirmFeedback()
+                                onPeriodSelected(p)
                             },
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+                            shapes = when (index) {
+                                0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                                available.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                                else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                            },
+                            modifier = Modifier
+                                .weight(1f)
+                                .semantics {
+                                    role = Role.RadioButton
+                                    selected = isSelected
+                                }
+                                .testTag(budgetPeriodToggleTag(p)),
+                            colors = ToggleButtonDefaults.toggleButtonColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                                checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            )
+                        ) {
+                            Text(
+                                text = periodLabel(p),
+                                style = if (isSelected) {
+                                    MaterialTheme.typography.labelMediumEmphasized
+                                } else {
+                                    MaterialTheme.typography.labelMediumCondensed
+                                },
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
                 }
-            }
 
-            Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(4.dp))
 
-            val splitMode = budgetSettings?.effectiveSplitMode ?: BudgetSplitMode.DYNAMIC
-            val formulaTip = stringResource(R.string.budget_formula_tip_hold_pill)
-            val openFormula = if (onShowFormula != null && budgetState != null) {
-                val request = BudgetFormulaRequest(
-                    budgetState, budgetSettings, periodCache, splitMode, currencyCode, tip = formulaTip,
-                )
-                fun() {
-                    view.weakHapticFeedback()
-                    onShowFormula(request)
+                val splitMode = budgetSettings?.effectiveSplitMode ?: BudgetSplitMode.DYNAMIC
+                val formulaTip = stringResource(R.string.budget_formula_tip_hold_pill)
+                val openFormula = if (onShowFormula != null && budgetState != null) {
+                    val request = BudgetFormulaRequest(
+                        budgetState, budgetSettings, periodCache, splitMode, currencyCode, tip = formulaTip,
+                    )
+                    fun() {
+                        view.weakHapticFeedback()
+                        onShowFormula(request)
+                    }
+                } else {
+                    null
                 }
-            } else {
-                null
+                CalculatedSplitCard(
+                    periodCache = periodCache,
+                    allocation = budgetState?.allocationFor(periodCache, splitMode) ?: BigDecimal.ZERO,
+                    splitMode = splitMode,
+                    currencyFormat = currencyFormat,
+                    totalBudget = budgetState?.totalBudget ?: BigDecimal.ZERO,
+                    remaining = (budgetState?.totalBudget ?: BigDecimal.ZERO)
+                        .subtract(budgetState?.totalSpentInPeriod ?: BigDecimal.ZERO),
+                    totalDays = totalDays,
+                    daysRemaining = budgetState?.daysRemaining ?: 0,
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = openFormula,
+                )
             }
-            CalculatedSplitCard(
-                periodCache = periodCache,
-                allocation = budgetState?.allocationFor(periodCache, splitMode) ?: BigDecimal.ZERO,
-                splitMode = splitMode,
-                currencyFormat = currencyFormat,
-                totalBudget = budgetState?.totalBudget ?: BigDecimal.ZERO,
-                remaining = (budgetState?.totalBudget ?: BigDecimal.ZERO)
-                    .subtract(budgetState?.totalSpentInPeriod ?: BigDecimal.ZERO),
-                totalDays = totalDays,
-                daysRemaining = budgetState?.daysRemaining ?: 0,
-                modifier = Modifier.fillMaxWidth(),
-                onClick = openFormula,
-            )
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -655,6 +688,36 @@ private fun RolloverPreviewBanner(
     }
 }
 
+internal fun editedBudgetSettings(
+    base: BudgetSettings,
+    totalBudget: BigDecimal,
+    start: LocalDate,
+    end: LocalDate?,
+    currencyCode: String,
+    strategy: RemainingBudgetStrategy,
+    splitMode: BudgetSplitMode,
+    open: Boolean,
+): BudgetSettings {
+    val periodDays = if (open) 1 else end?.let { ChronoUnit.DAYS.between(start, it).toInt() + 1 } ?: 1
+    val period = when {
+        open -> BudgetPeriod.OPEN
+        periodDays >= 30 -> BudgetPeriod.MONTHLY
+        periodDays >= 14 -> BudgetPeriod.BIWEEKLY
+        periodDays >= 7 -> BudgetPeriod.WEEKLY
+        else -> BudgetPeriod.DAILY
+    }
+    return base.copy(
+        totalBudget = totalBudget,
+        startDate = start,
+        endDate = end,
+        daysInPeriod = periodDays,
+        currencyCode = currencyCode,
+        remainingBudgetStrategy = strategy,
+        splitMode = if (open) BudgetSplitMode.DYNAMIC else splitMode,
+        period = period,
+    )
+}
+
 @Composable
 fun EditBudgetContent(
     budgetSettings: BudgetSettings?,
@@ -720,8 +783,12 @@ fun EditBudgetContent(
     var currencyCache by remember(currentCurrency) { mutableStateOf(currentCurrency) }
     var strategyCache by remember(currentStrategy) { mutableStateOf(currentStrategy) }
     var splitModeCache by remember(currentSplitMode) { mutableStateOf(currentSplitMode) }
+    var openCache by remember(budgetSettings?.period) {
+        mutableStateOf(budgetSettings?.period == BudgetPeriod.OPEN)
+    }
 
     var showDateSelector by remember { mutableStateOf(false) }
+    var revealClearHorizon by remember { mutableStateOf(false) }
     var showCurrencyPicker by remember { mutableStateOf(false) }
     var showBehaviour by remember { mutableStateOf(false) }
     var showPreviousValues by remember { mutableStateOf(false) }
@@ -729,7 +796,8 @@ fun EditBudgetContent(
     val parsedBudget = budgetText.toBigDecimalOrNull()?.movePointLeft(currencyFractionDigits)
         ?: BigDecimal.ZERO
     val totalDays = endCache?.let { ChronoUnit.DAYS.between(startCache, it).toInt() + 1 } ?: 0
-    val canApply = parsedBudget > BigDecimal.ZERO && totalDays > 0
+    val hasValidLength = if (openCache) endCache == null || totalDays > 0 else totalDays > 0
+    val canApply = parsedBudget > BigDecimal.ZERO && hasValidLength
 
     val validationMessage =
         when {
@@ -737,6 +805,10 @@ fun EditBudgetContent(
                 stringResource(
                     R.string.budget_validation_major_zero,
                 )
+            }
+
+            openCache && endCache == null -> {
+                null
             }
 
             endCache == null -> {
@@ -756,55 +828,63 @@ fun EditBudgetContent(
 
     fun applySettings() {
         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-        val periodDays =
-            endCache?.let { ChronoUnit.DAYS.between(startCache, it).toInt() + 1 } ?: 1
-        val period =
-            when {
-                periodDays >= 30 -> BudgetPeriod.MONTHLY
-                periodDays >= 14 -> BudgetPeriod.BIWEEKLY
-                periodDays >= 7 -> BudgetPeriod.WEEKLY
-                else -> BudgetPeriod.DAILY
-            }
-        val newSettings =
-            (budgetSettings ?: BudgetSettings.DEFAULT).copy(
-                totalBudget = parsedBudget,
-                startDate = startCache,
-                endDate = endCache,
-                daysInPeriod = periodDays,
-                currencyCode = currencyCache,
-                remainingBudgetStrategy = strategyCache,
-                splitMode = splitModeCache,
-                period = period,
-            )
+        val newSettings = editedBudgetSettings(
+            base = budgetSettings ?: BudgetSettings.DEFAULT,
+            totalBudget = parsedBudget,
+            start = startCache,
+            end = endCache,
+            currencyCode = currencyCache,
+            strategy = strategyCache,
+            splitMode = splitModeCache,
+            open = openCache,
+        )
         logcat("BudgetPeriodSheet") {
-            "Apply tapped: budget=$parsedBudget, start=$startCache, end=$endCache, periodDays=$periodDays, resolvedPeriod=$period, strategy=$strategyCache, splitMode=$splitModeCache, currency=$currencyCache"
+            "Apply tapped: budget=$parsedBudget, start=$startCache, end=$endCache, resolvedPeriod=${newSettings.period}, strategy=$strategyCache, splitMode=${newSettings.splitMode}, currency=$currencyCache"
         }
         onApply(newSettings)
     }
 
-    val behaviourDismiss = rememberPredictiveDismiss(enabled = showBehaviour) {
+    val editStep = when {
+        showDateSelector -> EditStep.DATES
+        showBehaviour -> EditStep.BEHAVIOUR
+        else -> EditStep.FORM
+    }
+    val behaviourDismiss = rememberPredictiveDismiss(enabled = editStep != EditStep.FORM) {
+        showDateSelector = false
         showBehaviour = false
     }
 
     val behaviourSlideSpec = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
-    val behaviourFadeSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val behaviourFadeOutSpec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
 
     AnimatedContent(
         modifier = Modifier.predictiveDismiss(behaviourDismiss),
-        targetState = showBehaviour,
+        targetState = editStep,
         transitionSpec = {
-            val direction = if (targetState) 1 else -1
+            val direction = if (targetState != EditStep.FORM) 1 else -1
             (
                 slideInHorizontally(animationSpec = behaviourSlideSpec) { direction * it / 3 } +
-                    fadeIn(behaviourFadeSpec)
+                    fadeIn(tween(durationMillis = 210, delayMillis = 90, easing = LinearOutSlowInEasing))
             ).togetherWith(
                 slideOutHorizontally(animationSpec = behaviourSlideSpec) { -direction * it / 3 } +
-                    fadeOut(behaviourFadeSpec),
+                    fadeOut(behaviourFadeOutSpec),
             )
         },
         label = "editBudgetStep",
-    ) { behaviourStep ->
-        if (behaviourStep) {
+    ) { step ->
+        if (step == EditStep.DATES) {
+            FinishDateSelector(
+                totalBudget = parsedBudget,
+                currencyCode = currencyCache,
+                onBackPressed = { showDateSelector = false },
+                onApply = { newStart, newEnd, _ ->
+                    startCache = newStart
+                    endCache = newEnd
+                    revealClearHorizon = openCache
+                    showDateSelector = false
+                },
+            )
+        } else if (step == EditStep.BEHAVIOUR) {
             BudgetBehaviourContent(
                 strategy = strategyCache,
                 splitMode = splitModeCache,
@@ -823,7 +903,7 @@ fun EditBudgetContent(
                         .navigationBarsPadding(),
             ) {
                 Text(
-                    text = title,
+                    text = if (openCache) stringResource(R.string.open_budget_title) else title,
                     style = MaterialTheme.typography.titleLargeEmphasized,
                     modifier =
                         Modifier
@@ -1000,22 +1080,75 @@ fun EditBudgetContent(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                val showPreviousPeriodChip = previousPeriodDays > 0 && endCache == null
+                val showPreviousPeriodChip = !openCache && previousPeriodDays > 0 && endCache == null
+                val showClearHorizonChip = openCache && endCache != null
+                val showChip = showPreviousPeriodChip || showClearHorizonChip
+
+                CustomPaddedListItem(
+                    onClick = {
+                        openCache = !openCache
+                        view.toggleFeedback()
+                    },
+                    position = PaddedListItemPosition.First,
+                    modifier = Modifier.testTag(BUDGET_PERIOD_OPEN_TOGGLE_TAG),
+                    background = MaterialTheme.colorScheme.surfaceContainer,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(44.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.primaryContainer),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.AllInclusive,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(16.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.open_period_toggle_title),
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                        Text(
+                            text = stringResource(R.string.open_period_toggle_subtitle),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(16.dp))
+                    Switch(
+                        checked = openCache,
+                        onCheckedChange = {
+                            openCache = it
+                            view.toggleFeedback()
+                        },
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(3.dp))
 
                 ButtonRow(
                     modifier = Modifier.testTag(BUDGET_PERIOD_DATE_ROW_TAG),
                     position = if (showPreviousPeriodChip) {
-                        PaddedListItemPosition.Single
+                        PaddedListItemPosition.Last
                     } else {
-                        PaddedListItemPosition.First
+                        PaddedListItemPosition.Middle
                     },
                     icon = Icons.Outlined.CalendarToday,
-                    label = stringResource(R.string.budget_duration_label),
+                    label = stringResource(
+                        if (openCache) R.string.open_period_horizon_label else R.string.budget_duration_label,
+                    ),
                     description =
-                        if (endCache != null) {
-                            "${startCache.let(dateFormatter)} — ${endCache?.let(dateFormatter)}"
-                        } else {
-                            stringResource(R.string.budget_no_date_defined)
+                        when {
+                            endCache != null ->
+                                "${startCache.let(dateFormatter)} — ${endCache?.let(dateFormatter)}"
+                            openCache -> stringResource(R.string.open_period_no_horizon)
+                            else -> stringResource(R.string.budget_no_date_defined)
                         },
                     onClick = { showDateSelector = true },
                 ) {
@@ -1056,16 +1189,74 @@ fun EditBudgetContent(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(if (showPreviousPeriodChip) 12.dp else 3.dp))
+                val clearHorizonState = remember {
+                    MutableTransitionState(showClearHorizonChip && !revealClearHorizon)
+                }
+                clearHorizonState.targetState = showClearHorizonChip
+                AnimatedVisibility(
+                    visibleState = clearHorizonState,
+                    enter = expandVertically(
+                        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+                        expandFrom = Alignment.Top,
+                    ) + fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()),
+                    exit = shrinkVertically(
+                        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+                        shrinkTowards = Alignment.Top,
+                    ) + fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
+                ) {
+                    Column {
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Surface(
+                        onClick = { endCache = null },
+                        shape = PaddedListItemPosition.Last.toShape(),
+                        color = MaterialTheme.colorScheme.errorContainer,
+                        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag(BUDGET_PERIOD_CLEAR_HORIZON_TAG),
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .heightIn(min = 46.dp)
+                                .padding(horizontal = 16.dp),
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                Icons.Rounded.Close,
+                                contentDescription = null,
+                                modifier = Modifier.size(ButtonDefaults.IconSize),
+                            )
+                            Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
+                            Text(
+                                stringResource(R.string.open_period_clear_horizon),
+                                style = MaterialTheme.typography.labelLargeEmphasized,
+                            )
+                        }
+                    }
+                    }
+                }
+
+                val chipGap by animateDpAsState(
+                    targetValue = if (showChip) 12.dp else 3.dp,
+                    animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
+                    label = "currencyGap",
+                )
+                val currencyDetach by animateFloatAsState(
+                    targetValue = if (showChip) 1f else 0f,
+                    animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
+                    label = "currencyShape",
+                )
+                Spacer(modifier = Modifier.height(chipGap))
 
                 val currencyDisplay = SupportedCurrency.findByCode(currencyCache)
                 ButtonRow(
                     modifier = Modifier.testTag(BUDGET_PERIOD_CURRENCY_ROW_TAG),
-                    position = if (showPreviousPeriodChip) {
-                        PaddedListItemPosition.Single
-                    } else {
-                        PaddedListItemPosition.Last
-                    },
+                    shape = MorphCornerShape(
+                        from = PaddedListItemPosition.Last.toShape(),
+                        to = PaddedListItemPosition.Single.toShape(),
+                        fraction = currencyDetach,
+                    ),
                     icon = Icons.Outlined.MonetizationOn,
                     label = stringResource(R.string.budget_base_currency_label),
                     description = currencyDisplay?.displayName() ?: currencyCache,
@@ -1126,7 +1317,7 @@ fun EditBudgetContent(
                 Button(
                     onClick = {
                         view.weakHapticFeedback()
-                        showBehaviour = true
+                        if (openCache) applySettings() else showBehaviour = true
                     },
                     shapes = ButtonDefaults.shapes(),
                     modifier =
@@ -1136,40 +1327,16 @@ fun EditBudgetContent(
                             .testTag(BUDGET_PERIOD_NEXT_BUTTON_TAG),
                     enabled = canApply,
                 ) {
-                    Text(stringResource(R.string.next), style = MaterialTheme.typography.labelMediumEmphasized)
+                    Text(
+                        if (openCache) buttonLabel else stringResource(R.string.next),
+                        style = MaterialTheme.typography.labelMediumEmphasized,
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(24.dp))
 
             }
         }
-    }
-
-    AnimatedVisibility(
-        visible = showDateSelector,
-        enter =
-            fadeIn(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()) +
-                slideInHorizontally(
-                    animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
-                    initialOffsetX = { fullWidth -> fullWidth },
-                ),
-        exit =
-            fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()) +
-                slideOutHorizontally(
-                    animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
-                    targetOffsetX = { fullWidth -> fullWidth },
-                ),
-    ) {
-        FinishDateSelector(
-            totalBudget = parsedBudget,
-            currencyCode = currencyCache,
-            onBackPressed = { showDateSelector = false },
-            onApply = { newStart, newEnd, _ ->
-                startCache = newStart
-                endCache = newEnd
-                showDateSelector = false
-            },
-        )
     }
 
     if (showCurrencyPicker) {
@@ -1342,3 +1509,4 @@ private fun EditEmptyModePreview() {
     }
 }
 
+private enum class EditStep { FORM, BEHAVIOUR, DATES }

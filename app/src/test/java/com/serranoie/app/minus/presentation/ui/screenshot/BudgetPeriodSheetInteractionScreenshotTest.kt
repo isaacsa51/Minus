@@ -32,6 +32,8 @@ import com.serranoie.app.minus.domain.model.RemainingBudgetStrategy
 import com.serranoie.app.minus.presentation.ui.editor.sheets.BudgetBehaviourContent
 import com.serranoie.app.minus.presentation.ui.editor.sheets.BUDGET_PERIOD_EDIT_BUTTON_TAG
 import com.serranoie.app.minus.presentation.ui.editor.sheets.BUDGET_PERIOD_SHEET_TAG
+import com.serranoie.app.minus.presentation.ui.editor.sheets.BUDGET_PERIOD_CLEAR_HORIZON_TAG
+import com.serranoie.app.minus.presentation.ui.editor.sheets.BUDGET_PERIOD_DATE_ROW_TAG
 import com.serranoie.app.minus.presentation.ui.editor.sheets.BudgetPeriodSheet
 import com.serranoie.app.minus.presentation.ui.editor.sheets.budgetPeriodToggleTag
 import com.serranoie.app.minus.presentation.ui.editor.sheets.budgetSplitModeOptionTag
@@ -41,6 +43,8 @@ import me.saket.touchrobot.rememberTouchRobot
 import org.junit.Rule
 import org.junit.Test
 import java.math.BigDecimal
+import java.time.LocalDateTime
+import com.serranoie.app.minus.domain.model.Transaction
 import java.time.LocalDate
 import java.util.Locale
 import kotlin.time.Duration.Companion.milliseconds
@@ -286,6 +290,137 @@ class BudgetPeriodSheetInteractionScreenshotTest {
 		assertThat(sheetFling).isEqualTo(Velocity.Zero)
 		assertThat(overscrolled.y).isGreaterThan(0f)
 	}
+
+	@Test
+	fun editModeOpenNoHorizon() {
+		Locale.setDefault(Locale.US)
+
+		paparazzi.snapshot {
+			MinusTheme {
+				BudgetPeriodSheet(
+					budgetSettings = openBudgetSettings,
+					budgetState = sampleBudgetState,
+					selectedPeriod = BudgetPeriod.DAILY,
+					currencyCode = "USD",
+					onPeriodSelected = {},
+					onSaveBudget = {},
+					startInEditMode = true,
+				)
+			}
+		}
+	}
+
+	@Test
+	fun removeLimitCollapsesIntoTheCurrencyRow() {
+		Locale.setDefault(Locale.US)
+
+		val view = ComposeView(paparazzi.context).apply {
+			setContent {
+				MinusTheme {
+					BudgetPeriodSheet(
+						budgetSettings = openBudgetSettings.copy(endDate = LocalDate.of(2026, 1, 20)),
+						budgetState = sampleBudgetState,
+						selectedPeriod = BudgetPeriod.DAILY,
+						currencyCode = "USD",
+						onPeriodSelected = {},
+						onSaveBudget = {},
+						startInEditMode = true,
+					)
+
+					val touchRobot = rememberTouchRobot()
+					LaunchedEffect(Unit) {
+						touchRobot.onNode(hasTestTag(BUDGET_PERIOD_CLEAR_HORIZON_TAG)).performGesture {
+							click(center)
+						}
+					}
+				}
+			}
+		}
+
+		paparazzi.gif(view, start = 1, end = 900)
+	}
+
+	@Test
+	fun dateRowOpensTheRangePickerAsTheNextStep() {
+		Locale.setDefault(Locale.US)
+
+		val view = ComposeView(paparazzi.context).apply {
+			setContent {
+				MinusTheme {
+					BudgetPeriodSheet(
+						budgetSettings = openBudgetSettings.copy(endDate = LocalDate.of(2026, 1, 20)),
+						budgetState = sampleBudgetState,
+						selectedPeriod = BudgetPeriod.DAILY,
+						currencyCode = "USD",
+						onPeriodSelected = {},
+						onSaveBudget = {},
+						startInEditMode = true,
+					)
+
+					val touchRobot = rememberTouchRobot()
+					LaunchedEffect(Unit) {
+						touchRobot.onNode(hasTestTag(BUDGET_PERIOD_DATE_ROW_TAG)).performGesture {
+							click(center)
+						}
+					}
+				}
+			}
+		}
+
+		paparazzi.gif(view, start = 1, end = 900)
+	}
+
+	@Test
+	fun editModeOpenWithHorizon() {
+		Locale.setDefault(Locale.US)
+
+		paparazzi.snapshot {
+			MinusTheme {
+				BudgetPeriodSheet(
+					budgetSettings = openBudgetSettings.copy(endDate = LocalDate.of(2026, 1, 20)),
+					budgetState = sampleBudgetState,
+					selectedPeriod = BudgetPeriod.DAILY,
+					currencyCode = "USD",
+					onPeriodSelected = {},
+					onSaveBudget = {},
+					startInEditMode = true,
+				)
+			}
+		}
+	}
+
+	@Test
+	fun viewModeOpen() {
+		Locale.setDefault(Locale.US)
+
+		paparazzi.snapshot {
+			MinusTheme {
+				BudgetPeriodSheet(
+					budgetSettings = openBudgetSettings,
+					budgetState = sampleBudgetState.copy(daysRemaining = 1, periodTotalDays = 1),
+					selectedPeriod = BudgetPeriod.DAILY,
+					currencyCode = "USD",
+					onPeriodSelected = {},
+					onSaveBudget = {},	transactions = openPeriodTransactions,
+				)
+			}
+		}
+	}
+
+	private val openPeriodTransactions = listOf(
+		Transaction(amount = BigDecimal("-1200.00"), comment = "Freelance", date = LocalDateTime.of(2026, 1, 3, 9, 0)),
+		Transaction(amount = BigDecimal("85.50"), comment = "Groceries", date = LocalDateTime.of(2026, 1, 4, 18, 0)),
+		Transaction(amount = BigDecimal("-400.00"), comment = "Refund", date = LocalDateTime.of(2026, 1, 6, 11, 0)),
+		Transaction(amount = BigDecimal("12.99"), comment = "Spotify", date = LocalDateTime.of(2026, 1, 7, 8, 0)),
+	)
+
+	private val openBudgetSettings = BudgetSettings(
+		totalBudget = BigDecimal("900.00"),
+		period = BudgetPeriod.OPEN,
+		startDate = LocalDate.of(2026, 1, 1),
+		endDate = null,
+		currencyCode = "USD",
+	)
 
 	private val sampleBudgetSettings = BudgetSettings(
 		totalBudget = BigDecimal("900.00"),
