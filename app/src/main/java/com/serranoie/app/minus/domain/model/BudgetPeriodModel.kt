@@ -190,7 +190,10 @@ data class BudgetSettings(
     val creditCardCutoffDay: Int? = null,
     val splitMode: BudgetSplitMode = BudgetSplitMode.DYNAMIC,
     val rollOverAppliedDate: LocalDate? = null,
+    val isArchived: Boolean = false,
 ) {
+    val archiveEndDate: LocalDate get() = endDate ?: getPeriodEndDate()
+
     fun getDaysForPeriod(): Int {
         return when (period) {
             BudgetPeriod.DAILY -> 1
@@ -204,7 +207,8 @@ data class BudgetSettings(
     /** An OPEN period is complete without an end date; fixed periods need one. */
     val isConfigured: Boolean get() = period == BudgetPeriod.OPEN || endDate != null
 
-    fun hasEnded(today: LocalDate): Boolean = period != BudgetPeriod.OPEN && today.isAfter(getPeriodEndDate())
+    fun hasEnded(today: LocalDate): Boolean =
+        (period != BudgetPeriod.OPEN || isArchived) && today.isAfter(getPeriodEndDate(today))
 
     fun rollOpenHorizon(today: LocalDate): BudgetSettings =
         if (period == BudgetPeriod.OPEN) copy(endDate = getPeriodEndDate(today)) else this
@@ -219,7 +223,7 @@ data class BudgetSettings(
     }
 
     fun getPeriodEndDate(today: LocalDate = LocalDate.now()): LocalDate = when {
-        period == BudgetPeriod.OPEN -> maxOf(endDate ?: today, today)
+        period == BudgetPeriod.OPEN && !isArchived -> maxOf(endDate ?: today, today)
         else -> endDate ?: startDate.plusDays(getDaysForPeriod().toLong() - 1)
     }
 
