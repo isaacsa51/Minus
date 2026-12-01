@@ -52,7 +52,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-internal enum class BudgetPeriodKind { DAILY, WEEKLY, BIWEEKLY, MONTHLY, UNKNOWN }
+internal enum class BudgetPeriodKind { DAILY, WEEKLY, BIWEEKLY, MONTHLY, OPEN, UNKNOWN }
 
 internal data class PeriodOverviewUiState(
     val loading: Boolean = true,
@@ -65,6 +65,7 @@ internal data class PeriodOverviewUiState(
     val periodEndText: String = "",
     val period: BudgetPeriodKind = BudgetPeriodKind.UNKNOWN,
     val daysRemaining: Int = 0,
+    val isWholeBalance: Boolean = false,
     val currencySymbol: String = "$",
     val symbolAtEnd: Boolean = false,
 )
@@ -176,7 +177,9 @@ private fun StatusText(text: String) {
 
 @Composable
 private fun WearBudgetDisplay(state: PeriodOverviewUiState) {
-    val daysLeftText = if (state.daysRemaining <= 0) {
+    val daysLeftText = if (state.isWholeBalance) {
+        stringResource(R.string.overview_whole_balance)
+    } else if (state.daysRemaining <= 0) {
         stringResource(R.string.overview_ends_today)
     } else {
         pluralStringResource(R.plurals.overview_days_left, state.daysRemaining, state.daysRemaining)
@@ -238,7 +241,7 @@ private fun WearBudgetDisplay(state: PeriodOverviewUiState) {
                 )
                 DaysLeftPill(daysLeftText)
                 Text(
-                    text = state.periodEndText,
+                    text = if (state.isWholeBalance) stringResource(R.string.overview_no_end_date) else state.periodEndText,
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
@@ -282,6 +285,7 @@ private fun BudgetPeriodKind.titleRes(): Int = when (this) {
     BudgetPeriodKind.WEEKLY -> R.string.overview_budget_title_weekly
     BudgetPeriodKind.BIWEEKLY -> R.string.overview_budget_title_biweekly
     BudgetPeriodKind.MONTHLY -> R.string.overview_budget_title_monthly
+    BudgetPeriodKind.OPEN -> R.string.overview_budget_title_open
     BudgetPeriodKind.UNKNOWN -> R.string.overview_budget_title_generic
 }
 
@@ -291,6 +295,7 @@ internal fun BudgetStatePayload?.toOverviewUiState(): PeriodOverviewUiState {
     if (!hasBudget) return PeriodOverviewUiState(loading = false, hasBudget = false)
 
     val headlineSource = if (isOverBudget) remainingInPeriod else remainingToday
+    val periodKind = budgetPeriodKind(period)
     return PeriodOverviewUiState(
         loading = false,
         hasBudget = true,
@@ -300,8 +305,9 @@ internal fun BudgetStatePayload?.toOverviewUiState(): PeriodOverviewUiState {
         budgetTotalText = formatMoney(currencySymbol, symbolAtEnd, totalBudget),
         periodStartText = formatDay(periodStartEpochDay),
         periodEndText = formatDay(periodEndEpochDay),
-        period = budgetPeriodKind(period),
+        period = periodKind,
         daysRemaining = daysRemaining,
+        isWholeBalance = periodKind == BudgetPeriodKind.OPEN && daysRemaining <= 1,
         currencySymbol = currencySymbol,
         symbolAtEnd = symbolAtEnd,
     )
@@ -312,6 +318,7 @@ private fun budgetPeriodKind(raw: String): BudgetPeriodKind = when (raw.uppercas
     "WEEKLY" -> BudgetPeriodKind.WEEKLY
     "BIWEEKLY" -> BudgetPeriodKind.BIWEEKLY
     "MONTHLY" -> BudgetPeriodKind.MONTHLY
+    "OPEN" -> BudgetPeriodKind.OPEN
     else -> BudgetPeriodKind.UNKNOWN
 }
 
@@ -352,6 +359,30 @@ private fun PeriodOverviewPreview() {
                 periodEndText = "Sep 30",
                 period = BudgetPeriodKind.MONTHLY,
                 daysRemaining = 12,
+            ),
+            onAddExpense = {},
+            onManualSync = {},
+        )
+    }
+}
+
+@Preview(device = "id:wearos_small_round", showBackground = true, showSystemUi = true)
+@Composable
+private fun PeriodOverviewOpenWholeBalancePreview() {
+    MinusTheme {
+        PeriodOverviewScreen(
+            state = PeriodOverviewUiState(
+                loading = false,
+                hasBudget = true,
+                headlineAmount = "$1,300.00",
+                progress = 0.13f,
+                isOverBudget = false,
+                budgetTotalText = "$1,500.00",
+                periodStartText = "Nov 1",
+                periodEndText = "Dec 1",
+                period = BudgetPeriodKind.OPEN,
+                daysRemaining = 1,
+                isWholeBalance = true,
             ),
             onAddExpense = {},
             onManualSync = {},
