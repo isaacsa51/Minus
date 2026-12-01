@@ -56,11 +56,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
 import java.math.BigDecimal
 import java.time.LocalDate
 import java.time.LocalDateTime
 
-/** Income (stored as negative amounts) and expenses of an open period, each as positive amounts in date order. */
 internal data class IncomeExpenseSplit(
     val income: List<Transaction>,
     val expenses: List<Transaction>,
@@ -83,10 +85,6 @@ internal fun splitIncomeAndExpenses(
     )
 }
 
-/**
- * Replaces [TotalBudgetCard] for an OPEN period: income on the left, expenses on the right.
- * Each tile is a clock-style face: the total in tall, ultra-condensed numerals, the label underneath.
- */
 @Composable
 fun IncomeExpenseCard(
     transactions: List<Transaction>,
@@ -172,6 +170,31 @@ private fun amountStyle(sizeSp: Int) = TextStyle(
     ),
 )
 
+private class TileMetrics(
+    val height: Dp,
+    val horizontalPadding: Dp,
+    val verticalPadding: Dp,
+    val amountPadding: Dp,
+)
+
+private val CompactTile = TileMetrics(height = 52.dp, horizontalPadding = 14.dp, verticalPadding = 6.dp, amountPadding = 0.dp)
+private val FullTile = TileMetrics(height = 176.dp, horizontalPadding = 18.dp, verticalPadding = 16.dp, amountPadding = 6.dp)
+
+private fun signedPrefix(total: BigDecimal): String = when (total.signum()) {
+    1 -> "+"
+    -1 -> "−"
+    else -> ""
+}
+
+@Composable
+private fun flowColors(kind: FlowKind): Pair<Color, Color> {
+    if (kind == FlowKind.NET) {
+        return MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer
+    }
+    val palette = toPalette(harmonize(if (kind == FlowKind.EXPENSES) colorMax else colorMin))
+    return palette.container to palette.onContainer
+}
+
 @Composable
 private fun FlowTotalTile(
     kind: FlowKind,
@@ -182,17 +205,11 @@ private fun FlowTotalTile(
     compact: Boolean = false,
 ) {
     val context = LocalContext.current
-    val palette = toPalette(harmonize(if (kind == FlowKind.EXPENSES) colorMax else colorMin))
-    val containerColor = if (kind == FlowKind.NET) MaterialTheme.colorScheme.primaryContainer else palette.container
-    val contentColor = if (kind == FlowKind.NET) MaterialTheme.colorScheme.onPrimaryContainer else palette.onContainer
-    val sign = when (total.signum()) {
-        1 -> "+"
-        -1 -> "−"
-        else -> ""
-    }
-    val formattedTotal = sign + numberFormat(context, total.abs(), currency = currency)
+    val (containerColor, contentColor) = flowColors(kind)
+    val formattedTotal = signedPrefix(total) + numberFormat(context, total.abs(), currency = currency)
     val label = stringResource(kind.label)
     val count = if (compact) null else pluralStringResource(R.plurals.income_expense_transaction_count, entries.size, entries.size)
+    val metrics = if (compact) CompactTile else FullTile
 
     Card(
         modifier = modifier
@@ -204,59 +221,69 @@ private fun FlowTotalTile(
         ),
     ) {
         Box(Modifier.fillMaxWidth()) {
-            if (entries.isNotEmpty()) {
-                SpendsChart(
-                    modifier = Modifier.matchParentSize(),
-                    spends = entries,
-                    markedTransaction = entries.last(),
-                    chartPadding = PaddingValues(vertical = 16.dp, horizontal = 24.dp),
-                    showBeforeMarked = 4,
-                    showAfterMarked = 1,
-                )
-            }
+            FlowChart(entries)
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(if (compact) 52.dp else 176.dp)
-                    .padding(horizontal = if (compact) 14.dp else 18.dp, vertical = if (compact) 6.dp else 16.dp),
+                    .height(metrics.height)
+                    .padding(horizontal = metrics.horizontalPadding, vertical = metrics.verticalPadding),
             ) {
-                if (!compact) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = kind.icon,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            text = label.uppercase(),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            style = MaterialTheme.typography.labelLarge.copy(
-                                fontWeight = FontWeight.Bold,
-                                letterSpacing = 0.8.sp,
-                            ),
-                        )
-                    }
-                }
+                if (!compact) FlowTileHeader(kind, label)
                 FittedAmount(
                     text = formattedTotal,
                     modifier = Modifier
                         .weight(1f)
-                        .padding(vertical = if (compact) 0.dp else 6.dp),
+                        .padding(vertical = metrics.amountPadding),
                 )
-                if (count != null) {
-                    Text(
-                        text = count,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = LocalContentColor.current.copy(alpha = 0.8f),
-                    )
-                }
+                count?.let { FlowTileCount(it) }
             }
         }
     }
+}
+
+@Composable
+private fun BoxScope.FlowChart(entries: List<Transaction>) {
+    if (entries.isEmpty()) return
+    SpendsChart(
+        modifier = Modifier.matchParentSize(),
+        spends = entries,
+        markedTransaction = entries.last(),
+        chartPadding = PaddingValues(vertical = 16.dp, horizontal = 24.dp),
+        showBeforeMarked = 4,
+        showAfterMarked = 1,
+    )
+}
+
+@Composable
+private fun FlowTileHeader(kind: FlowKind, label: String) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Icon(
+            imageVector = kind.icon,
+            contentDescription = null,
+            modifier = Modifier.size(18.dp),
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = label.uppercase(),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            style = MaterialTheme.typography.labelLarge.copy(
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 0.8.sp,
+            ),
+        )
+    }
+}
+
+@Composable
+private fun FlowTileCount(count: String) {
+    Text(
+        text = count,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        style = MaterialTheme.typography.bodyMedium,
+        color = LocalContentColor.current.copy(alpha = 0.8f),
+    )
 }
 
 @Composable

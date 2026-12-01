@@ -379,7 +379,6 @@ private fun ViewBudgetContent(
     onShowFormula: ((BudgetFormulaRequest) -> Unit)?,
     transactions: List<Transaction>,
 ) {
-    val view = LocalView.current
     Column(
         modifier =
             Modifier
@@ -434,166 +433,30 @@ private fun ViewBudgetContent(
                 modifier = Modifier.fillMaxWidth(),
             )
         } else {
-            Row(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .height(120.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(
-                    modifier =
-                        Modifier
-                            .weight(1.65f)
-                            .fillMaxHeight(),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    TotalBudgetCard(
-                        budget = totalBudget,
-                        budgetState = budgetState,
-                        budgetSettings = budgetSettings,
-                        currencyCode = currencyCode,
-                        bigVariant = false,
-                        modifier = Modifier.fillMaxWidth(),
-                        startDate = startDateAsDate,
-                        finishDate = endDateAsDate,
-                    )
-                }
-
-                if (endDateAsDate != null) {
-                    Box(
-                        modifier =
-                            Modifier
-                                .weight(1f)
-                                .fillMaxHeight(),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        DaysLeftCard(
-                            startDate = startDateAsDate,
-                            finishDate = endDateAsDate,
-                        )
-                    }
-                } else {
-                    // NOTE: this behavior shouldn't happen, sheet need to render new budget state.
-                    Card(
-                        modifier =
-                            Modifier
-                                .weight(1f)
-                                .height(120.dp),
-                        colors =
-                            CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                            ),
-                        shape = MaterialTheme.shapes.medium,
-                    ) {
-                        Box(
-                            modifier = Modifier.fillMaxWidth(),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                text = stringResource(R.string.no_ending_date),
-                                style = MaterialTheme.typography.bodySmallEmphasized,
-                                textAlign = TextAlign.Center,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(16.dp),
-                            )
-                        }
-                    }
-                }
-            }
+            FixedPeriodCards(
+                totalBudget = totalBudget,
+                budgetState = budgetState,
+                budgetSettings = budgetSettings,
+                currencyCode = currencyCode,
+                startDateAsDate = startDateAsDate,
+                endDateAsDate = endDateAsDate,
+            )
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
         if (budgetSettings?.period != BudgetPeriod.OPEN) {
-            Text(
-                text = stringResource(R.string.budget_split_logic),
-                style = MaterialTheme.typography.titleMediumCondensed,
-                modifier = Modifier.padding(bottom = 12.dp),
+            SplitLogicSection(
+                budgetSettings = budgetSettings,
+                budgetState = budgetState,
+                periodCache = periodCache,
+                currencyFormat = currencyFormat,
+                currencyCode = currencyCode,
+                totalDays = totalDays,
+                available = available,
+                onPeriodSelected = onPeriodSelected,
+                onShowFormula = onShowFormula,
             )
-
-            if (totalDays > 0 && available.isNotEmpty()) {
-                FlowRow(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .selectableGroup()
-                        .testTag(BUDGET_PERIOD_SPLIT_TOGGLE_ROW_TAG),
-                    horizontalArrangement = Arrangement.spacedBy(
-                        ButtonGroupDefaults.ConnectedSpaceBetween
-                    ),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    available.forEachIndexed { index, p ->
-                        val isSelected = p == periodCache
-                        ToggleButton(
-                            checked = isSelected,
-                            onCheckedChange = {
-                                view.confirmFeedback()
-                                onPeriodSelected(p)
-                            },
-                            shapes = when (index) {
-                                0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                                available.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-                                else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                            },
-                            modifier = Modifier
-                                .weight(1f)
-                                .semantics {
-                                    role = Role.RadioButton
-                                    selected = isSelected
-                                }
-                                .testTag(budgetPeriodToggleTag(p)),
-                            colors = ToggleButtonDefaults.toggleButtonColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                                checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                            )
-                        ) {
-                            Text(
-                                text = periodLabel(p),
-                                style = if (isSelected) {
-                                    MaterialTheme.typography.labelMediumEmphasized
-                                } else {
-                                    MaterialTheme.typography.labelMediumCondensed
-                                },
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                val splitMode = budgetSettings?.effectiveSplitMode ?: BudgetSplitMode.DYNAMIC
-                val formulaTip = stringResource(R.string.budget_formula_tip_hold_pill)
-                val openFormula = if (onShowFormula != null && budgetState != null) {
-                    val request = BudgetFormulaRequest(
-                        budgetState, budgetSettings, periodCache, splitMode, currencyCode, tip = formulaTip,
-                    )
-                    fun() {
-                        view.weakHapticFeedback()
-                        onShowFormula(request)
-                    }
-                } else {
-                    null
-                }
-                CalculatedSplitCard(
-                    periodCache = periodCache,
-                    allocation = budgetState?.allocationFor(periodCache, splitMode) ?: BigDecimal.ZERO,
-                    splitMode = splitMode,
-                    currencyFormat = currencyFormat,
-                    totalBudget = budgetState?.totalBudget ?: BigDecimal.ZERO,
-                    remaining = (budgetState?.totalBudget ?: BigDecimal.ZERO)
-                        .subtract(budgetState?.totalSpentInPeriod ?: BigDecimal.ZERO),
-                    totalDays = totalDays,
-                    daysRemaining = budgetState?.daysRemaining ?: 0,
-                    modifier = Modifier.fillMaxWidth(),
-                    onClick = openFormula,
-                )
-            }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -602,39 +465,236 @@ private fun ViewBudgetContent(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        val remaining = totalBudget.subtract(totalSpent)
-        if (showFinishEarly && remaining > BigDecimal.ZERO && daysRemaining <= 3) {
-            RolloverPreviewBanner(
-                remainingAmount = remaining,
+        if (showFinishEarly) {
+            FinishEarlySection(
+                remaining = totalBudget.subtract(totalSpent),
+                daysRemaining = daysRemaining,
                 strategy = budgetSettings?.remainingBudgetStrategy ?: RemainingBudgetStrategy.ASK_ALWAYS,
                 currencyFormat = currencyFormat,
-                modifier = Modifier
-                    .padding(bottom = 12.dp)
-                    .testTag(BUDGET_PERIOD_ROLLOVER_PREVIEW_BANNER_TAG),
+                onFinishEarlyClick = onFinishEarlyClick,
+            )
+        }
+    }
+}
+
+@Composable
+private fun FixedPeriodCards(
+    totalBudget: BigDecimal,
+    budgetState: BudgetState?,
+    budgetSettings: BudgetSettings?,
+    currencyCode: String,
+    startDateAsDate: Date,
+    endDateAsDate: Date?,
+) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .height(120.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier =
+                Modifier
+                    .weight(1.65f)
+                    .fillMaxHeight(),
+            contentAlignment = Alignment.Center,
+        ) {
+            TotalBudgetCard(
+                budget = totalBudget,
+                budgetState = budgetState,
+                budgetSettings = budgetSettings,
+                currencyCode = currencyCode,
+                bigVariant = false,
+                modifier = Modifier.fillMaxWidth(),
+                startDate = startDateAsDate,
+                finishDate = endDateAsDate,
             )
         }
 
-        if (showFinishEarly) {
-            OutlinedButton(
-                onClick = onFinishEarlyClick,
-                shapes = ButtonDefaults.shapes(),
+        if (endDateAsDate != null) {
+            Box(
                 modifier =
                     Modifier
-                        .fillMaxWidth()
-                        .testTag(BUDGET_PERIOD_FINISH_EARLY_BUTTON_TAG),
-                colors =
-                    ButtonDefaults.outlinedButtonColors(
-                        contentColor = MaterialTheme.colorScheme.error,
-                    ),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        .weight(1f)
+                        .fillMaxHeight(),
+                contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    text = stringResource(R.string.finalize_period),
-                    style = MaterialTheme.typography.labelMediumEmphasized,
-                    textAlign = TextAlign.Center,
+                DaysLeftCard(
+                    startDate = startDateAsDate,
+                    finishDate = endDateAsDate,
                 )
             }
+        } else {
+            // NOTE: this behavior shouldn't happen, sheet need to render new budget state.
+            Card(
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .height(120.dp),
+                colors =
+                    CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    ),
+                shape = MaterialTheme.shapes.medium,
+            ) {
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = stringResource(R.string.no_ending_date),
+                        style = MaterialTheme.typography.bodySmallEmphasized,
+                        textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(16.dp),
+                    )
+                }
+            }
         }
+    }
+}
+
+@Composable
+private fun SplitLogicSection(
+    budgetSettings: BudgetSettings?,
+    budgetState: BudgetState?,
+    periodCache: BudgetPeriod,
+    currencyFormat: NumberFormat,
+    currencyCode: String,
+    totalDays: Int,
+    available: List<BudgetPeriod>,
+    onPeriodSelected: (BudgetPeriod) -> Unit,
+    onShowFormula: ((BudgetFormulaRequest) -> Unit)?,
+) {
+    val view = LocalView.current
+    Text(
+        text = stringResource(R.string.budget_split_logic),
+        style = MaterialTheme.typography.titleMediumCondensed,
+        modifier = Modifier.padding(bottom = 12.dp),
+    )
+
+    if (totalDays > 0 && available.isNotEmpty()) {
+        FlowRow(
+            modifier = Modifier
+                .fillMaxWidth()
+                .selectableGroup()
+                .testTag(BUDGET_PERIOD_SPLIT_TOGGLE_ROW_TAG),
+            horizontalArrangement = Arrangement.spacedBy(
+                ButtonGroupDefaults.ConnectedSpaceBetween
+            ),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            available.forEachIndexed { index, p ->
+                val isSelected = p == periodCache
+                ToggleButton(
+                    checked = isSelected,
+                    onCheckedChange = {
+                        view.confirmFeedback()
+                        onPeriodSelected(p)
+                    },
+                    shapes = when (index) {
+                        0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                        available.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                        else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                    },
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics {
+                            role = Role.RadioButton
+                            selected = isSelected
+                        }
+                        .testTag(budgetPeriodToggleTag(p)),
+                    colors = ToggleButtonDefaults.toggleButtonColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                        checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    )
+                ) {
+                    Text(
+                        text = periodLabel(p),
+                        style = if (isSelected) {
+                            MaterialTheme.typography.labelMediumEmphasized
+                        } else {
+                            MaterialTheme.typography.labelMediumCondensed
+                        },
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(4.dp))
+
+        val splitMode = budgetSettings?.effectiveSplitMode ?: BudgetSplitMode.DYNAMIC
+        val formulaTip = stringResource(R.string.budget_formula_tip_hold_pill)
+        val openFormula = if (onShowFormula != null && budgetState != null) {
+            val request = BudgetFormulaRequest(
+                budgetState, budgetSettings, periodCache, splitMode, currencyCode, tip = formulaTip,
+            )
+            fun() {
+                view.weakHapticFeedback()
+                onShowFormula(request)
+            }
+        } else {
+            null
+        }
+        CalculatedSplitCard(
+            periodCache = periodCache,
+            allocation = budgetState?.allocationFor(periodCache, splitMode) ?: BigDecimal.ZERO,
+            splitMode = splitMode,
+            currencyFormat = currencyFormat,
+            totalBudget = budgetState?.totalBudget ?: BigDecimal.ZERO,
+            remaining = (budgetState?.totalBudget ?: BigDecimal.ZERO)
+                .subtract(budgetState?.totalSpentInPeriod ?: BigDecimal.ZERO),
+            totalDays = totalDays,
+            daysRemaining = budgetState?.daysRemaining ?: 0,
+            modifier = Modifier.fillMaxWidth(),
+            onClick = openFormula,
+        )
+    }
+}
+
+@Composable
+private fun FinishEarlySection(
+    remaining: BigDecimal,
+    daysRemaining: Int,
+    strategy: RemainingBudgetStrategy,
+    currencyFormat: NumberFormat,
+    onFinishEarlyClick: () -> Unit,
+) {
+    if (remaining > BigDecimal.ZERO && daysRemaining <= 3) {
+        RolloverPreviewBanner(
+            remainingAmount = remaining,
+            strategy = strategy,
+            currencyFormat = currencyFormat,
+            modifier = Modifier
+                .padding(bottom = 12.dp)
+                .testTag(BUDGET_PERIOD_ROLLOVER_PREVIEW_BANNER_TAG),
+        )
+    }
+
+    OutlinedButton(
+        onClick = onFinishEarlyClick,
+        shapes = ButtonDefaults.shapes(),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .testTag(BUDGET_PERIOD_FINISH_EARLY_BUTTON_TAG),
+        colors =
+            ButtonDefaults.outlinedButtonColors(
+                contentColor = MaterialTheme.colorScheme.error,
+            ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Text(
+            text = stringResource(R.string.finalize_period),
+            style = MaterialTheme.typography.labelMediumEmphasized,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 
