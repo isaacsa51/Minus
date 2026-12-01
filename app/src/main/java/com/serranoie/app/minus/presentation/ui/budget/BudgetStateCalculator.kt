@@ -191,9 +191,8 @@ class BudgetStateCalculator @Inject constructor() {
                 .add(totalIncomeInPeriod)
                 .subtract(totalDecreasesInPeriod)
                 .subtract(totalExpensesInPeriod)
-        } else if (settings.splitMode == BudgetSplitMode.DYNAMIC) {
-            val incomeLandingToday = if (settings.period == BudgetPeriod.OPEN) BigDecimal.ZERO else incomeToday
-            originalDailyBudget.add(carryForFirstDay).add(incomeLandingToday).subtract(spentToday)
+        } else if (settings.period == BudgetPeriod.OPEN) {
+            originalDailyBudget.add(carryForFirstDay).subtract(spentToday)
                 .min(remainingBudget.setScale(2, RoundingMode.HALF_UP))
         } else {
             originalDailyBudget.add(carryForFirstDay).add(incomeToday).subtract(spentToday)
