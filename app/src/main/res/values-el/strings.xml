@@ -131,6 +131,7 @@
     <string name="no_ending_date">Χωρίς ημερομηνία λήξης</string>
     <string name="budget_split_logic">Πώς θέλετε να χωρίσετε τον προϋπολογισμό?</string>
     <string name="new_budget_period">Νέα Περίοδος Προϋπολογισμού</string>
+    <string name="open_budget_title">Open Budget</string>
     <string name="budget_split_calculated_amount">Υπολογισμένο ποσό</string>
     <string name="budget_split_helper_format">Θα έχετε %1$s για να ξοδέψετε κάθε %2$s</string>
     <string name="budget_split_helper_static">Συνολικές ημέρες ÷ της περιόδου</string>
@@ -286,9 +287,23 @@
     <string name="budget_period_weekly">Εβδομαδιαία</string>
     <string name="budget_period_biweekly">Ανά δύο εβδομάδες</string>
     <string name="budget_period_monthly">Μηνιαία</string>
+    <string name="budget_period_open">Άνοιγμα</string>
+    <string name="budget_period_label_balance">Balance</string>
     <string name="budget_period_label_today">Σήμερα</string>
     <string name="budget_period_label_this_week">Αυτή την εβδομάδα</string>
     <string name="budget_period_label_this_biweek">Αυτή η δύο εβδομαδιαία</string>
+    <string name="open_period_toggle_title">No fixed end date</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="one">%d transaction</item>
+        <item quantity="other">%d transactions</item>
+    </plurals>
+    <string name="income_expense_income_label">Έσοδα</string>
+    <string name="income_expense_net_label">Net</string>
+    <string name="income_expense_expenses_label">Δαπάνες</string>
+    <string name="open_period_toggle_subtitle">For irregular income: track your balance until money comes in</string>
+    <string name="open_period_horizon_label">How long should it last?</string>
+    <string name="open_period_no_horizon">Χωρίς όριο</string>
+    <string name="open_period_clear_horizon">Αφαίρεση ορίου</string>
     <string name="budget_period_label_this_month">Αυτό το μήνα</string>
     <string name="budget_pill_next_daily">Για αύριο %1$s</string>
     <string name="budget_pill_next_weekly">Για την επόμενη εβδομάδα %1$s</string>
