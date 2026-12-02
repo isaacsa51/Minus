@@ -82,6 +82,22 @@ internal fun LazyListScope.historySearchSection(
             modifier = Modifier.padding(top = 12.dp, bottom = 4.dp),
         )
     }
+    historySearchResultsSection(
+        appliedQuery = appliedQuery,
+        resultCount = resultCount,
+        resultTotal = resultTotal,
+        filterActive = filterActive,
+        pending = pending,
+    )
+}
+
+internal fun LazyListScope.historySearchResultsSection(
+    appliedQuery: String,
+    resultCount: Int,
+    resultTotal: String,
+    filterActive: Boolean,
+    pending: Boolean,
+) {
     val searching = appliedQuery.isNotBlank() || filterActive
     if (pending) {
         item("history-search-skeleton") {

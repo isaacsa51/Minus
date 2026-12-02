@@ -26,8 +26,11 @@ import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
@@ -75,7 +78,7 @@ class HistoryViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun newViewModel() = HistoryViewModel(
+    private fun newViewModel(calculationDispatcher: CoroutineDispatcher = Dispatchers.Main) = HistoryViewModel(
         budgetTransactionHandler = budgetTransactionHandler,
         settingsRepository = settingsRepository,
         budgetStateCalculator = budgetStateCalculator,
@@ -83,6 +86,7 @@ class HistoryViewModelTest {
         persistBudgetSettingsUseCase = persistBudgetSettingsUseCase,
         getCurrentPeriodIdUseCase = getCurrentPeriodIdUseCase,
         context = context,
+        calculationDispatcher = calculationDispatcher,
     )
 
     private fun txn(id: Long = 1L) = Transaction(
@@ -102,6 +106,29 @@ class HistoryViewModelTest {
         while (true) {
             val item = awaitItem()
             if (predicate(item)) return item
+        }
+    }
+
+    private class RecordingDispatcher(private val delegate: CoroutineDispatcher) : CoroutineDispatcher() {
+        var used = false
+
+        override fun dispatch(context: CoroutineContext, block: Runnable) {
+            used = true
+            delegate.dispatch(context, block)
+        }
+    }
+
+    @Test
+    fun `the history state is built on the calculation dispatcher`() = runTest {
+        every { budgetRepository.getBudgetSettings() } returns flowOf(budgetSettings())
+        val calculation = RecordingDispatcher(StandardTestDispatcher(testScheduler))
+        val vm = newViewModel(calculation)
+        vm.uiState.test {
+            awaitItem()
+            advanceUntilIdle()
+            assertThat(calculation.used).isTrue()
+            assertThat(awaitCondition { it.budgetSettings != null }.budgetSettings).isNotNull()
+            cancelAndIgnoreRemainingEvents()
         }
     }
 
@@ -333,6 +360,116 @@ class HistoryViewModelTest {
             advanceUntilIdle()
 
             coVerify(exactly = 0) { persistBudgetSettingsUseCase.invoke(any(), any()) }
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `an open period shows the current month as current and earlier months with their totals as past`() = runTest {
+        val previousLocale = Locale.getDefault()
+        Locale.setDefault(Locale.US)
+        try {
+            val today = LocalDate.now()
+            val monthStart = today.withDayOfMonth(1)
+            val lastMonthEnd = monthStart.minusDays(1)
+            val thisMonth = Transaction(id = 1L, amount = BigDecimal("250"), date = today.atTime(9, 0))
+            val lastMonthSpend = Transaction(id = 2L, amount = BigDecimal("350"), date = lastMonthEnd.atTime(9, 0))
+            val lastMonthIncome = Transaction(id = 3L, amount = BigDecimal("-1801.24"), date = lastMonthEnd.atTime(10, 0))
+            every { budgetRepository.getBudgetSettings() } returns flowOf(
+                BudgetSettings(
+                    totalBudget = BigDecimal("1000"),
+                    period = BudgetPeriod.OPEN,
+                    startDate = monthStart.minusMonths(2),
+                ),
+            )
+            every { budgetRepository.getTransactions() } returns flowOf(listOf(thisMonth, lastMonthSpend, lastMonthIncome))
+            every { settingsRepository.observeSettings() } returns flowOf(UserSettings.DEFAULT.copy(showPastTransactions = true))
+            val vm = newViewModel()
+
+            vm.uiState.test {
+                val state = awaitCondition { it.budgetSettings != null }
+
+                assertThat(state.groupedCurrentTransactions.values.flatten().map { it.id }).containsExactly(1L)
+                assertThat(state.groupedPastTransactions.values.flatten().map { it.id }).containsExactly(2L, 3L)
+                assertThat(state.pastMonthTotals).containsExactly(
+                    lastMonthEnd.withDayOfMonth(1),
+                    MonthTotals(income = BigDecimal("1801.24"), spent = BigDecimal("350")),
+                )
+                cancelAndIgnoreRemainingEvents()
+            }
+        } finally {
+            Locale.setDefault(previousLocale)
+        }
+    }
+
+    @Test
+    fun `an open period with past transactions turned off still shows its own earlier months`() = runTest {
+        val today = LocalDate.now()
+        val monthStart = today.withDayOfMonth(1)
+        every { budgetRepository.getBudgetSettings() } returns flowOf(
+            BudgetSettings(totalBudget = BigDecimal("1000"), period = BudgetPeriod.OPEN, startDate = monthStart.minusMonths(2)),
+        )
+        every { budgetRepository.getTransactions() } returns flowOf(
+            listOf(
+                Transaction(id = 1L, amount = BigDecimal("250"), date = today.atTime(9, 0)),
+                Transaction(id = 2L, amount = BigDecimal("350"), date = monthStart.minusDays(1).atTime(9, 0)),
+            ),
+        )
+        every { settingsRepository.observeSettings() } returns flowOf(UserSettings.DEFAULT.copy(showPastTransactions = false))
+        val vm = newViewModel()
+
+        vm.uiState.test {
+            val state = awaitCondition { it.budgetSettings != null }
+
+            assertThat(state.groupedCurrentTransactions.values.flatten().map { it.id }).containsExactly(1L)
+            assertThat(state.groupedPastTransactions.values.flatten().map { it.id }).containsExactly(2L)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `an open period lists each recurring occurrence once in the month it falls in`() = runTest {
+        val today = LocalDate.now()
+        val monthStart = today.withDayOfMonth(1)
+        val lastMonthStart = monthStart.minusMonths(1)
+        every { budgetRepository.getBudgetSettings() } returns flowOf(
+            BudgetSettings(totalBudget = BigDecimal("1000"), period = BudgetPeriod.OPEN, startDate = monthStart.minusMonths(2)),
+        )
+        every { budgetRepository.getTransactions() } returns flowOf(
+            listOf(
+                Transaction(
+                    id = 5L,
+                    amount = BigDecimal("99"),
+                    date = lastMonthStart.atTime(8, 0),
+                    isRecurrent = true,
+                    recurrentFrequency = RecurrentFrequency.MONTHLY,
+                ),
+            ),
+        )
+        every { settingsRepository.observeSettings() } returns flowOf(UserSettings.DEFAULT.copy(showPastTransactions = true))
+        val vm = newViewModel()
+
+        vm.uiState.test {
+            val state = awaitCondition { it.budgetSettings != null }
+            val pastDates = state.groupedPastTransactions.values.flatten().filter { (it.sourceTransactionId ?: it.id) == 5L }.map { it.date?.toLocalDate() }
+            val currentDates = state.groupedCurrentTransactions.values.flatten().filter { (it.sourceTransactionId ?: it.id) == 5L }.map { it.date?.toLocalDate() }
+
+            assertThat(pastDates).containsExactly(lastMonthStart)
+            assertThat(currentDates).containsExactly(monthStart)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `a fixed period has no month totals`() = runTest {
+        every { budgetRepository.getBudgetSettings() } returns flowOf(budgetSettings())
+        every { budgetRepository.getTransactions() } returns flowOf(searchFixture())
+        val vm = newViewModel()
+
+        vm.uiState.test {
+            val state = awaitCondition { it.budgetSettings != null }
+
+            assertThat(state.pastMonthTotals).isEmpty()
             cancelAndIgnoreRemainingEvents()
         }
     }

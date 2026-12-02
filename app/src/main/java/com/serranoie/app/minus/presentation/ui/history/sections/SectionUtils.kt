@@ -1,5 +1,7 @@
 package com.serranoie.app.minus.presentation.ui.history.sections
 
+import androidx.compose.foundation.lazy.LazyItemScope
+import androidx.compose.ui.Modifier
 import com.serranoie.app.minus.presentation.ui.theme.component.PaddedListItemPosition
 
 /**
@@ -24,3 +26,6 @@ internal fun paddedListItemPosition(
     index == lastIndex -> PaddedListItemPosition.Last
     else -> PaddedListItemPosition.Middle
 }
+
+internal fun Modifier.historyItemAnimation(scope: LazyItemScope, disableAnimations: Boolean): Modifier =
+    if (disableAnimations) this else with(scope) { animateItem() }

@@ -26,6 +26,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.lerp
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
@@ -81,7 +83,10 @@ fun TotalBudgetCard(
     showRolloverStyle: Boolean = true,
     creditOwed: BigDecimal = BigDecimal.ZERO,
     contentPadding: PaddingValues = PaddingValues(vertical = 16.dp, horizontal = 18.dp),
+    collapse: Float = 0f,
 ) {
+    val squash = if (bigVariant) collapse.coerceIn(0f, 1f) else 1f
+    val chipFade = Modifier.graphicsLayer { alpha = 1f - squash }
     val currencyFormat =
         symbolOnlyCurrencyFormat(currencyCode)
 
@@ -123,11 +128,11 @@ fun TotalBudgetCard(
         formattedValue.removePrefix(currencySymbol).removePrefix(trimmedSymbol).trim()
     }
 
-    val valueFontSize = if (bigVariant) {
-        MaterialTheme.typography.headlineLarge.fontSize
-    } else {
-        MaterialTheme.typography.titleLarge.fontSize
-    }
+    val valueFontSize = lerp(
+        MaterialTheme.typography.headlineLarge.fontSize,
+        MaterialTheme.typography.titleLarge.fontSize,
+        squash,
+    )
     val useAnnotatedValue = currencySymbol.length > 2
     val annotatedDisplayValue: AnnotatedString? = if (useAnnotatedValue) {
         AnnotatedString.Builder().run {
@@ -234,18 +239,19 @@ fun TotalBudgetCard(
                             .fillMaxWidth()
                             .fillMaxHeight()
                     )
-                    if (actualFinishDate !== null && bigVariant) {
+                    if (actualFinishDate !== null && squash < 1f) {
                         CountDaysChip(
                             Modifier
                                 .offset(6.dp, (-12).dp)
                                 .rotate(6f)
-                                .zIndex(1f),
+                                .zIndex(1f)
+                                .then(chipFade),
                             fromDate = startDate,
                             toDate = actualFinishDate,
                             extraDays = extraDaysFromRemaining
                         )
                         Cross(
-                            modifier = Modifier.align(Alignment.Center)
+                            modifier = Modifier.align(Alignment.Center).then(chipFade)
                         ) {
                             CountDaysChip(
                                 Modifier,
@@ -253,9 +259,9 @@ fun TotalBudgetCard(
                                 toDate = finishDate!!
                             )
                         }
-                    } else if (finishDate !== null && bigVariant) {
+                    } else if (finishDate !== null && squash < 1f) {
                         CountDaysChip(
-                            Modifier,
+                            chipFade,
                             fromDate = startDate,
                             toDate = finishDate
                         )

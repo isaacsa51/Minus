@@ -5,7 +5,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.serranoie.app.minus.R
 import com.serranoie.app.minus.data.repository.SettingsRepository
+import com.serranoie.app.minus.domain.model.BudgetPeriod
 import com.serranoie.app.minus.domain.model.BudgetSettings
+import com.serranoie.app.minus.domain.time.CalendarSystem
 import com.serranoie.app.minus.domain.model.Category
 import com.serranoie.app.minus.domain.model.PaidRecurrentOccurrence
 import com.serranoie.app.minus.domain.model.Transaction
@@ -30,6 +32,9 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.CoroutineDispatcher
+import com.serranoie.app.minus.data.di.CalculationDispatcher
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import logcat.logcat
@@ -49,6 +54,7 @@ class HistoryViewModel @Inject constructor(
     private val persistBudgetSettingsUseCase: PersistBudgetSettingsUseCase,
     private val getCurrentPeriodIdUseCase: GetCurrentPeriodIdUseCase,
     @ApplicationContext private val context: Context,
+    @CalculationDispatcher private val calculationDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
 
     private val _expandedDates = MutableStateFlow<Set<LocalDate>?>(null)
@@ -145,7 +151,7 @@ class HistoryViewModel @Inject constructor(
             paidOccurrences = paidOccurrences,
             inputs = inputs
         )
-    }.combine(_searchQuery) { state, typed ->
+    }.flowOn(calculationDispatcher).combine(_searchQuery) { state, typed ->
         state.copy(isSearchPending = typed.isNotBlank() && typed.trim() != state.searchQuery.trim())
     }.stateIn(
         scope = viewModelScope,
@@ -292,17 +298,33 @@ class HistoryViewModel @Inject constructor(
     ): HistoryUiState {
         val displayTx = buildDisplayTransactions(transactions, inputs.pendingRemovedTransactions)
 
-        val startDate = budgetSettings?.startDate ?: LocalDate.now().minusDays(30)
-        val endDate = budgetSettings?.getPeriodEndDate() ?: LocalDate.now()
         val today = LocalDate.now()
+        val isOpenPeriod = budgetSettings?.period == BudgetPeriod.OPEN
+        val calendar = CalendarSystem.current()
+        val startDate = budgetSettings?.startDate ?: today.minusDays(30)
+        val endDate = budgetSettings?.getPeriodEndDate(today) ?: today
 
-        val (currentPeriodTx, pastPeriodTx) = splitPeriodTransactions(
+        val (periodTx, olderPeriodsTx) = splitPeriodTransactions(
             transactions = displayTx,
             budgetStartDate = startDate,
             budgetEndDate = endDate,
             currentPeriodStartedAtMillis = currentPeriodStartedAtMillis,
             currentPeriodId = currentPeriodId,
         )
+        val periodRows = buildGroupedCurrentTransactions(
+            currentPeriodTransactions = periodTx,
+            displayTransactions = displayTx,
+            budgetStartDate = startDate,
+            budgetEndDate = endDate,
+            today = today,
+            paidOccurrences = paidOccurrences,
+        ).values.flatten()
+        val (currentPeriodRows, earlierMonthsRows) = if (isOpenPeriod) {
+            splitOpenPeriodByMonth(periodRows, today, calendar)
+        } else {
+            periodRows to emptyList()
+        }
+        val pastPeriodTx = earlierMonthsRows + olderPeriodsTx
 
         val budgetState = budgetSettings?.let { s ->
             val periodTransactions = budgetStateCalculator.filterPeriodTransactions(
@@ -326,17 +348,14 @@ class HistoryViewModel @Inject constructor(
             paidOccurrences = paidOccurrences,
         )
 
-        val groupedCurrent = buildGroupedCurrentTransactions(
-            currentPeriodTransactions = currentPeriodTx,
-            displayTransactions = displayTx,
-            budgetStartDate = startDate,
-            budgetEndDate = endDate,
-            today = today,
-            paidOccurrences = paidOccurrences,
-        )
+        val groupedCurrent = groupTransactionsByDate(currentPeriodRows)
 
         val allGroupedPast = groupTransactionsByDate(pastPeriodTx)
-        val groupedPast = if (userSettings?.showPastTransactions == false) emptyMap() else allGroupedPast
+        val groupedPast = if (userSettings?.showPastTransactions == false) {
+            groupTransactionsByDate(earlierMonthsRows)
+        } else {
+            allGroupedPast
+        }
 
         val creditOwed = transactions.filter { it.isCredit && !it.isDeleted && !it.isCreditPaid }
             .sumOf { it.amount }
@@ -404,6 +423,7 @@ class HistoryViewModel @Inject constructor(
             displayTransactions = displayTx,
             groupedCurrentTransactions = searchResults ?: groupedCurrent,
             groupedPastTransactions = if (searchResults != null) emptyMap() else groupedPast,
+            pastMonthTotals = if (isOpenPeriod && searchResults == null) monthTotals(pastPeriodTx, calendar) else emptyMap(),
             upcomingRecurrentInPeriod = if (searchResults != null) emptyList() else upcomingInPeriod,
             futureRecurrentOutOfPeriod = if (searchResults != null) emptyList() else futureOutOfPeriod,
             creditOwed = creditOwed,

@@ -1,5 +1,12 @@
 package com.serranoie.app.minus.presentation.ui.history
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import com.serranoie.app.minus.presentation.ui.history.sections.CollapsingHistoryHeader
+import com.serranoie.app.minus.presentation.ui.history.sections.HistoryBudgetHeader
+import com.serranoie.app.minus.presentation.ui.history.sections.HistorySearchField
+import com.serranoie.app.minus.presentation.ui.history.sections.historySearchResultsSection
+import com.serranoie.app.minus.presentation.ui.history.sections.rememberCollapsingHeaderState
 import android.content.res.Resources
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -47,17 +54,16 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.serranoie.app.minus.R
+import com.serranoie.app.minus.domain.model.BudgetPeriod
 import com.serranoie.app.minus.navigation.predictiveDismiss
 import com.serranoie.app.minus.navigation.rememberPredictiveDismiss
 import com.serranoie.app.minus.domain.model.Transaction
 import com.serranoie.app.minus.presentation.ui.history.dialogs.DeleteRecurrentExpenseDialog
 import com.serranoie.app.minus.presentation.ui.history.dialogs.TransactionEditDialog
 import com.serranoie.app.minus.presentation.ui.history.edit.TransactionEditScreen
-import com.serranoie.app.minus.presentation.ui.history.sections.budgetDisplaySection
 import com.serranoie.app.minus.presentation.ui.history.sections.currentPeriodRecurrentSection
 import com.serranoie.app.minus.presentation.ui.history.sections.futureRecurrentSection
 import com.serranoie.app.minus.presentation.ui.history.sections.HistoryFilterSheet
-import com.serranoie.app.minus.presentation.ui.history.sections.historySearchSection
 import com.serranoie.app.minus.presentation.ui.history.sections.pastPeriodToggleSection
 import com.serranoie.app.minus.presentation.ui.history.sections.pastTransactionDateSections
 import com.serranoie.app.minus.presentation.ui.history.sections.transactionDateSections
@@ -392,182 +398,120 @@ private fun HistoryListContent(
         }
     }
 
+    val showSearch = uiState.transactions.isNotEmpty() && !showTutorial
+    val headerState = rememberCollapsingHeaderState()
+
     Box(modifier = modifier.fillMaxSize()) {
-        LazyColumn(
-            state = scrollState,
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .nestedScroll(nestedScrollConnection)
-                .then(if (!disableAnimations) Modifier.animateContentSize() else Modifier)
                 .statusBarsPadding()
                 .padding(horizontal = 16.dp),
         ) {
-            budgetDisplaySection(
-                budgetState = uiState.budgetState,
-                budgetSettings = uiState.budgetSettings,
-                currencyCode = currencyCode,
-                creditOwed = uiState.creditOwed,
-                hintModifier = tutorialBoxState.hintAt(0),
-            )
+            val isOpenPeriod = uiState.budgetSettings?.period == BudgetPeriod.OPEN
+            CollapsingHistoryHeader(state = headerState) { collapse ->
+                HistoryBudgetHeader(
+                    budgetState = uiState.budgetState,
+                    budgetSettings = uiState.budgetSettings,
+                    currencyCode = currencyCode,
+                    creditOwed = uiState.creditOwed,
+                    hintModifier = tutorialBoxState.hintAt(0),
+                    transactions = uiState.transactions,
+                    collapse = collapse,
+                )
+            }
 
-            if (uiState.transactions.isNotEmpty() && !showTutorial) {
-                historySearchSection(
+            if (showSearch) {
+                HistorySearchField(
                     query = searchText,
-                    appliedQuery = uiState.searchQuery,
-                    resultCount = uiState.searchResultCount,
-                    resultTotal = currencyFormat.format(uiState.searchResultTotal),
-                    filterActive = uiState.searchFilter.isActive,
-                    pending = uiState.isSearchPending,
                     onQueryChange = {
                         searchText = it
                         onProcessIntent(HistoryUiIntent.SetSearchQuery(it))
                     },
+                    filterActive = uiState.searchFilter.isActive,
                     onFilterClick = { showFilterSheet = true },
                     onClear = {
                         searchText = ""
                         onProcessIntent(HistoryUiIntent.ClearSearch)
                     },
+                    modifier = Modifier.padding(top = 12.dp, bottom = 4.dp),
                 )
             }
 
-            currentPeriodRecurrentSection(
-                upcomingRecurrentInPeriod = uiState.upcomingRecurrentInPeriod,
-                showUpcomingRecurrentInPeriod = uiState.showUpcomingRecurrentInPeriod,
-                expandedTransactionId = uiState.expandedTransactionId,
-                onToggleShowUpcomingRecurrentInPeriod = {
-                    onProcessIntent(
-                        HistoryUiIntent.ToggleUpcomingRecurrentInPeriod(!uiState.showUpcomingRecurrentInPeriod)
+            LazyColumn(
+                state = scrollState,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .nestedScroll(headerState.connection)
+                    .nestedScroll(nestedScrollConnection)
+                    .then(if (!disableAnimations) Modifier.animateContentSize() else Modifier),
+            ) {
+                if (showSearch) {
+                    historySearchResultsSection(
+                        appliedQuery = uiState.searchQuery,
+                        resultCount = uiState.searchResultCount,
+                        resultTotal = currencyFormat.format(uiState.searchResultTotal),
+                        filterActive = uiState.searchFilter.isActive,
+                        pending = uiState.isSearchPending,
                     )
-                },
-                currencyCode = currencyCode,
-                currencyFormat = currencyFormat,
-                onDelete = { expense ->
-                    if (expense.isRecurrent) {
-                        onProcessIntent(HistoryUiIntent.SetRecurrentToDelete(expense))
-                    } else {
-                        onQueueDeleteWithUndo(
-                            expense,
-                            resources.getString(
-                                R.string.expense_deleted_format,
-                                expense.comment.ifEmpty { resources.getString(R.string.generic_expense) }
-                            ),
-                        ) { onCancelPendingDelete() }
-                        onProcessIntent(HistoryUiIntent.DeleteTransaction(expense))
-                    }
-                },
-                onEdit = { expense -> onProcessIntent(HistoryUiIntent.SetEditingTransaction(expense)) },
-                onMarkAsPaid = { expense ->
-                    onProcessIntent(HistoryUiIntent.MarkTransactionAsPaid(expense))
-                    onShowInfoSnackbar(resources.getString(R.string.mark_as_paid_success))
-                },
-                onClick = { expense ->
-                    onProcessIntent(
-                        HistoryUiIntent.ToggleExpandedTransaction(
-                            expense.id
-                        )
-                    )
-                },
-                sharedTransitionScope = sharedTransitionScope,
-                animatedVisibilityScope = animatedVisibilityScope,
-                creditCardCutoffDay = uiState.budgetSettings?.creditCardCutoffDay,
-                hintModifier = tutorialBoxState.hintAt(1),
-            )
+                }
 
-            transactionDateSections(
-                groupedTransactions = if (uiState.isSearchPending) emptyMap() else uiState.groupedCurrentTransactions,
-                expandedDates = uiState.expandedDates,
-                expandedTransactionId = uiState.expandedTransactionId,
-                deletingTransactionIds = uiState.pendingRemovedTransactions.keys,
-                currencyCode = currencyCode,
-                currencyFormat = currencyFormat,
-                readOnly = readOnly,
-                disableAnimations = disableAnimations,
-                keyPrefix = "date",
-                firstItemHintModifier = tutorialBoxState.hintAt(2),
-                onToggleDate = { date -> onProcessIntent(HistoryUiIntent.ToggleExpandedDate(date)) },
-                onDelete = { expense ->
-                    onQueueDeleteWithUndo(
-                        expense,
-                        resources.getString(
-                            R.string.expense_deleted_format,
-                            expense.comment.ifEmpty { resources.getString(R.string.generic_expense) }
-                        ),
-                    ) {
-                        onCancelPendingDelete()
-                    }
-                    onProcessIntent(HistoryUiIntent.DeleteTransaction(expense))
-                },
-                onEdit = { expense -> onProcessIntent(HistoryUiIntent.SetEditingTransaction(expense)) },
-                onMarkAsPaid = { expense ->
-                    onProcessIntent(HistoryUiIntent.MarkTransactionAsPaid(expense))
-                    onShowInfoSnackbar(resources.getString(R.string.mark_as_paid_success))
-                },
-                onClick = { expense ->
-                    onProcessIntent(
-                        HistoryUiIntent.ToggleExpandedTransaction(
-                            expense.id
+                currentPeriodRecurrentSection(
+                    upcomingRecurrentInPeriod = uiState.upcomingRecurrentInPeriod,
+                    isOpenEnded = uiState.budgetSettings?.viewPeriod() == BudgetPeriod.OPEN,
+                    showUpcomingRecurrentInPeriod = uiState.showUpcomingRecurrentInPeriod,
+                    expandedTransactionId = uiState.expandedTransactionId,
+                    onToggleShowUpcomingRecurrentInPeriod = {
+                        onProcessIntent(
+                            HistoryUiIntent.ToggleUpcomingRecurrentInPeriod(!uiState.showUpcomingRecurrentInPeriod)
                         )
-                    )
-                },
-                sharedTransitionScope = sharedTransitionScope,
-                animatedVisibilityScope = animatedVisibilityScope,
-                creditCardCutoffDay = uiState.budgetSettings?.creditCardCutoffDay,
-                revealKey = when {
-                    uiState.searchQuery.isNotBlank() || uiState.searchFilter.isActive ->
-                        uiState.searchQuery to uiState.searchFilter
-                    uiState.listRevealKey > 0 -> uiState.listRevealKey
-                    else -> null
-                },
-                searchHighlight = searchHighlight,
-            )
-
-            futureRecurrentSection(
-                futureRecurrentOutOfPeriod = uiState.futureRecurrentOutOfPeriod,
-                showOutOfPeriodSubscriptions = uiState.showOutOfPeriodSubscriptions,
-                expandedTransactionId = uiState.expandedTransactionId,
-                onToggleShowOutOfPeriodSubscriptions = {
-                    onProcessIntent(
-                        HistoryUiIntent.ToggleOutOfPeriodSubscriptions(!uiState.showOutOfPeriodSubscriptions)
-                    )
-                },
-                currencyFormat = currencyFormat,
-                onDelete = { expense -> onProcessIntent(HistoryUiIntent.SetRecurrentToDelete(expense)) },
-                onEdit = { expense -> onProcessIntent(HistoryUiIntent.SetRecurrentToEdit(expense)) },
-                onMarkAsPaid = { expense ->
-                    onProcessIntent(HistoryUiIntent.MarkTransactionAsPaid(expense))
-                    onShowInfoSnackbar(resources.getString(R.string.mark_as_paid_success))
-                },
-                onClick = { expense ->
-                    onProcessIntent(
-                        HistoryUiIntent.ToggleExpandedTransaction(
-                            expense.id
-                        )
-                    )
-                },
-                sharedTransitionScope = sharedTransitionScope,
-                animatedVisibilityScope = animatedVisibilityScope,
-                creditCardCutoffDay = uiState.budgetSettings?.creditCardCutoffDay,
-            )
-
-            if (uiState.showPastTransactionsSetting) {
-                pastPeriodToggleSection(
-                    groupedPastTransactions = uiState.groupedPastTransactions,
-                    showPastPeriod = uiState.showPastPeriod,
-                    onToggleShowPastPeriod = {
-                        onProcessIntent(HistoryUiIntent.TogglePastPeriod(!uiState.showPastPeriod))
                     },
-                    hintModifier = tutorialBoxState.hintAt(3),
+                    currencyCode = currencyCode,
+                    currencyFormat = currencyFormat,
+                    onDelete = { expense ->
+                        if (expense.isRecurrent) {
+                            onProcessIntent(HistoryUiIntent.SetRecurrentToDelete(expense))
+                        } else {
+                            onQueueDeleteWithUndo(
+                                expense,
+                                resources.getString(
+                                    R.string.expense_deleted_format,
+                                    expense.comment.ifEmpty { resources.getString(R.string.generic_expense) }
+                                ),
+                            ) { onCancelPendingDelete() }
+                            onProcessIntent(HistoryUiIntent.DeleteTransaction(expense))
+                        }
+                    },
+                    onEdit = { expense -> onProcessIntent(HistoryUiIntent.SetEditingTransaction(expense)) },
+                    onMarkAsPaid = { expense ->
+                        onProcessIntent(HistoryUiIntent.MarkTransactionAsPaid(expense))
+                        onShowInfoSnackbar(resources.getString(R.string.mark_as_paid_success))
+                    },
+                    onClick = { expense ->
+                        onProcessIntent(
+                            HistoryUiIntent.ToggleExpandedTransaction(
+                                expense.id
+                            )
+                        )
+                    },
+                    sharedTransitionScope = sharedTransitionScope,
+                    animatedVisibilityScope = animatedVisibilityScope,
+                    creditCardCutoffDay = uiState.budgetSettings?.creditCardCutoffDay,
+                    hintModifier = tutorialBoxState.hintAt(1),
                 )
 
-                pastTransactionDateSections(
-                    showPastPeriod = uiState.showPastPeriod,
-                    groupedPastTransactions = uiState.groupedPastTransactions,
+                transactionDateSections(
+                    groupedTransactions = if (uiState.isSearchPending) emptyMap() else uiState.groupedCurrentTransactions,
                     expandedDates = uiState.expandedDates,
                     expandedTransactionId = uiState.expandedTransactionId,
                     deletingTransactionIds = uiState.pendingRemovedTransactions.keys,
                     currencyCode = currencyCode,
                     currencyFormat = currencyFormat,
                     readOnly = readOnly,
+                    disableAnimations = disableAnimations,
+                    keyPrefix = "date",
+                    firstItemHintModifier = tutorialBoxState.hintAt(2),
                     onToggleDate = { date -> onProcessIntent(HistoryUiIntent.ToggleExpandedDate(date)) },
                     onDelete = { expense ->
                         onQueueDeleteWithUndo(
@@ -581,14 +525,45 @@ private fun HistoryListContent(
                         }
                         onProcessIntent(HistoryUiIntent.DeleteTransaction(expense))
                     },
-                    onEdit = { expense ->
+                    onEdit = { expense -> onProcessIntent(HistoryUiIntent.SetEditingTransaction(expense)) },
+                    onMarkAsPaid = { expense ->
+                        onProcessIntent(HistoryUiIntent.MarkTransactionAsPaid(expense))
+                        onShowInfoSnackbar(resources.getString(R.string.mark_as_paid_success))
+                    },
+                    onClick = { expense ->
                         onProcessIntent(
-                            HistoryUiIntent.SetEditingTransaction(
-                                expense
+                            HistoryUiIntent.ToggleExpandedTransaction(
+                                expense.id
                             )
                         )
                     },
+                    sharedTransitionScope = sharedTransitionScope,
+                    animatedVisibilityScope = animatedVisibilityScope,
+                    creditCardCutoffDay = uiState.budgetSettings?.creditCardCutoffDay,
+                    revealKey = when {
+                        uiState.searchQuery.isNotBlank() || uiState.searchFilter.isActive ->
+                            uiState.searchQuery to uiState.searchFilter
+                        uiState.listRevealKey > 0 -> uiState.listRevealKey
+                        else -> null
+                    },
+                    searchHighlight = searchHighlight,
+                )
+
+                futureRecurrentSection(
+                    futureRecurrentOutOfPeriod = uiState.futureRecurrentOutOfPeriod,
+                    isOpenEnded = uiState.budgetSettings?.viewPeriod() == BudgetPeriod.OPEN,
+                    showOutOfPeriodSubscriptions = uiState.showOutOfPeriodSubscriptions,
+                    expandedTransactionId = uiState.expandedTransactionId,
+                    onToggleShowOutOfPeriodSubscriptions = {
+                        onProcessIntent(
+                            HistoryUiIntent.ToggleOutOfPeriodSubscriptions(!uiState.showOutOfPeriodSubscriptions)
+                        )
+                    },
+                    currencyFormat = currencyFormat,
+                    onDelete = { expense -> onProcessIntent(HistoryUiIntent.SetRecurrentToDelete(expense)) },
+                    onEdit = { expense -> onProcessIntent(HistoryUiIntent.SetRecurrentToEdit(expense)) },
                     onMarkAsPaid = { expense ->
+                        onProcessIntent(HistoryUiIntent.MarkTransactionAsPaid(expense))
                         onShowInfoSnackbar(resources.getString(R.string.mark_as_paid_success))
                     },
                     onClick = { expense ->
@@ -602,10 +577,69 @@ private fun HistoryListContent(
                     animatedVisibilityScope = animatedVisibilityScope,
                     creditCardCutoffDay = uiState.budgetSettings?.creditCardCutoffDay,
                 )
-            }
 
-            item("spacer-bottom") {
-                Spacer(modifier = Modifier.height(32.dp))
+                if (uiState.showPastTransactionsSetting || isOpenPeriod) {
+                    if (!isOpenPeriod) {
+                        pastPeriodToggleSection(
+                            groupedPastTransactions = uiState.groupedPastTransactions,
+                            showPastPeriod = uiState.showPastPeriod,
+                            onToggleShowPastPeriod = {
+                                onProcessIntent(HistoryUiIntent.TogglePastPeriod(!uiState.showPastPeriod))
+                            },
+                            hintModifier = tutorialBoxState.hintAt(3),
+                        )
+                    }
+
+                    pastTransactionDateSections(
+                        showPastPeriod = isOpenPeriod || uiState.showPastPeriod,
+                        groupedPastTransactions = uiState.groupedPastTransactions,
+                        monthTotals = uiState.pastMonthTotals,
+                        expandedDates = uiState.expandedDates,
+                        expandedTransactionId = uiState.expandedTransactionId,
+                        deletingTransactionIds = uiState.pendingRemovedTransactions.keys,
+                        currencyCode = currencyCode,
+                        currencyFormat = currencyFormat,
+                        readOnly = readOnly,
+                        onToggleDate = { date -> onProcessIntent(HistoryUiIntent.ToggleExpandedDate(date)) },
+                        onDelete = { expense ->
+                            onQueueDeleteWithUndo(
+                                expense,
+                                resources.getString(
+                                    R.string.expense_deleted_format,
+                                    expense.comment.ifEmpty { resources.getString(R.string.generic_expense) }
+                                ),
+                            ) {
+                                onCancelPendingDelete()
+                            }
+                            onProcessIntent(HistoryUiIntent.DeleteTransaction(expense))
+                        },
+                        onEdit = { expense ->
+                            onProcessIntent(
+                                HistoryUiIntent.SetEditingTransaction(
+                                    expense
+                                )
+                            )
+                        },
+                        onMarkAsPaid = { expense ->
+                            onProcessIntent(HistoryUiIntent.MarkTransactionAsPaid(expense))
+                            onShowInfoSnackbar(resources.getString(R.string.mark_as_paid_success))
+                        },
+                        onClick = { expense ->
+                            onProcessIntent(
+                                HistoryUiIntent.ToggleExpandedTransaction(
+                                    expense.id
+                                )
+                            )
+                        },
+                        sharedTransitionScope = sharedTransitionScope,
+                        animatedVisibilityScope = animatedVisibilityScope,
+                        creditCardCutoffDay = uiState.budgetSettings?.creditCardCutoffDay,
+                    )
+                }
+
+                item("spacer-bottom") {
+                    Spacer(modifier = Modifier.height(32.dp))
+                }
             }
         }
 

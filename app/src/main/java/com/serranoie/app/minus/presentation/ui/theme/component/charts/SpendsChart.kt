@@ -51,20 +51,21 @@ fun SpendsChart(
     showBeforeMarked: Int = spends.size,
     showAfterMarked: Int = spends.size,
     chartPadding: PaddingValues = PaddingValues(0.dp),
+    tint: Color? = null,
 ) {
     if (spends.isEmpty()) {
         return
     }
 
     val harmonizeColorMax = if (isNightMode()) {
-        toPalette(harmonize(colorMax)).onContainer
+        toPalette(harmonize(tint ?: colorMax)).onContainer
     } else {
-        toPalette(harmonize(colorMax)).main
+        toPalette(harmonize(tint ?: colorMax)).main
     }
     val harmonizeColorMin = if (isNightMode()) {
-        toPalette(harmonize(colorMin)).onContainer
+        toPalette(harmonize(tint ?: colorMin)).onContainer
     } else {
-        toPalette(harmonize(colorMin)).main
+        toPalette(harmonize(tint ?: colorMin)).main
     }
 
     val colors = listOf(

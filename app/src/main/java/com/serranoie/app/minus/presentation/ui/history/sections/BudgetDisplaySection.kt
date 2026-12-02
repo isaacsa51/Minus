@@ -1,11 +1,15 @@
 package com.serranoie.app.minus.presentation.ui.history.sections
 
 import androidx.compose.foundation.layout.fillMaxSize
+import com.serranoie.app.minus.domain.time.CalendarSystem
+import com.serranoie.app.minus.presentation.ui.history.openCardSince
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.ui.Modifier
 import com.serranoie.app.minus.domain.model.BudgetSettings
 import com.serranoie.app.minus.domain.model.BudgetState
+import com.serranoie.app.minus.domain.model.Transaction
+import com.serranoie.app.minus.presentation.ui.theme.component.budget.IncomeExpenseCard
 import com.serranoie.app.minus.presentation.ui.theme.component.budget.TotalBudgetCard
 import logcat.logcat
 import java.math.BigDecimal
@@ -24,21 +28,56 @@ internal fun LazyListScope.budgetDisplaySection(
     currencyCode: String,
     creditOwed: BigDecimal = BigDecimal.ZERO,
     hintModifier: Modifier = Modifier,
+    transactions: List<Transaction> = emptyList(),
+    today: LocalDate = LocalDate.now(),
 ) {
     item("budget-display") {
-        val startDate = budgetSettings?.startDate?.let {
-            Date.from(it.atStartOfDay(ZoneId.systemDefault()).toInstant())
-        } ?: Date()
+        HistoryBudgetHeader(
+            budgetState = budgetState,
+            budgetSettings = budgetSettings,
+            currencyCode = currencyCode,
+            creditOwed = creditOwed,
+            hintModifier = hintModifier,
+            transactions = transactions,
+            today = today,
+        )
+    }
+}
 
-        val finishDate = budgetSettings?.getPeriodEndDate()?.let {
-            Date.from(it.atStartOfDay(ZoneId.systemDefault()).toInstant())
-        }
+@Composable
+internal fun HistoryBudgetHeader(
+    budgetState: BudgetState?,
+    budgetSettings: BudgetSettings?,
+    currencyCode: String,
+    creditOwed: BigDecimal = BigDecimal.ZERO,
+    hintModifier: Modifier = Modifier,
+    transactions: List<Transaction> = emptyList(),
+    today: LocalDate = LocalDate.now(),
+    collapse: Float = 0f,
+) {
+    if (budgetSettings == null) return
+    val startDate = budgetSettings.startDate?.let {
+        Date.from(it.atStartOfDay(ZoneId.systemDefault()).toInstant())
+    } ?: Date()
 
-        val budget = budgetSettings?.totalBudget ?: BigDecimal.ZERO
-        logcat("History") {
-            "BudgetDisplay input budget=$budget budgetStateTotal=${budgetState?.totalBudget} budgetSettingsTotal=${budgetSettings?.totalBudget} rollOverLimit=${budgetSettings?.rollOverLimit} rollOverCarry=${budgetSettings?.rollOverCarryForward}"
-        }
+    val finishDate = budgetSettings.getPeriodEndDate()?.let {
+        Date.from(it.atStartOfDay(ZoneId.systemDefault()).toInstant())
+    }
 
+    val budget = budgetSettings.totalBudget ?: BigDecimal.ZERO
+    logcat("History") {
+        "BudgetDisplay input budget=$budget budgetStateTotal=${budgetState?.totalBudget} budgetSettingsTotal=${budgetSettings.totalBudget} rollOverLimit=${budgetSettings.rollOverLimit} rollOverCarry=${budgetSettings.rollOverCarryForward}"
+    }
+
+    if (budgetSettings.period == BudgetPeriod.OPEN) {
+        IncomeExpenseCard(
+            transactions = transactions,
+            currency = currencyCode,
+            since = openCardSince(budgetSettings.startDate, today, CalendarSystem.current()),
+            collapse = collapse,
+            modifier = Modifier.fillMaxWidth().then(hintModifier),
+        )
+    } else {
         TotalBudgetCard(
             budget = budget,
             budgetState = budgetState,
@@ -49,6 +88,7 @@ internal fun LazyListScope.budgetDisplaySection(
             startDate = startDate,
             finishDate = finishDate,
             creditOwed = creditOwed,
+            collapse = collapse,
         )
     }
 }

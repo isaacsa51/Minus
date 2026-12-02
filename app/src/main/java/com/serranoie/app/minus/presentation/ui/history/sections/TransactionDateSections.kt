@@ -17,19 +17,12 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import com.serranoie.app.minus.presentation.ui.history.HistorySearchHighlight
 import kotlinx.coroutines.delay
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -81,7 +74,7 @@ internal fun LazyListScope.transactionDateSections(
         val isExpanded = date?.let { expandedDates.contains(it) } ?: false
         val dayTotal = transactions.filter { it.amount > BigDecimal.ZERO }.sumOf { it.amount }
 
-        item("$keyPrefix-date-$date") {
+        item(key = "$keyPrefix-date-$date", contentType = "date-divider") {
             HistoryDateDivider(
                 date = date,
                 isExpanded = isExpanded,
@@ -93,90 +86,69 @@ internal fun LazyListScope.transactionDateSections(
             )
         }
 
-        item("$keyPrefix-date-content-$date") {
-            AnimatedVisibility(
-                visible = isExpanded,
-                enter = expandVertically(
-                    animationSpec = tween(300),
-                    expandFrom = Alignment.Top,
-                ) + fadeIn(animationSpec = tween(300)),
-                exit = shrinkVertically(
-                    animationSpec = tween(300),
-                    shrinkTowards = Alignment.Top,
-                ) + fadeOut(animationSpec = tween(300)),
-            ) {
-                Column {
-                    transactions.forEachIndexed { index, transaction ->
-                        key(transaction.id) {
-                            val position = paddedListItemPosition(
-                                index,
-                                transactions.lastIndex,
-                                transactions.size
-                            )
-                            val isBeingDeleted = transaction.id in deletingTransactionIds
-                            AnimatedVisibility(
-                                visible = !isBeingDeleted,
-                                enter = EnterTransition.None,
-                                exit = if (!disableAnimations) {
-                                    slideOutHorizontally(
-                                        animationSpec = tween(durationMillis = 280),
-                                        targetOffsetX = { fullWidth -> fullWidth },
-                                    ) + fadeOut(animationSpec = tween(durationMillis = 280))
-                                } else ExitTransition.None,
-                            ) {
-                                val reveal = rememberSearchReveal(
-                                    revealKey = revealKey,
-                                    order = firstRevealOrder + index,
-                                    enabled = !disableAnimations,
-                                )
-                                val revealOffset = with(LocalDensity.current) { SEARCH_REVEAL_OFFSET.toPx() }
-                                Box(
-                                    modifier = (
-                                        if (groupIndex == 0 && index == 0) firstItemHintModifier else Modifier
-                                    ).graphicsLayer {
-                                        alpha = reveal.value.coerceIn(0f, 1f)
-                                        translationY = (1f - reveal.value) * revealOffset
-                                    },
-                                ) {
-                                SwipeableExpenseItem(
-                                    transaction = transaction,
-                                    currencyFormat = currencyFormat,
-                                    sharedTransitionScope = sharedTransitionScope,
-                                    animatedVisibilityScope = animatedVisibilityScope,
-                                    position = position,
-                                    isBeingDeleted = isBeingDeleted,
-                                    isExpanded = expandedTransactionId == transaction.id,
-                                    onDelete = { onDelete(transaction) },
-                                    onEdit = { onEdit(transaction) },
-                                    onMarkAsPaid = { onMarkAsPaid(transaction) },
-                                    readOnly = readOnly,
-                                    disableAnimations = disableAnimations,
-                                    onClick = { onClick(transaction) },
-                                    creditCardCutoffDay = creditCardCutoffDay,
-                                    highlightRanges = searchHighlight?.ranges(transaction.comment).orEmpty(),
-                                    highlightAmount = searchHighlight?.amount == true,
-                                )
-                                }
-                            }
-
-                            if (index < transactions.size - 1 && transaction.id !in deletingTransactionIds) {
-                                Spacer(modifier = Modifier.height(2.dp))
-                            }
-                        }
-                    }
-
-
-
-
-                    DayTotalItem(
-                        total = dayTotal,
-                        currencyFormat = currencyFormat,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 8.dp),
+        if (!isExpanded) return@forEachIndexed
+        transactions.forEachIndexed { index, transaction ->
+            item(key = "$keyPrefix-tx-$date-${transaction.id}", contentType = "transaction") {
+                val isBeingDeleted = transaction.id in deletingTransactionIds
+                AnimatedVisibility(
+                    visible = !isBeingDeleted,
+                    modifier = Modifier.historyItemAnimation(this, disableAnimations),
+                    enter = EnterTransition.None,
+                    exit = if (!disableAnimations) {
+                        slideOutHorizontally(
+                            animationSpec = tween(durationMillis = 280),
+                            targetOffsetX = { fullWidth -> fullWidth },
+                        ) + fadeOut(animationSpec = tween(durationMillis = 280))
+                    } else ExitTransition.None,
+                ) {
+                    val reveal = rememberSearchReveal(
+                        revealKey = revealKey,
+                        order = firstRevealOrder + index,
+                        enabled = !disableAnimations,
                     )
+                    val revealOffset = with(LocalDensity.current) { SEARCH_REVEAL_OFFSET.toPx() }
+                    Box(
+                        modifier = (
+                            if (groupIndex == 0 && index == 0) firstItemHintModifier else Modifier
+                        )
+                            .padding(top = if (index > 0) 2.dp else 0.dp)
+                            .graphicsLayer {
+                                alpha = reveal.value.coerceIn(0f, 1f)
+                                translationY = (1f - reveal.value) * revealOffset
+                            },
+                    ) {
+                        SwipeableExpenseItem(
+                            transaction = transaction,
+                            currencyFormat = currencyFormat,
+                            sharedTransitionScope = sharedTransitionScope,
+                            animatedVisibilityScope = animatedVisibilityScope,
+                            position = paddedListItemPosition(index, transactions.lastIndex, transactions.size),
+                            isBeingDeleted = isBeingDeleted,
+                            isExpanded = expandedTransactionId == transaction.id,
+                            onDelete = { onDelete(transaction) },
+                            onEdit = { onEdit(transaction) },
+                            onMarkAsPaid = { onMarkAsPaid(transaction) },
+                            readOnly = readOnly,
+                            disableAnimations = disableAnimations,
+                            onClick = { onClick(transaction) },
+                            creditCardCutoffDay = creditCardCutoffDay,
+                            highlightRanges = searchHighlight?.ranges(transaction.comment).orEmpty(),
+                            highlightAmount = searchHighlight?.amount == true,
+                        )
+                    }
                 }
             }
+        }
+
+        item(key = "$keyPrefix-date-total-$date", contentType = "day-total") {
+            DayTotalItem(
+                total = dayTotal,
+                currencyFormat = currencyFormat,
+                modifier = Modifier
+                    .historyItemAnimation(this, disableAnimations)
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+            )
         }
     }
 }

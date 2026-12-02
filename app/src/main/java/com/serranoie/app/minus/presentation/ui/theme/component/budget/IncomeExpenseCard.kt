@@ -1,6 +1,5 @@
 package com.serranoie.app.minus.presentation.ui.theme.component.budget
 
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -34,31 +33,30 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Card
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.LineHeightStyle
 import com.serranoie.app.minus.presentation.ui.theme.googleSansFlex
 import com.serranoie.app.minus.presentation.util.censor
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.unit.Constraints
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Balance
-import androidx.compose.material.icons.rounded.NorthEast
-import androidx.compose.ui.graphics.vector.ImageVector
 import com.serranoie.app.minus.presentation.ui.history.MonthTotals
-import androidx.compose.material.icons.rounded.SouthWest
-import androidx.compose.material3.Icon
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
+import com.serranoie.app.minus.presentation.ui.theme.labelLargeCondensed
+import androidx.compose.foundation.basicMarquee
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.lerp
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.layout.layout
+import kotlin.math.roundToInt
 import java.math.BigDecimal
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -91,6 +89,7 @@ fun IncomeExpenseCard(
     currency: String,
     modifier: Modifier = Modifier,
     since: LocalDate? = null,
+    collapse: Float = 0f,
 ) {
     val split = remember(transactions, since) { splitIncomeAndExpenses(transactions, since) }
     Row(
@@ -102,6 +101,7 @@ fun IncomeExpenseCard(
             total = split.totalIncome,
             currency = currency,
             entries = split.income,
+            collapse = collapse,
             modifier = Modifier.weight(1f),
         )
         FlowTotalTile(
@@ -109,6 +109,7 @@ fun IncomeExpenseCard(
             total = split.totalExpenses.negate(),
             currency = currency,
             entries = split.expenses,
+            collapse = collapse,
             modifier = Modifier.weight(1f),
         )
     }
@@ -147,10 +148,10 @@ fun MonthFlowTiles(
     }
 }
 
-private enum class FlowKind(val label: Int, val icon: ImageVector) {
-    INCOME(R.string.income_expense_income_label, Icons.Rounded.SouthWest),
-    EXPENSES(R.string.income_expense_expenses_label, Icons.Rounded.NorthEast),
-    NET(R.string.income_expense_net_label, Icons.Rounded.Balance),
+private enum class FlowKind(val label: Int) {
+    INCOME(R.string.income_expense_income_label),
+    EXPENSES(R.string.income_expense_expenses_label),
+    NET(R.string.income_expense_net_label),
 }
 
 private const val AMOUNT_WDTH = 25f
@@ -170,15 +171,20 @@ private fun amountStyle(sizeSp: Int) = TextStyle(
     ),
 )
 
+private const val LABEL_ALPHA = 0.65f
+private val FULL_CORNER = 28.dp
+private val COMPACT_CORNER = 16.dp
+
 private class TileMetrics(
-    val height: Dp,
+    val amountHeight: Dp,
     val horizontalPadding: Dp,
     val verticalPadding: Dp,
     val amountPadding: Dp,
 )
 
-private val CompactTile = TileMetrics(height = 52.dp, horizontalPadding = 14.dp, verticalPadding = 6.dp, amountPadding = 0.dp)
-private val FullTile = TileMetrics(height = 176.dp, horizontalPadding = 18.dp, verticalPadding = 16.dp, amountPadding = 6.dp)
+private val CompactTile = TileMetrics(amountHeight = 40.dp, horizontalPadding = 12.dp, verticalPadding = 4.dp, amountPadding = 0.dp)
+
+private val FullTile = TileMetrics(amountHeight = 64.dp, horizontalPadding = 14.dp, verticalPadding = 10.dp, amountPadding = 2.dp)
 
 private fun signedPrefix(total: BigDecimal): String = when (total.signum()) {
     1 -> "+"
@@ -186,12 +192,14 @@ private fun signedPrefix(total: BigDecimal): String = when (total.signum()) {
     else -> ""
 }
 
+private fun flowTint(kind: FlowKind): Color = if (kind == FlowKind.EXPENSES) colorMax else colorMin
+
 @Composable
 private fun flowColors(kind: FlowKind): Pair<Color, Color> {
     if (kind == FlowKind.NET) {
         return MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer
     }
-    val palette = toPalette(harmonize(if (kind == FlowKind.EXPENSES) colorMax else colorMin))
+    val palette = toPalette(harmonize(flowTint(kind)))
     return palette.container to palette.onContainer
 }
 
@@ -203,86 +211,79 @@ private fun FlowTotalTile(
     modifier: Modifier = Modifier,
     entries: List<Transaction> = emptyList(),
     compact: Boolean = false,
+    collapse: Float = 0f,
 ) {
     val context = LocalContext.current
     val (containerColor, contentColor) = flowColors(kind)
     val formattedTotal = signedPrefix(total) + numberFormat(context, total.abs(), currency = currency)
     val label = stringResource(kind.label)
     val count = if (compact) null else pluralStringResource(R.plurals.income_expense_transaction_count, entries.size, entries.size)
-    val metrics = if (compact) CompactTile else FullTile
+    val squash = if (compact) 1f else collapse.coerceIn(0f, 1f)
 
     Card(
         modifier = modifier
             .clearAndSetSemantics { contentDescription = listOfNotNull(label, formattedTotal, count).joinToString(", ") },
-        shape = if (compact) MaterialTheme.shapes.large else MaterialTheme.shapes.extraLarge,
+        shape = RoundedCornerShape(lerp(FULL_CORNER, COMPACT_CORNER, squash)),
         colors = CardDefaults.cardColors(
             containerColor = containerColor,
             contentColor = contentColor,
         ),
     ) {
         Box(Modifier.fillMaxWidth()) {
-            FlowChart(entries)
+            if (squash < 1f) FlowChart(entries, flowTint(kind), alpha = 1f - squash)
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(metrics.height)
-                    .padding(horizontal = metrics.horizontalPadding, vertical = metrics.verticalPadding),
+                    .padding(
+                        horizontal = lerp(FullTile.horizontalPadding, CompactTile.horizontalPadding, squash),
+                        vertical = lerp(FullTile.verticalPadding, CompactTile.verticalPadding, squash),
+                    ),
             ) {
-                if (!compact) FlowTileHeader(kind, label)
                 FittedAmount(
                     text = formattedTotal,
                     modifier = Modifier
-                        .weight(1f)
-                        .padding(vertical = metrics.amountPadding),
+                        .padding(vertical = lerp(FullTile.amountPadding, CompactTile.amountPadding, squash))
+                        .height(lerp(FullTile.amountHeight, CompactTile.amountHeight, squash)),
                 )
-                count?.let { FlowTileCount(it) }
+                if (squash < 1f) FlowTileLabel(label, squash)
             }
         }
     }
 }
 
 @Composable
-private fun BoxScope.FlowChart(entries: List<Transaction>) {
+private fun BoxScope.FlowChart(entries: List<Transaction>, tint: Color, alpha: Float) {
     if (entries.isEmpty()) return
     SpendsChart(
-        modifier = Modifier.matchParentSize(),
+        modifier = Modifier
+            .matchParentSize()
+            .graphicsLayer { this.alpha = alpha },
         spends = entries,
         markedTransaction = entries.last(),
         chartPadding = PaddingValues(vertical = 16.dp, horizontal = 24.dp),
         showBeforeMarked = 4,
         showAfterMarked = 1,
+        tint = tint,
     )
 }
 
 @Composable
-private fun FlowTileHeader(kind: FlowKind, label: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(
-            imageVector = kind.icon,
-            contentDescription = null,
-            modifier = Modifier.size(18.dp),
-        )
-        Spacer(Modifier.width(8.dp))
-        Text(
-            text = label.uppercase(),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            style = MaterialTheme.typography.labelLarge.copy(
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.8.sp,
-            ),
-        )
-    }
-}
-
-@Composable
-private fun FlowTileCount(count: String) {
+private fun FlowTileLabel(label: String, squash: Float) {
     Text(
-        text = count,
+        text = label,
+        modifier = Modifier
+            .clipToBounds()
+            .layout { measurable, constraints ->
+                val placeable = measurable.measure(constraints)
+                layout(placeable.width, (placeable.height * (1f - squash)).roundToInt()) { placeable.place(0, 0) }
+            }
+            .graphicsLayer { alpha = LABEL_ALPHA * (1f - squash * 2f).coerceAtLeast(0f) },
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-        style = MaterialTheme.typography.bodyMedium,
-        color = LocalContentColor.current.copy(alpha = 0.8f),
+        style = MaterialTheme.typography.labelLargeCondensed.copy(
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 0.8.sp,
+        ),
     )
 }
 
@@ -352,6 +353,29 @@ private fun PreviewIncomeExpenseCard() {
                     Transaction(amount = BigDecimal(-2500), date = now.minusDays(4), comment = "Refund"),
                     Transaction(amount = BigDecimal(199), date = now.minusDays(2), comment = "Spotify"),
                     Transaction(amount = BigDecimal(85), date = now, comment = "Coffee"),
+                ),
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun PreviewIncomeExpenseCardLarge() {
+    val now = LocalDateTime.now()
+    MinusTheme {
+        Surface {
+            IncomeExpenseCard(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(8.dp),
+                currency = "MAD",
+                transactions = listOf(
+                    Transaction(amount = BigDecimal(-800000), date = now.minusDays(9), comment = "Freelance"),
+                    Transaction(amount = BigDecimal(4200), date = now.minusDays(7), comment = "Groceries"),
+                    Transaction(amount = BigDecimal(-250000), date = now.minusDays(4), comment = "Refund"),
+                    Transaction(amount = BigDecimal(2612), date = now.minusDays(2), comment = "Spotify"),
+                    Transaction(amount = BigDecimal(120), date = now, comment = "Coffee"),
                 ),
             )
         }

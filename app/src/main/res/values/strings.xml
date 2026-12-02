@@ -160,6 +160,8 @@
     <string name="expense_item_recurrent_subtitle_format">Recurrent expense — %1$s</string>
     <string name="hide_subscriptions_outside_period">Hide planned transactions outside this period</string>
     <string name="show_subscriptions_outside_period">Show planned transactions outside this period</string>
+    <string name="hide_upcoming_transactions">Hide upcoming transactions</string>
+    <string name="show_upcoming_transactions">Show upcoming transactions</string>
     <string name="hide_past_period_expenses">Hide past period expenses</string>
     <string name="show_past_period_expenses">Show past period expenses</string>
     <string name="history_snackbar_delete_transaction_failed">Could not delete transaction</string>
@@ -334,10 +336,6 @@
     <string name="budget_period_monthly">Monthly</string>
     <string name="budget_period_open">Open</string>
     <string name="budget_period_label_balance">Balance</string>
-
-    <string name="budget_period_label_today">Today</string>
-    <string name="budget_period_label_this_week">This week</string>
-    <string name="budget_period_label_this_biweek">This biweekly</string>
     <string name="open_period_toggle_title">No fixed end date</string>
     <plurals name="income_expense_transaction_count">
         <item quantity="one">%d transaction</item>
@@ -350,6 +348,10 @@
     <string name="open_period_horizon_label">How long should it last?</string>
     <string name="open_period_no_horizon">No limit</string>
     <string name="open_period_clear_horizon">Remove limit</string>
+
+    <string name="budget_period_label_today">Today</string>
+    <string name="budget_period_label_this_week">This week</string>
+    <string name="budget_period_label_this_biweek">This biweekly</string>
     <string name="budget_period_label_this_month">This month</string>
 
 
@@ -755,6 +757,7 @@
 
     <!-- Recurrent Payments Divider -->
     <string name="recurrent_payments_divider_title_upcoming">Planned transactions outside this period</string>
+    <string name="recurrent_payments_divider_title_today">Planned transactions for today</string>
     <string name="recurrent_payments_divider_title_current_period">Planned transactions on this period</string>
 
     <!-- Upcoming Recurrent Item -->

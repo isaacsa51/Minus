@@ -135,6 +135,12 @@
     <string name="expense_item_recurrent_subtitle_format">Gasto recurrente — %1$s</string>
     <string name="hide_subscriptions_outside_period">Ocultar transacciones previstas fuera de este periodo</string>
     <string name="show_subscriptions_outside_period">Mostrar transacciones previstas fuera de este periodo</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="one">%d transacción</item>
+        <item quantity="other">%d transacciones</item>
+    </plurals>
+    <string name="hide_upcoming_transactions">Ocultar transacciones próximas</string>
+    <string name="show_upcoming_transactions">Mostrar transacciones próximas</string>
     <string name="hide_past_period_expenses">Ocultar gastos del período pasado</string>
     <string name="show_past_period_expenses">Mostrar gastos del período pasado</string>
     <string name="history_snackbar_delete_transaction_failed">No se pudo eliminar la transacción</string>
@@ -480,6 +486,7 @@
     <string name="no_transactions_subtitle">Agregue un gasto para comenzar</string>
     <!-- Recurrent Payments Divider -->
     <string name="recurrent_payments_divider_title_upcoming">Transacciones previstas fuera de este periodo</string>
+    <string name="recurrent_payments_divider_title_today">Transacciones previstas para hoy</string>
     <string name="recurrent_payments_divider_title_current_period">Transacciones previstas en este periodo</string>
     <!-- Upcoming Recurrent Item -->
     <string name="upcoming_recurrent_today">Hoy</string>
