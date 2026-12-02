@@ -149,6 +149,8 @@
     <string name="expense_item_recurrent_subtitle_format">繰り返しの費用 — %1$s</string>
     <string name="hide_subscriptions_outside_period">この期間外の予定取引を非表示</string>
     <string name="show_subscriptions_outside_period">この期間外の予定取引を表示</string>
+    <string name="hide_upcoming_transactions">Hide upcoming transactions</string>
+    <string name="show_upcoming_transactions">Show upcoming transactions</string>
     <string name="hide_past_period_expenses">過去の経費を非表示</string>
     <string name="show_past_period_expenses">過去の経費を表示</string>
     <string name="history_snackbar_delete_transaction_failed">取引を削除できませんでした</string>
@@ -284,9 +286,6 @@
     <string name="budget_period_monthly">月ごと</string>
     <string name="budget_period_open">開く</string>
     <string name="budget_period_label_balance">Balance</string>
-    <string name="budget_period_label_today">今日</string>
-    <string name="budget_period_label_this_week">今週中</string>
-    <string name="budget_period_label_this_biweek">この隔週</string>
     <string name="open_period_toggle_title">No fixed end date</string>
     <plurals name="income_expense_transaction_count">
         <item quantity="other">%d transactions</item>
@@ -298,6 +297,9 @@
     <string name="open_period_horizon_label">How long should it last?</string>
     <string name="open_period_no_horizon">上限なし</string>
     <string name="open_period_clear_horizon">上限を削除</string>
+    <string name="budget_period_label_today">今日</string>
+    <string name="budget_period_label_this_week">今週中</string>
+    <string name="budget_period_label_this_biweek">この隔週</string>
     <string name="budget_period_label_this_month">今月の</string>
     <string name="budget_pill_next_daily">明日は %1$s</string>
     <string name="budget_pill_next_weekly">翌週は %1$s</string>
@@ -451,6 +453,8 @@
     <string name="settings_feature_show_past_transactions_switch_label">過去の期間を読み込む</string>
     <string name="settings_feature_show_past_transactions_title">過去の取引を表示</string>
     <string name="settings_feature_show_past_transactions_subtitle">過去の期間の取引を読み込む</string>
+    <string name="settings_feature_invert_history_list_title">履歴リストを反転</string>
+    <string name="settings_feature_invert_history_list_description">履歴をチャットのように表示します。最新の取引が一番下に表示され、リストは下から上へ並びます。上にスクロールすると古い取引を表示できます。</string>
     <string name="settings_feature_group_categories">カテゴリ</string>
     <string name="settings_feature_group_transactions">取引</string>
     <string name="settings_feature_group_budget">予算と支払い</string>
@@ -643,6 +647,7 @@
     <string name="no_transactions_subtitle">始めるには費用を追加してください</string>
     <!-- Recurrent Payments Divider -->
     <string name="recurrent_payments_divider_title_upcoming">この期間外の予定取引</string>
+    <string name="recurrent_payments_divider_title_today">Planned transactions for today</string>
     <string name="recurrent_payments_divider_title_current_period">この期間の予定取引</string>
     <!-- Upcoming Recurrent Item -->
     <string name="upcoming_recurrent_today">今日</string>
