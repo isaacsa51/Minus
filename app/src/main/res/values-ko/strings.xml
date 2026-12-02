@@ -149,6 +149,8 @@
     <string name="expense_item_recurrent_subtitle_format">반복 지출 — %1$s</string>
     <string name="hide_subscriptions_outside_period">이번 기간 외의 예정된 거래 숨기기</string>
     <string name="show_subscriptions_outside_period">이번 기간 외의 예정된 거래 표시</string>
+    <string name="hide_upcoming_transactions">Hide upcoming transactions</string>
+    <string name="show_upcoming_transactions">Show upcoming transactions</string>
     <string name="hide_past_period_expenses">지난 기간 지출 숨기기</string>
     <string name="show_past_period_expenses">지난 기간 지출 내역 표시</string>
     <string name="history_snackbar_delete_transaction_failed">거래를 삭제할 수 없습니다</string>
@@ -284,9 +286,6 @@
     <string name="budget_period_monthly">월간</string>
     <string name="budget_period_open">열기</string>
     <string name="budget_period_label_balance">Balance</string>
-    <string name="budget_period_label_today">오늘</string>
-    <string name="budget_period_label_this_week">이번 주</string>
-    <string name="budget_period_label_this_biweek">이번 2주 기간</string>
     <string name="open_period_toggle_title">No fixed end date</string>
     <plurals name="income_expense_transaction_count">
         <item quantity="other">%d transactions</item>
@@ -298,6 +297,9 @@
     <string name="open_period_horizon_label">How long should it last?</string>
     <string name="open_period_no_horizon">한도 없음</string>
     <string name="open_period_clear_horizon">한도 삭제</string>
+    <string name="budget_period_label_today">오늘</string>
+    <string name="budget_period_label_this_week">이번 주</string>
+    <string name="budget_period_label_this_biweek">이번 2주 기간</string>
     <string name="budget_period_label_this_month">이번 달</string>
     <string name="budget_pill_next_daily">내일은 %1$s</string>
     <string name="budget_pill_next_weekly">다음 주는 %1$s</string>
@@ -451,6 +453,8 @@
     <string name="settings_feature_show_past_transactions_switch_label">지난 기간 불러오기</string>
     <string name="settings_feature_show_past_transactions_title">지난 거래 내역 표시</string>
     <string name="settings_feature_show_past_transactions_subtitle">지난 기간의 거래 내역 불러오기</string>
+    <string name="settings_feature_invert_history_list_title">기록 목록 뒤집기</string>
+    <string name="settings_feature_invert_history_list_description">기록을 채팅처럼 표시합니다. 최신 거래가 맨 아래에 있고 목록이 아래에서 위로 채워집니다. 위로 스크롤하면 이전 거래를 볼 수 있습니다.</string>
     <string name="settings_feature_group_categories">카테고리</string>
     <string name="settings_feature_group_transactions">거래</string>
     <string name="settings_feature_group_budget">예산 및 결제</string>
@@ -643,6 +647,7 @@
     <string name="no_transactions_subtitle">지출을 추가하여 시작하세요 시작됨</string>
     <!-- Recurrent Payments Divider -->
     <string name="recurrent_payments_divider_title_upcoming">이번 기간 외의 예정된 거래</string>
+    <string name="recurrent_payments_divider_title_today">Planned transactions for today</string>
     <string name="recurrent_payments_divider_title_current_period">이번 기간의 예정된 거래</string>
     <!-- Upcoming Recurrent Item -->
     <string name="upcoming_recurrent_today">오늘</string>
