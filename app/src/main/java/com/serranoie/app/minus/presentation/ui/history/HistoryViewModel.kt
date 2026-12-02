@@ -32,6 +32,9 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.CoroutineDispatcher
+import com.serranoie.app.minus.data.di.CalculationDispatcher
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import logcat.logcat
@@ -51,6 +54,7 @@ class HistoryViewModel @Inject constructor(
     private val persistBudgetSettingsUseCase: PersistBudgetSettingsUseCase,
     private val getCurrentPeriodIdUseCase: GetCurrentPeriodIdUseCase,
     @ApplicationContext private val context: Context,
+    @CalculationDispatcher private val calculationDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
 
     private val _expandedDates = MutableStateFlow<Set<LocalDate>?>(null)
@@ -147,7 +151,7 @@ class HistoryViewModel @Inject constructor(
             paidOccurrences = paidOccurrences,
             inputs = inputs
         )
-    }.combine(_searchQuery) { state, typed ->
+    }.flowOn(calculationDispatcher).combine(_searchQuery) { state, typed ->
         state.copy(isSearchPending = typed.isNotBlank() && typed.trim() != state.searchQuery.trim())
     }.stateIn(
         scope = viewModelScope,

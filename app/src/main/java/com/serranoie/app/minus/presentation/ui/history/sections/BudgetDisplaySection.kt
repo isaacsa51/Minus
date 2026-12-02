@@ -1,13 +1,8 @@
 package com.serranoie.app.minus.presentation.ui.history.sections
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.unit.dp
 import com.serranoie.app.minus.domain.time.CalendarSystem
 import com.serranoie.app.minus.presentation.ui.history.openCardSince
-import com.serranoie.app.minus.presentation.ui.theme.component.WavyDivider
-import com.serranoie.app.minus.presentation.util.font.format.prettyMonth
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.ui.Modifier
@@ -37,47 +32,64 @@ internal fun LazyListScope.budgetDisplaySection(
     today: LocalDate = LocalDate.now(),
 ) {
     item("budget-display") {
-        val startDate = budgetSettings?.startDate?.let {
-            Date.from(it.atStartOfDay(ZoneId.systemDefault()).toInstant())
-        } ?: Date()
+        HistoryBudgetHeader(
+            budgetState = budgetState,
+            budgetSettings = budgetSettings,
+            currencyCode = currencyCode,
+            creditOwed = creditOwed,
+            hintModifier = hintModifier,
+            transactions = transactions,
+            today = today,
+        )
+    }
+}
 
-        val finishDate = budgetSettings?.getPeriodEndDate()?.let {
-            Date.from(it.atStartOfDay(ZoneId.systemDefault()).toInstant())
-        }
+@Composable
+internal fun HistoryBudgetHeader(
+    budgetState: BudgetState?,
+    budgetSettings: BudgetSettings?,
+    currencyCode: String,
+    creditOwed: BigDecimal = BigDecimal.ZERO,
+    hintModifier: Modifier = Modifier,
+    transactions: List<Transaction> = emptyList(),
+    today: LocalDate = LocalDate.now(),
+    collapse: Float = 0f,
+) {
+    if (budgetSettings == null) return
+    val startDate = budgetSettings.startDate?.let {
+        Date.from(it.atStartOfDay(ZoneId.systemDefault()).toInstant())
+    } ?: Date()
 
-        val budget = budgetSettings?.totalBudget ?: BigDecimal.ZERO
-        logcat("History") {
-            "BudgetDisplay input budget=$budget budgetStateTotal=${budgetState?.totalBudget} budgetSettingsTotal=${budgetSettings?.totalBudget} rollOverLimit=${budgetSettings?.rollOverLimit} rollOverCarry=${budgetSettings?.rollOverCarryForward}"
-        }
+    val finishDate = budgetSettings.getPeriodEndDate()?.let {
+        Date.from(it.atStartOfDay(ZoneId.systemDefault()).toInstant())
+    }
 
-        if (budgetSettings?.period == BudgetPeriod.OPEN) {
-            val calendar = CalendarSystem.current()
-            Column(Modifier.fillMaxWidth().then(hintModifier)) {
-                WavyDivider(
-                    text = prettyMonth(calendar.firstDayOfMonth(today)),
-                    modifier = Modifier.padding(bottom = 8.dp),
-                    horizontalPadding = 0.dp,
-                )
-                IncomeExpenseCard(
-                    transactions = transactions,
-                    currency = currencyCode,
-                    since = openCardSince(budgetSettings.startDate, today, calendar),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        } else {
-            TotalBudgetCard(
-                budget = budget,
-                budgetState = budgetState,
-                budgetSettings = budgetSettings,
-                currencyCode = currencyCode,
-                bigVariant = true,
-                modifier = Modifier.fillMaxWidth().then(hintModifier),
-                startDate = startDate,
-                finishDate = finishDate,
-                creditOwed = creditOwed,
-            )
-        }
+    val budget = budgetSettings.totalBudget ?: BigDecimal.ZERO
+    logcat("History") {
+        "BudgetDisplay input budget=$budget budgetStateTotal=${budgetState?.totalBudget} budgetSettingsTotal=${budgetSettings.totalBudget} rollOverLimit=${budgetSettings.rollOverLimit} rollOverCarry=${budgetSettings.rollOverCarryForward}"
+    }
+
+    if (budgetSettings.period == BudgetPeriod.OPEN) {
+        IncomeExpenseCard(
+            transactions = transactions,
+            currency = currencyCode,
+            since = openCardSince(budgetSettings.startDate, today, CalendarSystem.current()),
+            collapse = collapse,
+            modifier = Modifier.fillMaxWidth().then(hintModifier),
+        )
+    } else {
+        TotalBudgetCard(
+            budget = budget,
+            budgetState = budgetState,
+            budgetSettings = budgetSettings,
+            currencyCode = currencyCode,
+            bigVariant = true,
+            modifier = Modifier.fillMaxWidth().then(hintModifier),
+            startDate = startDate,
+            finishDate = finishDate,
+            creditOwed = creditOwed,
+            collapse = collapse,
+        )
     }
 }
 

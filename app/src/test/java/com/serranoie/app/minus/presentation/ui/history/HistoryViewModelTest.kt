@@ -26,6 +26,8 @@ import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
@@ -75,7 +77,7 @@ class HistoryViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun newViewModel() = HistoryViewModel(
+    private fun newViewModel(calculationDispatcher: CoroutineDispatcher = Dispatchers.Main) = HistoryViewModel(
         budgetTransactionHandler = budgetTransactionHandler,
         settingsRepository = settingsRepository,
         budgetStateCalculator = budgetStateCalculator,
@@ -83,6 +85,7 @@ class HistoryViewModelTest {
         persistBudgetSettingsUseCase = persistBudgetSettingsUseCase,
         getCurrentPeriodIdUseCase = getCurrentPeriodIdUseCase,
         context = context,
+        calculationDispatcher = calculationDispatcher,
     )
 
     private fun txn(id: Long = 1L) = Transaction(
@@ -102,6 +105,26 @@ class HistoryViewModelTest {
         while (true) {
             val item = awaitItem()
             if (predicate(item)) return item
+        }
+    }
+
+    private class RecordingDispatcher(private val delegate: CoroutineDispatcher) : CoroutineDispatcher() {
+        var used = false
+
+        override fun dispatch(context: CoroutineContext, block: Runnable) {
+            used = true
+            delegate.dispatch(context, block)
+        }
+    }
+
+    @Test
+    fun `the history state is built on the calculation dispatcher`() = runTest {
+        val calculation = RecordingDispatcher(Dispatchers.Main)
+        val vm = newViewModel(calculation)
+        vm.uiState.test {
+            awaitItem()
+            assertThat(calculation.used).isTrue()
+            cancelAndIgnoreRemainingEvents()
         }
     }
 

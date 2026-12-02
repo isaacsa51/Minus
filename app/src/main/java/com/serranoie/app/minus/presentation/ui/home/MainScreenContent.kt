@@ -682,6 +682,12 @@ private fun PhoneLayout(
     var externalSheetDragOffset by remember { mutableFloatStateOf(0f) }
     val collapseDragEndJob = remember { mutableStateOf<Job?>(null) }
     val topSheetStateRef = rememberUpdatedState(topSheetState)
+    val historyMounted by remember(topSheetState) {
+        derivedStateOf {
+            topSheetState.currentValue == TopSheetValue.Expanded ||
+                topSheetState.direction > 0f
+        }
+    }
 
     val systemKeyboardHeight = WindowInsets.ime.asPaddingValues().calculateBottomPadding()
     val systemKeyboardHeightPx = with(localDensity) { systemKeyboardHeight.toPx() }
@@ -1104,7 +1110,7 @@ private fun PhoneLayout(
                 )
             },
             sheetContentExpand = {
-                if (topSheetState.targetValue == TopSheetValue.Expanded || topSheetState.currentValue == TopSheetValue.Expanded) {
+                if (historyMounted) {
                     HistoryScreen(
                         modifier =
                             Modifier
