@@ -150,6 +150,8 @@
     <string name="expense_item_recurrent_subtitle_format">Dépense récurrente — %1$s</string>
     <string name="hide_subscriptions_outside_period">Masquer les transactions prévues hors de cette période</string>
     <string name="show_subscriptions_outside_period">Afficher les transactions prévues hors de cette période</string>
+    <string name="hide_upcoming_transactions">Hide upcoming transactions</string>
+    <string name="show_upcoming_transactions">Show upcoming transactions</string>
     <string name="hide_past_period_expenses">Masquer les dépenses de la période passée</string>
     <string name="show_past_period_expenses">Afficher les dépenses de la période passée</string>
     <string name="history_snackbar_delete_transaction_failed">Impossible de supprimer la transaction</string>
@@ -289,9 +291,6 @@
     <string name="budget_period_monthly">Mensuel</string>
     <string name="budget_period_open">Ouvrir</string>
     <string name="budget_period_label_balance">Balance</string>
-    <string name="budget_period_label_today">Budget d\'aujourd\'hui</string>
-    <string name="budget_period_label_this_week">Cette semaine</string>
-    <string name="budget_period_label_this_biweek">Cette quinzaine</string>
     <string name="open_period_toggle_title">No fixed end date</string>
     <plurals name="income_expense_transaction_count">
         <item quantity="one">%d transaction</item>
@@ -304,6 +303,9 @@
     <string name="open_period_horizon_label">How long should it last?</string>
     <string name="open_period_no_horizon">Aucune limite</string>
     <string name="open_period_clear_horizon">Supprimer la limite</string>
+    <string name="budget_period_label_today">Budget d\'aujourd\'hui</string>
+    <string name="budget_period_label_this_week">Cette semaine</string>
+    <string name="budget_period_label_this_biweek">Cette quinzaine</string>
     <string name="budget_period_label_this_month">Ce mois-ci</string>
     <string name="budget_pill_next_daily">Pour demain %1$s</string>
     <string name="budget_pill_next_weekly">Pour la semaine prochaine %1$s</string>
@@ -460,6 +462,8 @@
     <string name="settings_feature_show_past_transactions_switch_label">Charger les périodes précédentes</string>
     <string name="settings_feature_show_past_transactions_title">Afficher les transactions passées</string>
     <string name="settings_feature_show_past_transactions_subtitle">Charger les transactions des périodes précédentes</string>
+    <string name="settings_feature_invert_history_list_title">Inverser la liste de l\'historique</string>
+    <string name="settings_feature_invert_history_list_description">Affiche l\'historique comme une discussion : les transactions les plus récentes sont en bas et la liste se remplit de bas en haut. Faites défiler vers le haut pour voir les plus anciennes.</string>
     <string name="settings_feature_group_categories">Catégories</string>
     <string name="settings_feature_group_transactions">Transactions</string>
     <string name="settings_feature_group_budget">Budget et paiements</string>
@@ -652,6 +656,7 @@
     <string name="no_transactions_subtitle">Ajoutez une dépense pour commencer</string>
     <!-- Recurrent Payments Divider -->
     <string name="recurrent_payments_divider_title_upcoming">Transactions prévues hors de cette période</string>
+    <string name="recurrent_payments_divider_title_today">Planned transactions for today</string>
     <string name="recurrent_payments_divider_title_current_period">Transactions prévues sur cette période</string>
     <!-- Upcoming Recurrent Item -->
     <string name="upcoming_recurrent_today">Aujourd\'hui</string>
