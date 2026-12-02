@@ -19,6 +19,8 @@ import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.serranoie.app.minus.R
+import com.serranoie.app.minus.domain.calculator.averageDailySpend
+import com.serranoie.app.minus.domain.calculator.averageSpendDays
 import com.serranoie.app.minus.domain.model.SupportedCurrency
 import com.serranoie.app.minus.domain.model.Transaction
 import com.serranoie.app.minus.presentation.ui.theme.MinusTheme
@@ -26,10 +28,12 @@ import com.serranoie.app.minus.presentation.ui.theme.component.StatCard
 import com.serranoie.app.minus.presentation.util.combineColors
 import com.serranoie.app.minus.presentation.util.font.format.numberFormat
 import java.math.BigDecimal
-import java.math.RoundingMode
+import java.time.LocalDate
 import java.time.LocalDateTime
-import java.time.temporal.ChronoUnit
+import java.time.ZoneId
 import java.util.Date
+
+private fun Date.toLocalDate(): LocalDate = toInstant().atZone(ZoneId.systemDefault()).toLocalDate()
 
 @Composable
 fun AverageSpendCard(
@@ -37,6 +41,7 @@ fun AverageSpendCard(
     spends: List<Transaction>,
     startDate: Date? = null,
     finishDate: Date? = null,
+    actualFinishDate: Date? = null,
     currency: String = "MXN",
 ) {
     val context = LocalContext.current
@@ -45,27 +50,22 @@ fun AverageSpendCard(
         spends.filter { it.amount > BigDecimal.ZERO }
     }
 
-    val totalAmount = remember(filteredSpends) {
-        filteredSpends.sumOf { it.amount }
-    }
-
-    val days = remember(filteredSpends, startDate, finishDate) {
+    val days = remember(filteredSpends, startDate, finishDate, actualFinishDate) {
         if (startDate != null && finishDate != null) {
-            val diff = finishDate.time - startDate.time
-            (diff / (1000 * 60 * 60 * 24)).coerceAtLeast(1)
+            val end = listOfNotNull(finishDate, actualFinishDate).min()
+            averageSpendDays(startDate.toLocalDate(), end.toLocalDate())
         } else {
             val dates = filteredSpends.mapNotNull { it.date?.toLocalDate() }
             val minDate = dates.minOrNull()
             val maxDate = dates.maxOrNull()
             if (minDate != null && maxDate != null) {
-                ChronoUnit.DAYS.between(minDate, maxDate).coerceAtLeast(1)
+                averageSpendDays(minDate, maxDate, today = maxDate)
             } else 1
         }
     }
 
-    val averagePerDay = remember(totalAmount, days, filteredSpends.isEmpty()) {
-        if (filteredSpends.isEmpty()) return@remember null
-        totalAmount.divide(days.toBigDecimal(), 2, RoundingMode.HALF_EVEN)
+    val averagePerDay = remember(filteredSpends, days) {
+        averageDailySpend(filteredSpends.map { it.amount }, days)
     }
 
     val formattedAverage = if (averagePerDay != null) {
