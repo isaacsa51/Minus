@@ -29,6 +29,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.serranoie.app.minus.R
 import com.serranoie.app.minus.domain.model.Transaction
+import com.serranoie.app.minus.domain.time.CalendarSystem
+import com.serranoie.app.minus.presentation.ui.history.MonthTotals
+import com.serranoie.app.minus.presentation.ui.theme.component.date.HistoryMonthDivider
 import com.serranoie.app.minus.presentation.ui.theme.component.date.HistoryDateDivider
 import com.serranoie.app.minus.presentation.ui.theme.component.expense.SwipeableExpenseItem
 import com.serranoie.app.minus.presentation.ui.theme.labelLargeCondensed
@@ -54,12 +57,28 @@ internal fun LazyListScope.pastTransactionDateSections(
     sharedTransitionScope: SharedTransitionScope? = null,
     animatedVisibilityScope: AnimatedVisibilityScope? = null,
     creditCardCutoffDay: Int? = null,
+    monthTotals: Map<LocalDate, MonthTotals> = emptyMap(),
 ) {
     if (!showPastPeriod) return
 
+    val calendar = CalendarSystem.current()
+    var previousMonth: LocalDate? = null
     groupedPastTransactions.forEach { (date, transactions) ->
         val isExpanded = date?.let { expandedDates.contains(it) } ?: false
         val dayTotal = transactions.sumOf { it.amount }
+
+        val month = date?.let(calendar::firstDayOfMonth)
+        val totals = month?.let(monthTotals::get)
+        if (month != previousMonth && totals != null) {
+            item("past-month-$month") {
+                HistoryMonthDivider(
+                    monthStart = month,
+                    totals = totals,
+                    currency = currencyCode,
+                )
+            }
+        }
+        previousMonth = month
 
         item("past-date-$date") {
             HistoryDateDivider(

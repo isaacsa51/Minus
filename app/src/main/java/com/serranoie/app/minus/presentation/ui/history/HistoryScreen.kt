@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.serranoie.app.minus.R
+import com.serranoie.app.minus.domain.model.BudgetPeriod
 import com.serranoie.app.minus.navigation.predictiveDismiss
 import com.serranoie.app.minus.navigation.rememberPredictiveDismiss
 import com.serranoie.app.minus.domain.model.Transaction
@@ -408,6 +409,7 @@ private fun HistoryListContent(
                 currencyCode = currencyCode,
                 creditOwed = uiState.creditOwed,
                 hintModifier = tutorialBoxState.hintAt(0),
+                transactions = uiState.transactions,
             )
 
             if (uiState.transactions.isNotEmpty() && !showTutorial) {
@@ -432,6 +434,7 @@ private fun HistoryListContent(
 
             currentPeriodRecurrentSection(
                 upcomingRecurrentInPeriod = uiState.upcomingRecurrentInPeriod,
+                isOpenEnded = uiState.budgetSettings?.viewPeriod() == BudgetPeriod.OPEN,
                 showUpcomingRecurrentInPeriod = uiState.showUpcomingRecurrentInPeriod,
                 expandedTransactionId = uiState.expandedTransactionId,
                 onToggleShowUpcomingRecurrentInPeriod = {
@@ -523,6 +526,7 @@ private fun HistoryListContent(
 
             futureRecurrentSection(
                 futureRecurrentOutOfPeriod = uiState.futureRecurrentOutOfPeriod,
+                isOpenEnded = uiState.budgetSettings?.viewPeriod() == BudgetPeriod.OPEN,
                 showOutOfPeriodSubscriptions = uiState.showOutOfPeriodSubscriptions,
                 expandedTransactionId = uiState.expandedTransactionId,
                 onToggleShowOutOfPeriodSubscriptions = {
@@ -550,18 +554,22 @@ private fun HistoryListContent(
             )
 
             if (uiState.showPastTransactionsSetting) {
-                pastPeriodToggleSection(
-                    groupedPastTransactions = uiState.groupedPastTransactions,
-                    showPastPeriod = uiState.showPastPeriod,
-                    onToggleShowPastPeriod = {
-                        onProcessIntent(HistoryUiIntent.TogglePastPeriod(!uiState.showPastPeriod))
-                    },
-                    hintModifier = tutorialBoxState.hintAt(3),
-                )
+                val isOpenPeriod = uiState.budgetSettings?.period == BudgetPeriod.OPEN
+                if (!isOpenPeriod) {
+                    pastPeriodToggleSection(
+                        groupedPastTransactions = uiState.groupedPastTransactions,
+                        showPastPeriod = uiState.showPastPeriod,
+                        onToggleShowPastPeriod = {
+                            onProcessIntent(HistoryUiIntent.TogglePastPeriod(!uiState.showPastPeriod))
+                        },
+                        hintModifier = tutorialBoxState.hintAt(3),
+                    )
+                }
 
                 pastTransactionDateSections(
-                    showPastPeriod = uiState.showPastPeriod,
+                    showPastPeriod = isOpenPeriod || uiState.showPastPeriod,
                     groupedPastTransactions = uiState.groupedPastTransactions,
+                    monthTotals = uiState.pastMonthTotals,
                     expandedDates = uiState.expandedDates,
                     expandedTransactionId = uiState.expandedTransactionId,
                     deletingTransactionIds = uiState.pendingRemovedTransactions.keys,

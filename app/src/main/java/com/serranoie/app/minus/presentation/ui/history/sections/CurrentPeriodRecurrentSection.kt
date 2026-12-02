@@ -53,6 +53,8 @@ internal fun LazyListScope.currentPeriodRecurrentSection(
     animatedVisibilityScope: AnimatedVisibilityScope? = null,
     creditCardCutoffDay: Int? = null,
     hintModifier: Modifier = Modifier,
+    /** An open period without a horizon ends today, so this section only holds what is due now. */
+    isOpenEnded: Boolean = false,
 ) {
     if (upcomingRecurrentInPeriod.isEmpty()) return
 
@@ -60,7 +62,10 @@ internal fun LazyListScope.currentPeriodRecurrentSection(
 
     item("upcoming-recurrent-toggle") {
         RecurrentPaymentsDivider(
-            title = stringResource(R.string.recurrent_payments_divider_title_current_period),
+            title = stringResource(
+                if (isOpenEnded) R.string.recurrent_payments_divider_title_today
+                else R.string.recurrent_payments_divider_title_current_period,
+            ),
             isExpanded = showUpcomingRecurrentInPeriod,
             onToggleClick = onToggleShowUpcomingRecurrentInPeriod,
             itemCount = upcomingRecurrentInPeriod.size,

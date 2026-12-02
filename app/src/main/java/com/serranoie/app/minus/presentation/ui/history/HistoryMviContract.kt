@@ -93,6 +93,7 @@ data class HistoryUiState(
     val displayTransactions: List<Transaction> = emptyList(),
     val groupedCurrentTransactions: Map<LocalDate?, List<Transaction>> = emptyMap(),
     val groupedPastTransactions: Map<LocalDate?, List<Transaction>> = emptyMap(),
+    val pastMonthTotals: Map<LocalDate, MonthTotals> = emptyMap(),
     val upcomingRecurrentInPeriod: List<UpcomingRecurrentItem> = emptyList(),
     val futureRecurrentOutOfPeriod: List<UpcomingRecurrentItem> = emptyList(),
     val creditOwed: BigDecimal = BigDecimal.ZERO,

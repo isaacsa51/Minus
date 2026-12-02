@@ -5,7 +5,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.serranoie.app.minus.R
 import com.serranoie.app.minus.data.repository.SettingsRepository
+import com.serranoie.app.minus.domain.model.BudgetPeriod
 import com.serranoie.app.minus.domain.model.BudgetSettings
+import com.serranoie.app.minus.domain.time.CalendarSystem
 import com.serranoie.app.minus.domain.model.Category
 import com.serranoie.app.minus.domain.model.PaidRecurrentOccurrence
 import com.serranoie.app.minus.domain.model.Transaction
@@ -292,17 +294,25 @@ class HistoryViewModel @Inject constructor(
     ): HistoryUiState {
         val displayTx = buildDisplayTransactions(transactions, inputs.pendingRemovedTransactions)
 
-        val startDate = budgetSettings?.startDate ?: LocalDate.now().minusDays(30)
-        val endDate = budgetSettings?.getPeriodEndDate() ?: LocalDate.now()
         val today = LocalDate.now()
+        val isOpenPeriod = budgetSettings?.period == BudgetPeriod.OPEN
+        val calendar = CalendarSystem.current()
+        val startDate = budgetSettings?.startDate ?: today.minusDays(30)
+        val endDate = budgetSettings?.getPeriodEndDate(today) ?: today
 
-        val (currentPeriodTx, pastPeriodTx) = splitPeriodTransactions(
+        val (periodTx, olderPeriodsTx) = splitPeriodTransactions(
             transactions = displayTx,
             budgetStartDate = startDate,
             budgetEndDate = endDate,
             currentPeriodStartedAtMillis = currentPeriodStartedAtMillis,
             currentPeriodId = currentPeriodId,
         )
+        val (currentPeriodTx, earlierMonthsTx) = if (isOpenPeriod) {
+            splitOpenPeriodByMonth(periodTx, today, calendar)
+        } else {
+            periodTx to emptyList()
+        }
+        val pastPeriodTx = earlierMonthsTx + olderPeriodsTx
 
         val budgetState = budgetSettings?.let { s ->
             val periodTransactions = budgetStateCalculator.filterPeriodTransactions(
@@ -404,6 +414,7 @@ class HistoryViewModel @Inject constructor(
             displayTransactions = displayTx,
             groupedCurrentTransactions = searchResults ?: groupedCurrent,
             groupedPastTransactions = if (searchResults != null) emptyMap() else groupedPast,
+            pastMonthTotals = if (isOpenPeriod && searchResults == null) monthTotals(pastPeriodTx, calendar) else emptyMap(),
             upcomingRecurrentInPeriod = if (searchResults != null) emptyList() else upcomingInPeriod,
             futureRecurrentOutOfPeriod = if (searchResults != null) emptyList() else futureOutOfPeriod,
             creditOwed = creditOwed,

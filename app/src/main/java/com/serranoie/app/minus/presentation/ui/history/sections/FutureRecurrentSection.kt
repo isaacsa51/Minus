@@ -57,6 +57,8 @@ internal fun LazyListScope.futureRecurrentSection(
     sharedTransitionScope: SharedTransitionScope? = null,
     animatedVisibilityScope: AnimatedVisibilityScope? = null,
     creditCardCutoffDay: Int? = null,
+    /** An open period without a horizon has no "this period", so these are just upcoming. */
+    isOpenEnded: Boolean = false,
 ) {
     if (futureRecurrentOutOfPeriod.isEmpty()) return
 
@@ -75,11 +77,14 @@ internal fun LazyListScope.futureRecurrentSection(
                 },
         ) {
             WavyDivider(
-                text = if (showOutOfPeriodSubscriptions) {
-                    stringResource(R.string.hide_subscriptions_outside_period)
-                } else {
-                    stringResource(R.string.show_subscriptions_outside_period)
-                },
+                text = stringResource(
+                    when {
+                        isOpenEnded && showOutOfPeriodSubscriptions -> R.string.hide_upcoming_transactions
+                        isOpenEnded -> R.string.show_upcoming_transactions
+                        showOutOfPeriodSubscriptions -> R.string.hide_subscriptions_outside_period
+                        else -> R.string.show_subscriptions_outside_period
+                    },
+                ),
                 horizontalPadding = 0.dp,
             )
         }

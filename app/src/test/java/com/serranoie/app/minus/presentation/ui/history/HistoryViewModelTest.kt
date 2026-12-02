@@ -337,6 +337,83 @@ class HistoryViewModelTest {
         }
     }
 
+    @Test
+    fun `an open period shows the current month as current and earlier months with their totals as past`() = runTest {
+        val previousLocale = Locale.getDefault()
+        Locale.setDefault(Locale.US)
+        try {
+            val today = LocalDate.now()
+            val monthStart = today.withDayOfMonth(1)
+            val lastMonthEnd = monthStart.minusDays(1)
+            val thisMonth = Transaction(id = 1L, amount = BigDecimal("250"), date = today.atTime(9, 0))
+            val lastMonthSpend = Transaction(id = 2L, amount = BigDecimal("350"), date = lastMonthEnd.atTime(9, 0))
+            val lastMonthIncome = Transaction(id = 3L, amount = BigDecimal("-1801.24"), date = lastMonthEnd.atTime(10, 0))
+            every { budgetRepository.getBudgetSettings() } returns flowOf(
+                BudgetSettings(
+                    totalBudget = BigDecimal("1000"),
+                    period = BudgetPeriod.OPEN,
+                    startDate = monthStart.minusMonths(2),
+                ),
+            )
+            every { budgetRepository.getTransactions() } returns flowOf(listOf(thisMonth, lastMonthSpend, lastMonthIncome))
+            every { settingsRepository.observeSettings() } returns flowOf(UserSettings.DEFAULT.copy(showPastTransactions = true))
+            val vm = newViewModel()
+
+            vm.uiState.test {
+                val state = awaitCondition { it.budgetSettings != null }
+
+                assertThat(state.groupedCurrentTransactions.values.flatten().map { it.id }).containsExactly(1L)
+                assertThat(state.groupedPastTransactions.values.flatten().map { it.id }).containsExactly(2L, 3L)
+                assertThat(state.pastMonthTotals).containsExactly(
+                    lastMonthEnd.withDayOfMonth(1),
+                    MonthTotals(income = BigDecimal("1801.24"), spent = BigDecimal("350")),
+                )
+                cancelAndIgnoreRemainingEvents()
+            }
+        } finally {
+            Locale.setDefault(previousLocale)
+        }
+    }
+
+    @Test
+    fun `an open period with past transactions turned off cuts at the current month`() = runTest {
+        val today = LocalDate.now()
+        val monthStart = today.withDayOfMonth(1)
+        every { budgetRepository.getBudgetSettings() } returns flowOf(
+            BudgetSettings(totalBudget = BigDecimal("1000"), period = BudgetPeriod.OPEN, startDate = monthStart.minusMonths(2)),
+        )
+        every { budgetRepository.getTransactions() } returns flowOf(
+            listOf(
+                Transaction(id = 1L, amount = BigDecimal("250"), date = today.atTime(9, 0)),
+                Transaction(id = 2L, amount = BigDecimal("350"), date = monthStart.minusDays(1).atTime(9, 0)),
+            ),
+        )
+        every { settingsRepository.observeSettings() } returns flowOf(UserSettings.DEFAULT.copy(showPastTransactions = false))
+        val vm = newViewModel()
+
+        vm.uiState.test {
+            val state = awaitCondition { it.budgetSettings != null }
+
+            assertThat(state.groupedCurrentTransactions.values.flatten().map { it.id }).containsExactly(1L)
+            assertThat(state.groupedPastTransactions).isEmpty()
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `a fixed period has no month totals`() = runTest {
+        every { budgetRepository.getBudgetSettings() } returns flowOf(budgetSettings())
+        every { budgetRepository.getTransactions() } returns flowOf(searchFixture())
+        val vm = newViewModel()
+
+        vm.uiState.test {
+            val state = awaitCondition { it.budgetSettings != null }
+
+            assertThat(state.pastMonthTotals).isEmpty()
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
     private fun searchFixture() = listOf(
         Transaction(id = 1L, amount = BigDecimal("4.00"), comment = "Coffee", date = LocalDateTime.of(2026, 1, 10, 9, 0)),
         Transaction(
