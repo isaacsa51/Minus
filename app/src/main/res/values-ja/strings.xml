@@ -130,6 +130,7 @@
     <string name="no_ending_date">終了日なし</string>
     <string name="budget_split_logic">予算をどのように分割しますか？</string>
     <string name="new_budget_period">新しい予算期間</string>
+    <string name="open_budget_title">Open Budget</string>
     <string name="budget_split_calculated_amount">計算額</string>
     <string name="budget_split_helper_format">%2$sごとに%1$sを使用できるようになります</string>
     <string name="budget_split_helper_static">期間の合計：</string>
@@ -281,9 +282,22 @@
     <string name="budget_period_weekly">週単位</string>
     <string name="budget_period_biweekly">隔週</string>
     <string name="budget_period_monthly">月ごと</string>
+    <string name="budget_period_open">開く</string>
+    <string name="budget_period_label_balance">Balance</string>
     <string name="budget_period_label_today">今日</string>
     <string name="budget_period_label_this_week">今週中</string>
     <string name="budget_period_label_this_biweek">この隔週</string>
+    <string name="open_period_toggle_title">No fixed end date</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="other">%d transactions</item>
+    </plurals>
+    <string name="income_expense_income_label">収入</string>
+    <string name="income_expense_net_label">Net</string>
+    <string name="income_expense_expenses_label">支出</string>
+    <string name="open_period_toggle_subtitle">For irregular income: track your balance until money comes in</string>
+    <string name="open_period_horizon_label">How long should it last?</string>
+    <string name="open_period_no_horizon">上限なし</string>
+    <string name="open_period_clear_horizon">上限を削除</string>
     <string name="budget_period_label_this_month">今月の</string>
     <string name="budget_pill_next_daily">明日は %1$s</string>
     <string name="budget_pill_next_weekly">翌週は %1$s</string>
