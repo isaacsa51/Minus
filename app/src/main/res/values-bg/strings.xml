@@ -354,6 +354,8 @@
     <string name="settings_feature_show_past_transactions_switch_label">Зареждане на минали периоди</string>
     <string name="settings_feature_show_past_transactions_title">Показване на минали трансакции</string>
     <string name="settings_feature_show_past_transactions_subtitle">Зареждане на трансакции от минали периоди</string>
+    <string name="settings_feature_invert_history_list_title">Обръщане на списъка в историята</string>
+    <string name="settings_feature_invert_history_list_description">Показва историята като чат: най-новите трансакции са най-долу, а списъкът се запълва отдолу нагоре. Превъртете нагоре, за да видите по-старите.</string>
     <string name="settings_period_end_time_title">Час на приключване на периода</string>
     <string name="settings_period_end_time_subtitle">Известието ще се показва на крайната дата на периода в този час</string>
     <string name="settings_recurrent_notification_time_title">Час за повтарящи се плащания</string>

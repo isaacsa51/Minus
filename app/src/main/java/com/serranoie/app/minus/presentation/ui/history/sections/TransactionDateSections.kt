@@ -66,6 +66,8 @@ internal fun LazyListScope.transactionDateSections(
     firstItemHintModifier: Modifier = Modifier,
     revealKey: Any? = null,
     searchHighlight: HistorySearchHighlight? = null,
+    /** Chat-style layout: the list uses reverseLayout, so each day is emitted total → items → header. */
+    reversed: Boolean = false,
 ) {
     var revealOrder = 0
     groupedTransactions.entries.forEachIndexed { groupIndex, (date, transactions) ->
@@ -74,7 +76,7 @@ internal fun LazyListScope.transactionDateSections(
         val isExpanded = date?.let { expandedDates.contains(it) } ?: false
         val dayTotal = transactions.filter { it.amount > BigDecimal.ZERO }.sumOf { it.amount }
 
-        item(key = "$keyPrefix-date-$date", contentType = "date-divider") {
+        val emitHeader = { item(key = "$keyPrefix-date-$date", contentType = "date-divider") {
             HistoryDateDivider(
                 date = date,
                 isExpanded = isExpanded,
@@ -84,10 +86,15 @@ internal fun LazyListScope.transactionDateSections(
                 totalAmount = dayTotal,
                 currencyCode = currencyCode,
             )
-        }
+        } }
 
-        if (!isExpanded) return@forEachIndexed
+        if (!isExpanded) {
+            emitHeader()
+            return@forEachIndexed
+        }
+        if (!reversed) emitHeader() else emitTotal(keyPrefix, date, dayTotal, currencyFormat, disableAnimations)
         transactions.forEachIndexed { index, transaction ->
+            val visualIndex = if (reversed) transactions.lastIndex - index else index
             item(key = "$keyPrefix-tx-$date-${transaction.id}", contentType = "transaction") {
                 val isBeingDeleted = transaction.id in deletingTransactionIds
                 AnimatedVisibility(
@@ -111,7 +118,7 @@ internal fun LazyListScope.transactionDateSections(
                         modifier = (
                             if (groupIndex == 0 && index == 0) firstItemHintModifier else Modifier
                         )
-                            .padding(top = if (index > 0) 2.dp else 0.dp)
+                            .padding(top = if (visualIndex > 0) 2.dp else 0.dp)
                             .graphicsLayer {
                                 alpha = reveal.value.coerceIn(0f, 1f)
                                 translationY = (1f - reveal.value) * revealOffset
@@ -122,7 +129,7 @@ internal fun LazyListScope.transactionDateSections(
                             currencyFormat = currencyFormat,
                             sharedTransitionScope = sharedTransitionScope,
                             animatedVisibilityScope = animatedVisibilityScope,
-                            position = paddedListItemPosition(index, transactions.lastIndex, transactions.size),
+                            position = paddedListItemPosition(visualIndex, transactions.lastIndex, transactions.size),
                             isBeingDeleted = isBeingDeleted,
                             isExpanded = expandedTransactionId == transaction.id,
                             onDelete = { onDelete(transaction) },
@@ -140,16 +147,26 @@ internal fun LazyListScope.transactionDateSections(
             }
         }
 
-        item(key = "$keyPrefix-date-total-$date", contentType = "day-total") {
-            DayTotalItem(
-                total = dayTotal,
-                currencyFormat = currencyFormat,
-                modifier = Modifier
-                    .historyItemAnimation(this, disableAnimations)
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-            )
-        }
+        if (!reversed) emitTotal(keyPrefix, date, dayTotal, currencyFormat, disableAnimations) else emitHeader()
+    }
+}
+
+private fun LazyListScope.emitTotal(
+    keyPrefix: String,
+    date: LocalDate?,
+    dayTotal: BigDecimal,
+    currencyFormat: NumberFormat,
+    disableAnimations: Boolean,
+) {
+    item(key = "$keyPrefix-date-total-$date", contentType = "day-total") {
+        DayTotalItem(
+            total = dayTotal,
+            currencyFormat = currencyFormat,
+            modifier = Modifier
+                .historyItemAnimation(this, disableAnimations)
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+        )
     }
 }
 

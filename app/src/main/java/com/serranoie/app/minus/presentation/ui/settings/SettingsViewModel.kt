@@ -72,6 +72,7 @@ data class SettingsUiState(
     val isExtraNoteEnabled: Boolean = false,
     val isReserveUpcomingChargesEnabled: Boolean = false,
     val isNewCategoryTagEnabled: Boolean = false,
+    val isInvertHistoryListEnabled: Boolean = false,
     val notificationHour: Int = 9,
     val notificationMinute: Int = 0,
     val recurrentNotificationHour: Int = 8,
@@ -160,6 +161,7 @@ class SettingsViewModel @Inject constructor(
             isExtraNoteEnabled = settings.extraNoteEnabled,
             isReserveUpcomingChargesEnabled = settings.reserveUpcomingChargesEnabled,
             isNewCategoryTagEnabled = settings.newCategoryTagEnabled,
+            isInvertHistoryListEnabled = settings.invertHistoryListEnabled,
             currentLanguage = settings.language,
             notificationHour = settings.notificationHour,
             notificationMinute = settings.notificationMinute,
@@ -405,6 +407,13 @@ class SettingsViewModel @Inject constructor(
         val newValue = !uiState.value.isNewCategoryTagEnabled
         viewModelScope.launch {
             settingsRepository.setNewCategoryTagEnabled(newValue)
+        }
+    }
+
+    fun onInvertHistoryListToggle() {
+        val newValue = !uiState.value.isInvertHistoryListEnabled
+        viewModelScope.launch {
+            settingsRepository.setInvertHistoryListEnabled(newValue)
         }
     }
 

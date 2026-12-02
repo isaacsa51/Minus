@@ -350,6 +350,8 @@
     <string name="settings_feature_show_past_transactions_switch_label">過去の期間を読み込む</string>
     <string name="settings_feature_show_past_transactions_title">過去の取引を表示</string>
     <string name="settings_feature_show_past_transactions_subtitle">過去の期間の取引を読み込む</string>
+    <string name="settings_feature_invert_history_list_title">履歴リストを反転</string>
+    <string name="settings_feature_invert_history_list_description">履歴をチャットのように表示します。最新の取引が一番下に表示され、リストは下から上へ並びます。上にスクロールすると古い取引を表示できます。</string>
     <string name="settings_period_end_time_title">生理終了時刻</string>
     <string name="settings_period_end_time_subtitle">期間終了日のこの時刻に通知が表示されます</string>
     <string name="settings_recurrent_notification_time_title">定期支払い時間</string>

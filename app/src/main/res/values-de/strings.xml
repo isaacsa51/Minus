@@ -355,6 +355,8 @@
     <string name="settings_feature_show_past_transactions_switch_label">Vergangene Zeiträume laden</string>
     <string name="settings_feature_show_past_transactions_title">Vergangene Transaktionen anzeigen</string>
     <string name="settings_feature_show_past_transactions_subtitle">Transaktionen aus vergangenen Perioden laden</string>
+    <string name="settings_feature_invert_history_list_title">Verlaufsliste umkehren</string>
+    <string name="settings_feature_invert_history_list_description">Zeigt den Verlauf wie einen Chat: Die neuesten Transaktionen stehen unten und die Liste füllt sich von unten nach oben. Nach oben scrollen, um ältere zu sehen.</string>
     <string name="settings_period_end_time_title">Uhrzeit des Periodenendes</string>
     <string name="settings_period_end_time_subtitle">Die Benachrichtigung erscheint am Enddatum der Periode zu dieser Uhrzeit</string>
     <string name="settings_recurrent_notification_time_title">Uhrzeit wiederkehrender Zahlungen</string>

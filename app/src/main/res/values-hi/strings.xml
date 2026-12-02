@@ -349,6 +349,8 @@
     <string name="settings_feature_show_past_transactions_switch_label">पिछले समय के पीरियड लोड करें</string>
     <string name="settings_feature_show_past_transactions_title">पिछले ट्रांज़ैक्शन दिखाएं</string>
     <string name="settings_feature_show_past_transactions_subtitle">पिछले समय के ट्रांज़ैक्शन लोड करें</string>
+    <string name="settings_feature_invert_history_list_title">हिस्ट्री की सूची उलटें</string>
+    <string name="settings_feature_invert_history_list_description">हिस्ट्री को चैट की तरह दिखाता है: सबसे नए ट्रांज़ैक्शन नीचे रहते हैं और सूची नीचे से ऊपर भरती है. पुराने देखने के लिए ऊपर स्क्रॉल करें.</string>
     <string name="settings_period_end_time_title">अवधि खत्म होने का समय</string>
     <string name="settings_period_end_time_subtitle">नोटिफ़िकेशन इस समय अवधि के खत्म होने की तारीख पर दिखाया जाएगा</string>
     <string name="settings_recurrent_notification_time_title">बार-बार होने वाले पेमेंट का समय</string>

@@ -355,6 +355,8 @@
     <string name="settings_feature_show_past_transactions_switch_label">Charger les périodes précédentes</string>
     <string name="settings_feature_show_past_transactions_title">Afficher les transactions passées</string>
     <string name="settings_feature_show_past_transactions_subtitle">Charger les transactions des périodes précédentes</string>
+    <string name="settings_feature_invert_history_list_title">Inverser la liste de l\'historique</string>
+    <string name="settings_feature_invert_history_list_description">Affiche l\'historique comme une discussion : les transactions les plus récentes sont en bas et la liste se remplit de bas en haut. Faites défiler vers le haut pour voir les plus anciennes.</string>
     <string name="settings_period_end_time_title">Heure de fin de période</string>
     <string name="settings_period_end_time_subtitle">La notification sera affichée le jour de fin de période à cette heure</string>
     <string name="settings_recurrent_notification_time_title">Heure des paiements récurrents</string>

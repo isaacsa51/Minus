@@ -33,6 +33,12 @@ internal class CollapsingHeaderState {
     var height by mutableFloatStateOf(0f)
     var offset by mutableFloatStateOf(0f)
 
+    /**
+     * Chat-style history (reverseLayout): the list rests at the bottom, so the header collapses while
+     * dragging down into older items and comes back as soon as the drag heads back toward the newest.
+     */
+    var inverted = false
+
     val progress: Float get() = headerProgress(offset, height)
 
     private fun consume(delta: Float): Offset {
@@ -44,10 +50,11 @@ internal class CollapsingHeaderState {
 
     val connection = object : NestedScrollConnection {
         override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset =
-            consume(headerDelta(available.y, preScroll = true))
+            if (inverted) consume(-available.y).let { Offset(0f, -it.y) }
+            else consume(headerDelta(available.y, preScroll = true))
 
         override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset =
-            consume(headerDelta(available.y, preScroll = false))
+            if (inverted) Offset.Zero else consume(headerDelta(available.y, preScroll = false))
 
         override suspend fun onPostFling(consumed: Velocity, available: Velocity): Velocity {
             val target = snapHeader(offset, height)

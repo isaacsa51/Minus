@@ -352,6 +352,8 @@
     <string name="settings_feature_show_past_transactions_switch_label">Carica periodi passati</string>
     <string name="settings_feature_show_past_transactions_title">Mostra transazioni passate</string>
     <string name="settings_feature_show_past_transactions_subtitle">Carica le transazioni dei periodi passati</string>
+    <string name="settings_feature_invert_history_list_title">Inverti l\'elenco della cronologia</string>
+    <string name="settings_feature_invert_history_list_description">Mostra la cronologia come una chat: le transazioni più recenti sono in basso e l\'elenco si riempie dal basso verso l\'alto. Scorri verso l\'alto per vedere quelle precedenti.</string>
     <string name="settings_period_end_time_title">Ora di fine periodo</string>
     <string name="settings_period_end_time_subtitle">La notifica sarà visualizzata alla data di fine periodo in questo momento</string>
     <string name="settings_recurrent_notification_time_title">Tempo di pagamento ricorrente</string>

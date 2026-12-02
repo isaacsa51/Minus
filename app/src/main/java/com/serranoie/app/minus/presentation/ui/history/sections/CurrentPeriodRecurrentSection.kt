@@ -55,12 +55,14 @@ internal fun LazyListScope.currentPeriodRecurrentSection(
     hintModifier: Modifier = Modifier,
     /** An open period without a horizon ends today, so this section only holds what is due now. */
     isOpenEnded: Boolean = false,
+    /** Chat-style layout (reverseLayout): emit the content first so the toggle stays above it. */
+    reversed: Boolean = false,
 ) {
     if (upcomingRecurrentInPeriod.isEmpty()) return
 
     val recurrentTotal = upcomingRecurrentInPeriod.sumOf { it.transaction.amount }
 
-    item("upcoming-recurrent-toggle") {
+    val emitToggle = { item("upcoming-recurrent-toggle") {
         RecurrentPaymentsDivider(
             title = stringResource(
                 if (isOpenEnded) R.string.recurrent_payments_divider_title_today
@@ -73,18 +75,20 @@ internal fun LazyListScope.currentPeriodRecurrentSection(
             currencyCode = currencyCode,
             modifier = Modifier.fillMaxWidth().then(hintModifier),
         )
-    }
+    } }
+
+    if (!reversed) emitToggle()
 
     item("upcoming-recurrent-content") {
         AnimatedVisibility(
             visible = showUpcomingRecurrentInPeriod,
             enter = expandVertically(
                 animationSpec = tween(300),
-                expandFrom = Alignment.Top,
+                expandFrom = if (reversed) Alignment.Bottom else Alignment.Top,
             ) + fadeIn(animationSpec = tween(300)),
             exit = shrinkVertically(
                 animationSpec = tween(300),
-                shrinkTowards = Alignment.Top,
+                shrinkTowards = if (reversed) Alignment.Bottom else Alignment.Top,
             ) + fadeOut(animationSpec = tween(300)),
         ) {
             Column {
@@ -128,6 +132,8 @@ internal fun LazyListScope.currentPeriodRecurrentSection(
             }
         }
     }
+
+    if (reversed) emitToggle()
 }
 
 

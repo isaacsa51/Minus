@@ -297,6 +297,8 @@
     <string name="settings_category_grid_mode_description">با ضربه روی تگ دسته‌بندی، به‌جای حالت ویرایش خطی، شبکه‌ای از دسته‌بندی‌های ذخیره‌شده شما باز می‌شود. در زمان فعال بودن این حالت، عملکرد ماشین‌حساب صفحه اعداد نیز غیرفعال می‌شود.</string>
     <string name="settings_feature_show_past_transactions_title">نمایش تراکنش‌های گذشته</string>
     <string name="settings_feature_show_past_transactions_subtitle">بارگذاری تراکنش‌های دوره‌های گذشته</string>
+    <string name="settings_feature_invert_history_list_title">وارونه کردن فهرست تاریخچه</string>
+    <string name="settings_feature_invert_history_list_description">تاریخچه را مانند یک گفتگو نشان می‌دهد: جدیدترین تراکنش‌ها پایین قرار می‌گیرند و فهرست از پایین به بالا پر می‌شود. برای دیدن موارد قدیمی‌تر به بالا بکشید.</string>
     <string name="settings_period_end_time_title">زمان پایان دوره</string>
     <string name="settings_period_end_time_subtitle">اعلان در روز پایان دوره و در این ساعت نمایش داده می‌شود</string>
     <string name="settings_recurrent_notification_time_title">زمان پرداخت‌های دوره‌ای</string>

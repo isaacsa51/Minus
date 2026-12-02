@@ -352,6 +352,8 @@
     <string name="settings_feature_show_past_transactions_switch_label">Carregar períodos anteriores</string>
     <string name="settings_feature_show_past_transactions_title">Mostrar transações anteriores</string>
     <string name="settings_feature_show_past_transactions_subtitle">Carregar transações de períodos anteriores</string>
+    <string name="settings_feature_invert_history_list_title">Inverter lista do histórico</string>
+    <string name="settings_feature_invert_history_list_description">Mostra o histórico como um chat: as transações mais recentes ficam embaixo e a lista é preenchida de baixo para cima. Role para cima para ver as anteriores.</string>
     <string name="settings_period_end_time_title">Hora Final Período</string>
     <string name="settings_period_end_time_subtitle">A notificação será exibida na data final da menstruação neste momento</string>
     <string name="settings_recurrent_notification_time_title">Tempo de pagamentos recorrentes</string>

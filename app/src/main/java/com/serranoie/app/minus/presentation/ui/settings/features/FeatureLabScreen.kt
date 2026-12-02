@@ -19,6 +19,7 @@ import androidx.compose.material.icons.rounded.EventRepeat
 import androidx.compose.material.icons.rounded.NewLabel
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Sell
+import androidx.compose.material.icons.rounded.SwapVert
 import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material.icons.rounded.YoutubeSearchedFor
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -59,6 +60,7 @@ fun FeatureLabScreen(
     onExtraNoteToggle: () -> Unit,
     onReserveUpcomingChargesToggle: () -> Unit,
     onNewCategoryTagToggle: () -> Unit,
+    onInvertHistoryListToggle: () -> Unit = {},
     onNavigateToCsvSyncGuide: () -> Unit = {},
     onNavigateToNotificationScan: () -> Unit = {},
     onBack: () -> Unit,
@@ -137,8 +139,17 @@ fun FeatureLabScreen(
                         description = stringResource(R.string.settings_feature_show_past_transactions_subtitle),
                         checked = state.showPastTransactions,
                         onToggle = onShowPastTransactionsToggle,
-                        position = PaddedListItemPosition.Last,
+                        position = PaddedListItemPosition.Middle,
                         modifier = Modifier.testTag("FeatureLabShowPastTransactions"),
+                    )
+                    SettingsToggleItem(
+                        icon = Icons.Rounded.SwapVert,
+                        title = stringResource(R.string.settings_feature_invert_history_list_title),
+                        description = stringResource(R.string.settings_feature_invert_history_list_description),
+                        checked = state.isInvertHistoryListEnabled,
+                        onToggle = onInvertHistoryListToggle,
+                        position = PaddedListItemPosition.Last,
+                        modifier = Modifier.testTag("FeatureLabInvertHistoryList"),
                     )
                 }
             }

@@ -63,6 +63,7 @@ data class HistoryUiState(
     val isCreditQuickToggleEnabled: Boolean = false,
     val isExtraNoteEnabled: Boolean = false,
     val showPastTransactionsSetting: Boolean = true,
+    val invertList: Boolean = false,
 
     val showTutorial: Boolean = false,
 

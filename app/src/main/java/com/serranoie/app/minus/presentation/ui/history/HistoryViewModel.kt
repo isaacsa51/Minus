@@ -395,6 +395,7 @@ class HistoryViewModel @Inject constructor(
             isCreditQuickToggleEnabled = userSettings?.isCreditQuickToggleEnabled ?: false,
             isExtraNoteEnabled = userSettings?.extraNoteEnabled ?: false,
             showPastTransactionsSetting = userSettings?.showPastTransactions ?: true,
+            invertList = userSettings?.invertHistoryListEnabled ?: false,
             showTutorial = userSettings != null &&
                 userSettings.tutorialBoxCompleted &&
                 !userSettings.historyTutorialCompleted &&

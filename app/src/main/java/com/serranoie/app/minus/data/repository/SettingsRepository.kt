@@ -75,6 +75,8 @@ interface SettingsRepository {
 
     suspend fun setNewCategoryTagEnabled(enabled: Boolean)
 
+    suspend fun setInvertHistoryListEnabled(enabled: Boolean)
+
     suspend fun setNotificationScanEnabled(enabled: Boolean)
 
     suspend fun setNotificationScanPackages(packages: Set<String>)

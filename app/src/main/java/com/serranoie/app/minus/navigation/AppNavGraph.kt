@@ -238,6 +238,7 @@ fun AppNavGraph(
                 onExtraNoteToggle = viewModel::onExtraNoteToggle,
                 onReserveUpcomingChargesToggle = viewModel::onReserveUpcomingChargesToggle,
                 onNewCategoryTagToggle = viewModel::onNewCategoryTagToggle,
+                onInvertHistoryListToggle = viewModel::onInvertHistoryListToggle,
                 onNavigateToCsvSyncGuide = {
                     navController.navigate(Screen.CsvSyncGuide.route)
                 },

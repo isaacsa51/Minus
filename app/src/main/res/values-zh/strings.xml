@@ -352,6 +352,8 @@
     <string name="settings_feature_show_past_transactions_switch_label">加载过去的周期</string>
     <string name="settings_feature_show_past_transactions_title">显示过往交易</string>
     <string name="settings_feature_show_past_transactions_subtitle">加载过往周期的交易</string>
+    <string name="settings_feature_invert_history_list_title">反转历史列表</string>
+    <string name="settings_feature_invert_history_list_description">像聊天一样显示历史记录：最新的交易位于底部，列表从下往上排列。向上滚动可查看更早的交易。</string>
     <string name="settings_period_end_time_title">周期结束时间</string>
     <string name="settings_period_end_time_subtitle">周期截止日期的通知将于此刻发送</string>
     <string name="settings_recurrent_notification_time_title">定期支出时间</string>

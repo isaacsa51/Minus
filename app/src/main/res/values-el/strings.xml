@@ -349,6 +349,8 @@
     <string name="settings_feature_show_past_transactions_switch_label">Φόρτωση προηγούμενων περιόδων</string>
     <string name="settings_feature_show_past_transactions_title">Εμφάνιση προηγούμενων συναλλαγών</string>
     <string name="settings_feature_show_past_transactions_subtitle">Φόρτωση συναλλαγών από προηγούμενες περιόδους</string>
+    <string name="settings_feature_invert_history_list_title">Αντιστροφή λίστας ιστορικού</string>
+    <string name="settings_feature_invert_history_list_description">Εμφανίζει το ιστορικό σαν συνομιλία: οι πιο πρόσφατες συναλλαγές βρίσκονται κάτω και η λίστα γεμίζει από κάτω προς τα πάνω. Κάντε κύλιση προς τα πάνω για τις παλαιότερες.</string>
     <string name="settings_period_end_time_title">Χρόνος λήξης περιόδου</string>
     <string name="settings_period_end_time_subtitle">Η ειδοποίηση θα εμφανίζεται την ημερομηνία λήξης της περιόδου αυτή τη στιγμή</string>
     <string name="settings_recurrent_notification_time_title">Χρόνος επαναλαμβανόμενων πληρωμών</string>
