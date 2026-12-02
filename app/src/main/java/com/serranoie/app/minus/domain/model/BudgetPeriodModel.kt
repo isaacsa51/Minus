@@ -156,6 +156,8 @@ data class SupportedCurrency(
             SupportedCurrency("CRC", "₡"),
             SupportedCurrency("IRR", "﷼"),
             SupportedCurrency("IRT", " تومان", SymbolPosition.END, customDisplayName = "Iranian Toman"),
+            SupportedCurrency("LKR", "LKR"),
+            SupportedCurrency("NPR", "रु"),
         )
 
         fun findByCode(code: String): SupportedCurrency? =
@@ -276,6 +278,7 @@ data class SupportedCurrencyData(
             "VND", // Vietnamese Dong
             "IRR", // Iranian Rial
             "IRT", // Iranian Toman
+            "LKR", // Sri Lankan Rupee
         )
 
         private val SUPPORTED_CODES: List<Pair<String, SymbolPosition>> = listOf(
@@ -361,6 +364,8 @@ data class SupportedCurrencyData(
             "CRC" to SymbolPosition.START,
             "IRR" to SymbolPosition.START,
             "IRT" to SymbolPosition.END,
+            "LKR" to SymbolPosition.START,
+            "NPR" to SymbolPosition.START,
         )
 
         private fun fractionDigits(code: String): Int =
