@@ -131,6 +131,7 @@
     <string name="no_ending_date">कोई समाप्ति तिथि नहीं</string>
     <string name="budget_split_logic">आप बजट को कैसे बांटना चाहते हैं?</string>
     <string name="new_budget_period">नया बजट समय-सीमा</string>
+    <string name="open_budget_title">Open Budget</string>
     <string name="budget_split_calculated_amount">हिसाब की गई रकम</string>
     <string name="budget_split_helper_format">आपके पास हर %2$s खर्च करने के लिए %1$s होंगे</string>
     <string name="budget_split_helper_static">कुल ÷ अवधि के दिन</string>
@@ -286,9 +287,23 @@
     <string name="budget_period_weekly">हफ़्ते के हिसाब से</string>
     <string name="budget_period_biweekly">हर दो हफ़्ते में</string>
     <string name="budget_period_monthly">महीने के हिसाब से</string>
+    <string name="budget_period_open">खोलें</string>
+    <string name="budget_period_label_balance">Balance</string>
     <string name="budget_period_label_today">आज</string>
     <string name="budget_period_label_this_week">यह हफ़्ता</string>
     <string name="budget_period_label_this_biweek">यह दो-हफ़्ते की अवधि</string>
+    <string name="open_period_toggle_title">No fixed end date</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="one">%d transaction</item>
+        <item quantity="other">%d transactions</item>
+    </plurals>
+    <string name="income_expense_income_label">आय</string>
+    <string name="income_expense_net_label">Net</string>
+    <string name="income_expense_expenses_label">खर्च</string>
+    <string name="open_period_toggle_subtitle">For irregular income: track your balance until money comes in</string>
+    <string name="open_period_horizon_label">How long should it last?</string>
+    <string name="open_period_no_horizon">कोई सीमा नहीं</string>
+    <string name="open_period_clear_horizon">सीमा हटाएं</string>
     <string name="budget_period_label_this_month">यह महीना</string>
     <string name="budget_pill_next_daily">कल के लिए %1$s</string>
     <string name="budget_pill_next_weekly">अगले हफ़्ते के लिए %1$s</string>
