@@ -130,6 +130,7 @@
     <string name="no_ending_date">종료일 없음</string>
     <string name="budget_split_logic">예산을 어떻게 나누시겠습니까?</string>
     <string name="new_budget_period">새 예산 기간</string>
+    <string name="open_budget_title">Open Budget</string>
     <string name="budget_split_calculated_amount">계산된 금액</string>
     <string name="budget_split_helper_format">매 %2$s마다 %1$s를 사용할 수 있습니다</string>
     <string name="budget_split_helper_static">총액 ÷ 기간 일수</string>
@@ -281,9 +282,22 @@
     <string name="budget_period_weekly">주간</string>
     <string name="budget_period_biweekly">2주 단위</string>
     <string name="budget_period_monthly">월간</string>
+    <string name="budget_period_open">열기</string>
+    <string name="budget_period_label_balance">Balance</string>
     <string name="budget_period_label_today">오늘</string>
     <string name="budget_period_label_this_week">이번 주</string>
     <string name="budget_period_label_this_biweek">이번 2주 기간</string>
+    <string name="open_period_toggle_title">No fixed end date</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="other">%d transactions</item>
+    </plurals>
+    <string name="income_expense_income_label">수입</string>
+    <string name="income_expense_net_label">Net</string>
+    <string name="income_expense_expenses_label">지출</string>
+    <string name="open_period_toggle_subtitle">For irregular income: track your balance until money comes in</string>
+    <string name="open_period_horizon_label">How long should it last?</string>
+    <string name="open_period_no_horizon">한도 없음</string>
+    <string name="open_period_clear_horizon">한도 삭제</string>
     <string name="budget_period_label_this_month">이번 달</string>
     <string name="budget_pill_next_daily">내일은 %1$s</string>
     <string name="budget_pill_next_weekly">다음 주는 %1$s</string>
