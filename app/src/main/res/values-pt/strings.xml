@@ -150,6 +150,8 @@
     <string name="expense_item_recurrent_subtitle_format">Despesa recorrente — %1$s</string>
     <string name="hide_subscriptions_outside_period">Esconder transações planejadas fora deste período</string>
     <string name="show_subscriptions_outside_period">Mostrar transações planejadas fora deste período</string>
+    <string name="hide_upcoming_transactions">Hide upcoming transactions</string>
+    <string name="show_upcoming_transactions">Show upcoming transactions</string>
     <string name="hide_past_period_expenses">Ocultar as despesas da menstruação passada</string>
     <string name="show_past_period_expenses">Mostrar despesas do período anterior</string>
     <string name="history_snackbar_delete_transaction_failed">Não foi possível excluir a transação</string>
@@ -289,9 +291,6 @@
     <string name="budget_period_monthly">Mensual</string>
     <string name="budget_period_open">Abertas</string>
     <string name="budget_period_label_balance">Balance</string>
-    <string name="budget_period_label_today">hoje</string>
-    <string name="budget_period_label_this_week">Esta semana</string>
-    <string name="budget_period_label_this_biweek">Isso duas vezes semanalmente</string>
     <string name="open_period_toggle_title">No fixed end date</string>
     <plurals name="income_expense_transaction_count">
         <item quantity="one">%d transaction</item>
@@ -304,6 +303,9 @@
     <string name="open_period_horizon_label">How long should it last?</string>
     <string name="open_period_no_horizon">Sem limite</string>
     <string name="open_period_clear_horizon">Remover limite</string>
+    <string name="budget_period_label_today">hoje</string>
+    <string name="budget_period_label_this_week">Esta semana</string>
+    <string name="budget_period_label_this_biweek">Isso duas vezes semanalmente</string>
     <string name="budget_period_label_this_month">Este Mês</string>
     <string name="budget_pill_next_daily">Para amanhã %1$s</string>
     <string name="budget_pill_next_weekly">Para a próxima semana %1$s</string>
@@ -460,6 +462,8 @@
     <string name="settings_feature_show_past_transactions_switch_label">Carregar períodos anteriores</string>
     <string name="settings_feature_show_past_transactions_title">Mostrar transações anteriores</string>
     <string name="settings_feature_show_past_transactions_subtitle">Carregar transações de períodos anteriores</string>
+    <string name="settings_feature_invert_history_list_title">Inverter lista do histórico</string>
+    <string name="settings_feature_invert_history_list_description">Mostra o histórico como um chat: as transações mais recentes ficam embaixo e a lista é preenchida de baixo para cima. Role para cima para ver as anteriores.</string>
     <string name="settings_feature_group_categories">Categorias</string>
     <string name="settings_feature_group_transactions">Transações</string>
     <string name="settings_feature_group_budget">Orçamento e pagamentos</string>
@@ -652,6 +656,7 @@
     <string name="no_transactions_subtitle">Adicione uma despesa para começar</string>
     <!-- Recurrent Payments Divider -->
     <string name="recurrent_payments_divider_title_upcoming">Transações planejadas fora deste período</string>
+    <string name="recurrent_payments_divider_title_today">Planned transactions for today</string>
     <string name="recurrent_payments_divider_title_current_period">Transações planejadas neste período</string>
     <!-- Upcoming Recurrent Item -->
     <string name="upcoming_recurrent_today">hoje</string>
