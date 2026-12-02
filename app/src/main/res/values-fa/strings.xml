@@ -131,6 +131,7 @@
     <string name="no_ending_date">بدون تاریخ پایان</string>
     <string name="budget_split_logic">چگونه می‌خواهید بودجه را تقسیم کنید؟</string>
     <string name="new_budget_period">دوره بودجه جدید</string>
+    <string name="open_budget_title">Open Budget</string>
     <string name="budget_split_calculated_amount">مبلغ محاسبه‌شده</string>
     <string name="budget_split_helper_format">شما مبلغ %1$s برای خرج کردن در هر %2$s خواهید داشت</string>
     <string name="budget_split_helper_static">کل ÷ روزهای دوره</string>
@@ -288,9 +289,23 @@
     <string name="budget_period_weekly">هفتگی</string>
     <string name="budget_period_biweekly">دوهفته‌ای</string>
     <string name="budget_period_monthly">ماهانه</string>
+    <string name="budget_period_open">باز کردن</string>
+    <string name="budget_period_label_balance">Balance</string>
     <string name="budget_period_label_today">امروز</string>
     <string name="budget_period_label_this_week">این هفته</string>
     <string name="budget_period_label_this_biweek">این دو هفته</string>
+    <string name="open_period_toggle_title">No fixed end date</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="one">%d transaction</item>
+        <item quantity="other">%d transactions</item>
+    </plurals>
+    <string name="income_expense_income_label">درآمدها</string>
+    <string name="income_expense_net_label">Net</string>
+    <string name="income_expense_expenses_label">هزینه‌ها</string>
+    <string name="open_period_toggle_subtitle">For irregular income: track your balance until money comes in</string>
+    <string name="open_period_horizon_label">How long should it last?</string>
+    <string name="open_period_no_horizon">بدون سقف</string>
+    <string name="open_period_clear_horizon">حذف سقف</string>
     <string name="budget_period_label_this_month">این ماه</string>
     <string name="budget_pill_next_daily">برای فردا %1$s</string>
     <string name="budget_pill_next_weekly">برای هفته بعد %1$s</string>
