@@ -150,6 +150,8 @@
     <string name="expense_item_recurrent_subtitle_format">बार-बार होने वाला खर्च — %1$s</string>
     <string name="hide_subscriptions_outside_period">इस अवधि के बाहर प्लान किए गए ट्रांज़ैक्शन छिपाएं</string>
     <string name="show_subscriptions_outside_period">इस अवधि के बाहर प्लान किए गए ट्रांज़ैक्शन दिखाएं</string>
+    <string name="hide_upcoming_transactions">Hide upcoming transactions</string>
+    <string name="show_upcoming_transactions">Show upcoming transactions</string>
     <string name="hide_past_period_expenses">पिछली अवधि के खर्च छिपाएँ</string>
     <string name="show_past_period_expenses">पिछले समय के खर्च दिखाएं</string>
     <string name="history_snackbar_delete_transaction_failed">लेन-देन हटाया नहीं जा सका</string>
@@ -289,9 +291,6 @@
     <string name="budget_period_monthly">महीने के हिसाब से</string>
     <string name="budget_period_open">खोलें</string>
     <string name="budget_period_label_balance">Balance</string>
-    <string name="budget_period_label_today">आज</string>
-    <string name="budget_period_label_this_week">यह हफ़्ता</string>
-    <string name="budget_period_label_this_biweek">यह दो-हफ़्ते की अवधि</string>
     <string name="open_period_toggle_title">No fixed end date</string>
     <plurals name="income_expense_transaction_count">
         <item quantity="one">%d transaction</item>
@@ -304,6 +303,9 @@
     <string name="open_period_horizon_label">How long should it last?</string>
     <string name="open_period_no_horizon">कोई सीमा नहीं</string>
     <string name="open_period_clear_horizon">सीमा हटाएं</string>
+    <string name="budget_period_label_today">आज</string>
+    <string name="budget_period_label_this_week">यह हफ़्ता</string>
+    <string name="budget_period_label_this_biweek">यह दो-हफ़्ते की अवधि</string>
     <string name="budget_period_label_this_month">यह महीना</string>
     <string name="budget_pill_next_daily">कल के लिए %1$s</string>
     <string name="budget_pill_next_weekly">अगले हफ़्ते के लिए %1$s</string>
@@ -460,6 +462,8 @@
     <string name="settings_feature_show_past_transactions_switch_label">पिछले समय के पीरियड लोड करें</string>
     <string name="settings_feature_show_past_transactions_title">पिछले ट्रांज़ैक्शन दिखाएं</string>
     <string name="settings_feature_show_past_transactions_subtitle">पिछले समय के ट्रांज़ैक्शन लोड करें</string>
+    <string name="settings_feature_invert_history_list_title">हिस्ट्री की सूची उलटें</string>
+    <string name="settings_feature_invert_history_list_description">हिस्ट्री को चैट की तरह दिखाता है: सबसे नए ट्रांज़ैक्शन नीचे रहते हैं और सूची नीचे से ऊपर भरती है. पुराने देखने के लिए ऊपर स्क्रॉल करें.</string>
     <string name="settings_feature_group_categories">कैटेगरी</string>
     <string name="settings_feature_group_transactions">ट्रांज़ैक्शन</string>
     <string name="settings_feature_group_budget">बजट और भुगतान</string>
@@ -652,6 +656,7 @@
     <string name="no_transactions_subtitle">खर्च जोड़ने के लिए शुरू किया गया</string>
     <!-- Recurrent Payments Divider -->
     <string name="recurrent_payments_divider_title_upcoming">इस अवधि के बाहर प्लान किए गए ट्रांज़ैक्शन</string>
+    <string name="recurrent_payments_divider_title_today">Planned transactions for today</string>
     <string name="recurrent_payments_divider_title_current_period">इस अवधि में प्लान किए गए ट्रांज़ैक्शन</string>
     <!-- Upcoming Recurrent Item -->
     <string name="upcoming_recurrent_today">आज</string>
