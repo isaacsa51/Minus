@@ -131,6 +131,7 @@
     <string name="no_ending_date">Pas de date de fin</string>
     <string name="budget_split_logic">Comment voulez-vous répartir le budget ?</string>
     <string name="new_budget_period">Nouvelle période budgétaire</string>
+    <string name="open_budget_title">Open Budget</string>
     <string name="budget_split_calculated_amount">Montant calculé</string>
     <string name="budget_split_helper_format">Vous aurez %1$s à dépenser chaque %2$s</string>
     <string name="budget_split_helper_static">Total ÷ jours de la période</string>
@@ -286,9 +287,23 @@
     <string name="budget_period_weekly">Hebdomadaire</string>
     <string name="budget_period_biweekly">Bihebdomadaire</string>
     <string name="budget_period_monthly">Mensuel</string>
+    <string name="budget_period_open">Ouvrir</string>
+    <string name="budget_period_label_balance">Balance</string>
     <string name="budget_period_label_today">Budget d\'aujourd\'hui</string>
     <string name="budget_period_label_this_week">Cette semaine</string>
     <string name="budget_period_label_this_biweek">Cette quinzaine</string>
+    <string name="open_period_toggle_title">No fixed end date</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="one">%d transaction</item>
+        <item quantity="other">%d transactions</item>
+    </plurals>
+    <string name="income_expense_income_label">Revenus</string>
+    <string name="income_expense_net_label">Net</string>
+    <string name="income_expense_expenses_label">Dépenses</string>
+    <string name="open_period_toggle_subtitle">For irregular income: track your balance until money comes in</string>
+    <string name="open_period_horizon_label">How long should it last?</string>
+    <string name="open_period_no_horizon">Aucune limite</string>
+    <string name="open_period_clear_horizon">Supprimer la limite</string>
     <string name="budget_period_label_this_month">Ce mois-ci</string>
     <string name="budget_pill_next_daily">Pour demain %1$s</string>
     <string name="budget_pill_next_weekly">Pour la semaine prochaine %1$s</string>
