@@ -131,6 +131,7 @@
     <string name="no_ending_date">Без крайна дата</string>
     <string name="budget_split_logic">Как искате да разделите бюджета?</string>
     <string name="new_budget_period">Нов бюджетен период</string>
+    <string name="open_budget_title">Open Budget</string>
     <string name="budget_split_calculated_amount">Изчислена сума</string>
     <string name="budget_split_helper_format">Ще имате %1$s за харчене всеки %2$s</string>
     <string name="budget_split_helper_static">Общо ÷ дни от периода</string>
@@ -286,9 +287,23 @@
     <string name="budget_period_weekly">Седмично</string>
     <string name="budget_period_biweekly">Двуседмично</string>
     <string name="budget_period_monthly">Месечно</string>
+    <string name="budget_period_open">Отваряне</string>
+    <string name="budget_period_label_balance">Balance</string>
     <string name="budget_period_label_today">Днес</string>
     <string name="budget_period_label_this_week">Тази седмица</string>
     <string name="budget_period_label_this_biweek">Този двуседмичен период</string>
+    <string name="open_period_toggle_title">No fixed end date</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="one">%d transaction</item>
+        <item quantity="other">%d transactions</item>
+    </plurals>
+    <string name="income_expense_income_label">Приходи</string>
+    <string name="income_expense_net_label">Net</string>
+    <string name="income_expense_expenses_label">Разходи</string>
+    <string name="open_period_toggle_subtitle">For irregular income: track your balance until money comes in</string>
+    <string name="open_period_horizon_label">How long should it last?</string>
+    <string name="open_period_no_horizon">Без лимит</string>
+    <string name="open_period_clear_horizon">Премахни лимита</string>
     <string name="budget_period_label_this_month">Този месец</string>
     <string name="budget_pill_next_daily">За утре %1$s</string>
     <string name="budget_pill_next_weekly">За следващата седмица %1$s</string>
