@@ -152,6 +152,8 @@
     <string name="expense_item_recurrent_subtitle_format">Регулярный расход — %1$s</string>
     <string name="hide_subscriptions_outside_period">Скрыть запланированные операции вне этого периода</string>
     <string name="show_subscriptions_outside_period">Показать запланированные операции вне этого периода</string>
+    <string name="hide_upcoming_transactions">Hide upcoming transactions</string>
+    <string name="show_upcoming_transactions">Show upcoming transactions</string>
     <string name="hide_past_period_expenses">Скрыть расходы прошлых периодов</string>
     <string name="show_past_period_expenses">Показать расходы прошлых периодов</string>
     <string name="history_snackbar_delete_transaction_failed">Не удалось удалить операцию</string>
@@ -299,9 +301,6 @@
     <string name="budget_period_monthly">Месяц</string>
     <string name="budget_period_open">Открыть</string>
     <string name="budget_period_label_balance">Balance</string>
-    <string name="budget_period_label_today">Сегодня</string>
-    <string name="budget_period_label_this_week">Эта неделя</string>
-    <string name="budget_period_label_this_biweek">Эти две недели</string>
     <string name="open_period_toggle_title">No fixed end date</string>
     <plurals name="income_expense_transaction_count">
         <item quantity="one">%d transaction</item>
@@ -316,6 +315,9 @@
     <string name="open_period_horizon_label">How long should it last?</string>
     <string name="open_period_no_horizon">Без лимита</string>
     <string name="open_period_clear_horizon">Удалить лимит</string>
+    <string name="budget_period_label_today">Сегодня</string>
+    <string name="budget_period_label_this_week">Эта неделя</string>
+    <string name="budget_period_label_this_biweek">Эти две недели</string>
     <string name="budget_period_label_this_month">Этот месяц</string>
     <string name="budget_pill_next_daily">На завтра %1$s</string>
     <string name="budget_pill_next_weekly">На следующую неделю %1$s</string>
@@ -478,6 +480,8 @@
     <string name="settings_feature_show_past_transactions_switch_label">Загрузить прошлые периоды</string>
     <string name="settings_feature_show_past_transactions_title">Показывать прошлые операции</string>
     <string name="settings_feature_show_past_transactions_subtitle">Загружать операции из предыдущих периодов</string>
+    <string name="settings_feature_invert_history_list_title">Перевернуть список истории</string>
+    <string name="settings_feature_invert_history_list_description">Показывает историю как чат: новые транзакции внизу, а список заполняется снизу вверх. Прокрутите вверх, чтобы увидеть более старые.</string>
     <string name="settings_feature_group_categories">Категории</string>
     <string name="settings_feature_group_transactions">Транзакции</string>
     <string name="settings_feature_group_budget">Бюджет и платежи</string>
@@ -670,6 +674,7 @@
     <string name="no_transactions_subtitle">Добавьте первый расход, чтобы начать</string>
     <!-- Recurrent Payments Divider -->
     <string name="recurrent_payments_divider_title_upcoming">Запланированные операции вне этого периода</string>
+    <string name="recurrent_payments_divider_title_today">Planned transactions for today</string>
     <string name="recurrent_payments_divider_title_current_period">Запланированные операции в этом периоде</string>
     <!-- Upcoming Recurrent Item -->
     <string name="upcoming_recurrent_today">Сегодня</string>
