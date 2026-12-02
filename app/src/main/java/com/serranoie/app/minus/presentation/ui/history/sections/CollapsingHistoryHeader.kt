@@ -72,6 +72,7 @@ internal fun CollapsingHistoryHeader(
             subcompose(slot) { content(collapse) }.maxOfOrNull { it.measure(loose).height } ?: 0
         val range = (slotHeight(HeaderSlot.Open, 0f) - slotHeight(HeaderSlot.Squashed, 1f)).coerceAtLeast(0).toFloat()
         state.height = range
+        state.offset = state.offset.coerceIn(-range, 0f)
         val progress = headerProgress(state.offset, range)
         val placeables = subcompose(HeaderSlot.Live) { content(progress) }.map { it.measure(loose) }
         val width = placeables.maxOfOrNull { it.width } ?: constraints.minWidth

@@ -30,6 +30,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
@@ -119,11 +120,14 @@ class HistoryViewModelTest {
 
     @Test
     fun `the history state is built on the calculation dispatcher`() = runTest {
-        val calculation = RecordingDispatcher(Dispatchers.Main)
+        every { budgetRepository.getBudgetSettings() } returns flowOf(budgetSettings())
+        val calculation = RecordingDispatcher(StandardTestDispatcher(testScheduler))
         val vm = newViewModel(calculation)
         vm.uiState.test {
             awaitItem()
+            advanceUntilIdle()
             assertThat(calculation.used).isTrue()
+            assertThat(awaitCondition { it.budgetSettings != null }.budgetSettings).isNotNull()
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -399,7 +403,7 @@ class HistoryViewModelTest {
     }
 
     @Test
-    fun `an open period with past transactions turned off cuts at the current month`() = runTest {
+    fun `an open period with past transactions turned off still shows its own earlier months`() = runTest {
         val today = LocalDate.now()
         val monthStart = today.withDayOfMonth(1)
         every { budgetRepository.getBudgetSettings() } returns flowOf(
@@ -418,7 +422,40 @@ class HistoryViewModelTest {
             val state = awaitCondition { it.budgetSettings != null }
 
             assertThat(state.groupedCurrentTransactions.values.flatten().map { it.id }).containsExactly(1L)
-            assertThat(state.groupedPastTransactions).isEmpty()
+            assertThat(state.groupedPastTransactions.values.flatten().map { it.id }).containsExactly(2L)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `an open period lists each recurring occurrence once in the month it falls in`() = runTest {
+        val today = LocalDate.now()
+        val monthStart = today.withDayOfMonth(1)
+        val lastMonthStart = monthStart.minusMonths(1)
+        every { budgetRepository.getBudgetSettings() } returns flowOf(
+            BudgetSettings(totalBudget = BigDecimal("1000"), period = BudgetPeriod.OPEN, startDate = monthStart.minusMonths(2)),
+        )
+        every { budgetRepository.getTransactions() } returns flowOf(
+            listOf(
+                Transaction(
+                    id = 5L,
+                    amount = BigDecimal("99"),
+                    date = lastMonthStart.atTime(8, 0),
+                    isRecurrent = true,
+                    recurrentFrequency = RecurrentFrequency.MONTHLY,
+                ),
+            ),
+        )
+        every { settingsRepository.observeSettings() } returns flowOf(UserSettings.DEFAULT.copy(showPastTransactions = true))
+        val vm = newViewModel()
+
+        vm.uiState.test {
+            val state = awaitCondition { it.budgetSettings != null }
+            val pastDates = state.groupedPastTransactions.values.flatten().filter { (it.sourceTransactionId ?: it.id) == 5L }.map { it.date?.toLocalDate() }
+            val currentDates = state.groupedCurrentTransactions.values.flatten().filter { (it.sourceTransactionId ?: it.id) == 5L }.map { it.date?.toLocalDate() }
+
+            assertThat(pastDates).containsExactly(lastMonthStart)
+            assertThat(currentDates).containsExactly(monthStart)
             cancelAndIgnoreRemainingEvents()
         }
     }

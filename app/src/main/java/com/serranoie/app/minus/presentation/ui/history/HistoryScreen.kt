@@ -578,7 +578,7 @@ private fun HistoryListContent(
                     creditCardCutoffDay = uiState.budgetSettings?.creditCardCutoffDay,
                 )
 
-                if (uiState.showPastTransactionsSetting) {
+                if (uiState.showPastTransactionsSetting || isOpenPeriod) {
                     if (!isOpenPeriod) {
                         pastPeriodToggleSection(
                             groupedPastTransactions = uiState.groupedPastTransactions,
@@ -621,6 +621,7 @@ private fun HistoryListContent(
                             )
                         },
                         onMarkAsPaid = { expense ->
+                            onProcessIntent(HistoryUiIntent.MarkTransactionAsPaid(expense))
                             onShowInfoSnackbar(resources.getString(R.string.mark_as_paid_success))
                         },
                         onClick = { expense ->

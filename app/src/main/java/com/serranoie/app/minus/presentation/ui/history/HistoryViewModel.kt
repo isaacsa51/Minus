@@ -311,12 +311,20 @@ class HistoryViewModel @Inject constructor(
             currentPeriodStartedAtMillis = currentPeriodStartedAtMillis,
             currentPeriodId = currentPeriodId,
         )
-        val (currentPeriodTx, earlierMonthsTx) = if (isOpenPeriod) {
-            splitOpenPeriodByMonth(periodTx, today, calendar)
+        val periodRows = buildGroupedCurrentTransactions(
+            currentPeriodTransactions = periodTx,
+            displayTransactions = displayTx,
+            budgetStartDate = startDate,
+            budgetEndDate = endDate,
+            today = today,
+            paidOccurrences = paidOccurrences,
+        ).values.flatten()
+        val (currentPeriodRows, earlierMonthsRows) = if (isOpenPeriod) {
+            splitOpenPeriodByMonth(periodRows, today, calendar)
         } else {
-            periodTx to emptyList()
+            periodRows to emptyList()
         }
-        val pastPeriodTx = earlierMonthsTx + olderPeriodsTx
+        val pastPeriodTx = earlierMonthsRows + olderPeriodsTx
 
         val budgetState = budgetSettings?.let { s ->
             val periodTransactions = budgetStateCalculator.filterPeriodTransactions(
@@ -340,17 +348,14 @@ class HistoryViewModel @Inject constructor(
             paidOccurrences = paidOccurrences,
         )
 
-        val groupedCurrent = buildGroupedCurrentTransactions(
-            currentPeriodTransactions = currentPeriodTx,
-            displayTransactions = displayTx,
-            budgetStartDate = startDate,
-            budgetEndDate = endDate,
-            today = today,
-            paidOccurrences = paidOccurrences,
-        )
+        val groupedCurrent = groupTransactionsByDate(currentPeriodRows)
 
         val allGroupedPast = groupTransactionsByDate(pastPeriodTx)
-        val groupedPast = if (userSettings?.showPastTransactions == false) emptyMap() else allGroupedPast
+        val groupedPast = if (userSettings?.showPastTransactions == false) {
+            groupTransactionsByDate(earlierMonthsRows)
+        } else {
+            allGroupedPast
+        }
 
         val creditOwed = transactions.filter { it.isCredit && !it.isDeleted && !it.isCreditPaid }
             .sumOf { it.amount }
