@@ -131,6 +131,7 @@
     <string name="no_ending_date">Nessuna data di fine</string>
     <string name="budget_split_logic">Come vuoi dividere il bilancio?</string>
     <string name="new_budget_period">Nuovo Periodo Bilancio</string>
+    <string name="open_budget_title">Open Budget</string>
     <string name="budget_split_calculated_amount">Importo calcolato</string>
     <string name="budget_split_helper_format">Avrai %1$s per spendere ogni %2$s</string>
     <string name="budget_split_helper_static">Totale ÷ giorni del periodo</string>
@@ -286,9 +287,23 @@
     <string name="budget_period_weekly">Settimanale</string>
     <string name="budget_period_biweekly">Biodimanale</string>
     <string name="budget_period_monthly">Mensile</string>
+    <string name="budget_period_open">Apri</string>
+    <string name="budget_period_label_balance">Balance</string>
     <string name="budget_period_label_today">Oggi</string>
     <string name="budget_period_label_this_week">Questa settimana</string>
     <string name="budget_period_label_this_biweek">Questa bisettimanale</string>
+    <string name="open_period_toggle_title">No fixed end date</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="one">%d transaction</item>
+        <item quantity="other">%d transactions</item>
+    </plurals>
+    <string name="income_expense_income_label">Entrate</string>
+    <string name="income_expense_net_label">Net</string>
+    <string name="income_expense_expenses_label">Spese</string>
+    <string name="open_period_toggle_subtitle">For irregular income: track your balance until money comes in</string>
+    <string name="open_period_horizon_label">How long should it last?</string>
+    <string name="open_period_no_horizon">Nessun limite</string>
+    <string name="open_period_clear_horizon">Rimuovi limite</string>
     <string name="budget_period_label_this_month">Questo mese</string>
     <string name="budget_pill_next_daily">Per domani %1$s</string>
     <string name="budget_pill_next_weekly">Per la prossima settimana %1$s</string>
