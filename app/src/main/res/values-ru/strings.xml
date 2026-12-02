@@ -133,6 +133,7 @@
     <string name="no_ending_date">Без даты окончания</string>
     <string name="budget_split_logic">Как распределить бюджет?</string>
     <string name="new_budget_period">Новый бюджетный период</string>
+    <string name="open_budget_title">Open Budget</string>
     <string name="budget_split_calculated_amount">Расчётная сумма</string>
     <string name="budget_split_helper_format">Вы сможете тратить %1$s в %2$s</string>
     <string name="budget_split_helper_static">Всего ÷ число дней периода</string>
@@ -296,9 +297,25 @@
     <string name="budget_period_weekly">Неделя</string>
     <string name="budget_period_biweekly">Две недели</string>
     <string name="budget_period_monthly">Месяц</string>
+    <string name="budget_period_open">Открыть</string>
+    <string name="budget_period_label_balance">Balance</string>
     <string name="budget_period_label_today">Сегодня</string>
     <string name="budget_period_label_this_week">Эта неделя</string>
     <string name="budget_period_label_this_biweek">Эти две недели</string>
+    <string name="open_period_toggle_title">No fixed end date</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="one">%d transaction</item>
+        <item quantity="few">%d transactions</item>
+        <item quantity="many">%d transactions</item>
+        <item quantity="other">%d transactions</item>
+    </plurals>
+    <string name="income_expense_income_label">Доходы</string>
+    <string name="income_expense_net_label">Net</string>
+    <string name="income_expense_expenses_label">Расходы</string>
+    <string name="open_period_toggle_subtitle">For irregular income: track your balance until money comes in</string>
+    <string name="open_period_horizon_label">How long should it last?</string>
+    <string name="open_period_no_horizon">Без лимита</string>
+    <string name="open_period_clear_horizon">Удалить лимит</string>
     <string name="budget_period_label_this_month">Этот месяц</string>
     <string name="budget_pill_next_daily">На завтра %1$s</string>
     <string name="budget_pill_next_weekly">На следующую неделю %1$s</string>
