@@ -951,4 +951,39 @@
     <string name="island_charge_tomorrow">%1$s — %2$s λήγει αύριο</string>
     <string name="island_charge_unnamed">Επαναλαμβανόμενη πληρωμή</string>
     <string name="island_credit_owed">%1$s οφειλή σε πίστωση</string>
+    <string name="open_budget_title">Ανοιχτός προϋπολογισμός</string>
+    <string name="hide_upcoming_transactions">Απόκρυψη επερχόμενων συναλλαγών</string>
+    <string name="show_upcoming_transactions">Εμφάνιση επερχόμενων συναλλαγών</string>
+    <string-array name="history_search_examples">
+        <item>Εύρος: 19 νοε έως 30 νοε</item>
+        <item>Ημέρα: Φαγητό 12 οκτ</item>
+        <item>Μήνες: οκτ έως δεκ</item>
+        <item>Ποσό: Uber 150€</item>
+        <item>Πάνω από: Φαγητό &gt;200</item>
+        <item>Κατηγορία: Σούπερ μάρκετ</item>
+        <item>Σημειώσεις: καφές με Άννα</item>
+        <item>Μετά από ημερομηνία: &gt;1/10</item>
+        <item>Μόνο κείμενο: \"Tacos\"</item>
+    </string-array>
+    <string name="history_filter_date_range">%1$s – %2$s</string>
+    <string name="budget_period_open">Ανοιχτός</string>
+    <string name="budget_period_label_balance">Υπόλοιπο</string>
+    <string name="open_period_toggle_title">Χωρίς σταθερή ημερομηνία λήξης</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="one">%d συναλλαγή</item>
+        <item quantity="other">%d συναλλαγές</item>
+    </plurals>
+    <string name="income_expense_income_label">Έσοδα</string>
+    <string name="income_expense_net_label">Καθαρό</string>
+    <string name="income_expense_expenses_label">Έξοδα</string>
+    <string name="open_period_toggle_subtitle">Για ακανόνιστο εισόδημα: παρακολούθησε το υπόλοιπό σου μέχρι να έρθουν χρήματα</string>
+    <string name="open_period_horizon_label">Πόσο πρέπει να κρατήσει;</string>
+    <string name="open_period_no_horizon">Χωρίς όριο</string>
+    <string name="open_period_clear_horizon">Αφαίρεση ορίου</string>
+    <string name="changelog_media_expand">Μεγέθυνση εικόνας</string>
+    <string name="recurrent_payments_divider_title_today">Προγραμματισμένες συναλλαγές για σήμερα</string>
+    <string name="category_edit_dialog_title">Επεξεργασία κατηγορίας</string>
+    <string name="category_edit_name_label">Όνομα κατηγορίας</string>
+    <string name="category_edit_name_taken">Αυτό το όνομα χρησιμοποιείται ήδη από άλλη κατηγορία</string>
+    <string name="category_edit_delete_hint">Η διαγραφή την αφαιρεί από την επιλογή. Οι προηγούμενες δαπάνες διατηρούν αυτήν την κατηγορία.</string>
 </resources>

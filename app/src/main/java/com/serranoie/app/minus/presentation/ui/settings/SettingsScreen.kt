@@ -107,6 +107,8 @@ fun SettingsScreen(
         categories = uiState.categories,
         currencyCode = uiState.currencyCode,
         onSetCategoryLimit = viewModel::onSetCategoryLimit,
+        onRenameCategory = viewModel::onRenameCategory,
+        onDeleteCategory = viewModel::onDeleteCategory,
         onExportCsv = viewModel::onExportCsv,
         onImportCsv = viewModel::onImportCsv,
         onResetTutorial = viewModel::onResetTutorial,

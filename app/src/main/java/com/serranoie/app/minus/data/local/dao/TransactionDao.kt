@@ -71,6 +71,9 @@ interface TransactionDao {
     @Delete
     suspend fun delete(transaction: TransactionEntity)
 
+    @Query("UPDATE transactions SET categoryId = :toId, comment = :name WHERE categoryId = :fromId")
+    suspend fun reassignCategory(fromId: Long, toId: Long, name: String)
+
     @Query("DELETE FROM transactions WHERE id = :transactionId")
     suspend fun deleteById(transactionId: Long)
 

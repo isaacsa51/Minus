@@ -247,10 +247,28 @@ androidComponents {
         val variantName = variant.name.replaceFirstChar { it.titlecase() }
         val applicationId = variant.applicationId
 
+        val apkDir = variant.artifacts.get(com.android.build.api.artifact.SingleArtifact.APK)
+        val apkLoader = variant.artifacts.getBuiltArtifactsLoader()
+        val installCurrentUser = tasks.register<Exec>("installCurrentUser$variantName") {
+            group = "install"
+            description = "Installs the ${variant.name} variant for the current Android user only."
+            inputs.dir(apkDir)
+            executable = adbExecutable
+            argumentProviders.add(
+                CommandLineArgumentProvider {
+                    val builtArtifacts = apkLoader.load(apkDir.get())
+                        ?: throw GradleException("No built artifacts found in ${apkDir.get().asFile}")
+                    val apk = builtArtifacts.elements.firstOrNull()?.outputFile
+                        ?: throw GradleException("No APK output file found in ${apkDir.get().asFile}")
+                    listOf("install", "-r", "--user", "current", apk)
+                },
+            )
+        }
+
         tasks.register<Exec>("launch$variantName") {
             group = "install"
             description = "Installs the ${variant.name} variant and starts it on the device."
-            dependsOn("install$variantName")
+            dependsOn(installCurrentUser)
             executable = adbExecutable
             argumentProviders.add(
                 CommandLineArgumentProvider {

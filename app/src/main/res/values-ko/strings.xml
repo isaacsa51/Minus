@@ -952,4 +952,38 @@
     <string name="island_charge_tomorrow">%1$s — %2$s 내일 납부</string>
     <string name="island_charge_unnamed">반복 결제</string>
     <string name="island_credit_owed">신용 미결제 %1$s</string>
+    <string name="open_budget_title">오픈 예산</string>
+    <string name="hide_upcoming_transactions">예정된 거래 숨기기</string>
+    <string name="show_upcoming_transactions">예정된 거래 보기</string>
+    <string-array name="history_search_examples">
+        <item>기간: 11/19 .. 11/30</item>
+        <item>날짜: 식비 10/12</item>
+        <item>월: 10월 .. 12월</item>
+        <item>금액: Uber ₩150</item>
+        <item>초과: 식비 &gt;200</item>
+        <item>카테고리: 장보기</item>
+        <item>메모: 아나와 커피</item>
+        <item>날짜 이후: &gt;10/1</item>
+        <item>텍스트만: \"Tacos\"</item>
+    </string-array>
+    <string name="history_filter_date_range">%1$s – %2$s</string>
+    <string name="budget_period_open">오픈</string>
+    <string name="budget_period_label_balance">잔액</string>
+    <string name="open_period_toggle_title">고정된 종료일 없음</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="other">거래 %d건</item>
+    </plurals>
+    <string name="income_expense_income_label">수입</string>
+    <string name="income_expense_net_label">순액</string>
+    <string name="income_expense_expenses_label">지출</string>
+    <string name="open_period_toggle_subtitle">수입이 불규칙할 때: 돈이 들어올 때까지 잔액을 추적하세요</string>
+    <string name="open_period_horizon_label">얼마나 유지되어야 하나요?</string>
+    <string name="open_period_no_horizon">한도 없음</string>
+    <string name="open_period_clear_horizon">한도 삭제</string>
+    <string name="changelog_media_expand">이미지 확대</string>
+    <string name="recurrent_payments_divider_title_today">오늘의 예정된 거래</string>
+    <string name="category_edit_dialog_title">카테고리 편집</string>
+    <string name="category_edit_name_label">카테고리 이름</string>
+    <string name="category_edit_name_taken">다른 카테고리에서 이미 사용 중인 이름입니다</string>
+    <string name="category_edit_delete_hint">삭제하면 선택 목록에서 사라집니다. 지난 지출에는 이 카테고리가 그대로 남습니다.</string>
 </resources>

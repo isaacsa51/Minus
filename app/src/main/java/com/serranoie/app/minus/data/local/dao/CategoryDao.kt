@@ -31,6 +31,9 @@ interface CategoryDao {
     @Query("UPDATE category SET isHidden = 0 WHERE name = :name")
     suspend fun unhideCategory(name: String)
 
+    @Query("DELETE FROM category WHERE id = :id")
+    suspend fun deleteCategoryById(id: Long)
+
     @Query("UPDATE category SET limitAmount = :amount, limitUnit = :unit WHERE name = :name")
     suspend fun setLimit(name: String, amount: String?, unit: String?)
 

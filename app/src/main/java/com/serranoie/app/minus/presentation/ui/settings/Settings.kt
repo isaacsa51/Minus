@@ -6,44 +6,20 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.ViewList
-import androidx.compose.material.icons.automirrored.rounded.HelpOutline
-import androidx.compose.material.icons.filled.AccessTime
-import androidx.compose.material.icons.filled.Alarm
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Backup
-import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.CreditCard
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.HelpOutline
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.Publish
-import androidx.compose.material.icons.filled.QuestionMark
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Repeat
-import androidx.compose.material.icons.filled.Savings
-import androidx.compose.material.icons.filled.Sell
-import androidx.compose.material.icons.filled.TipsAndUpdates
 import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.material.icons.outlined.RemoveRedEye
 import androidx.compose.material.icons.rounded.AccessTime
@@ -53,7 +29,6 @@ import androidx.compose.material.icons.rounded.Backup
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.HelpOutline
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Publish
@@ -71,9 +46,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -95,15 +69,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -113,6 +84,7 @@ import com.serranoie.app.minus.domain.model.Category
 import com.serranoie.app.minus.domain.model.CategoryLimitUnit
 import com.serranoie.app.minus.domain.model.PeriodMappingMode
 import com.serranoie.app.minus.domain.model.SavingsPreferences
+import com.serranoie.app.minus.presentation.ui.editor.category.CategoryEditDialog
 import com.serranoie.app.minus.presentation.ui.editor.category.CategoryLimitDialog
 import com.serranoie.app.minus.presentation.ui.settings.bugreport.buildAppEnvironmentMetadata
 import com.serranoie.app.minus.presentation.ui.settings.components.NotificationPermissionItem
@@ -123,24 +95,23 @@ import com.serranoie.app.minus.presentation.ui.theme.MinusTheme
 import com.serranoie.app.minus.presentation.ui.theme.bodySmallCondensed
 import com.serranoie.app.minus.presentation.ui.theme.component.CustomPaddedExpandableItem
 import com.serranoie.app.minus.presentation.ui.theme.component.CustomPaddedListItem
-import com.serranoie.app.minus.presentation.ui.theme.component.PaddedListGroup
 import com.serranoie.app.minus.presentation.ui.theme.component.PaddedExpandableList
+import com.serranoie.app.minus.presentation.ui.theme.component.PaddedListGroup
 import com.serranoie.app.minus.presentation.ui.theme.component.PaddedListItemPosition
 import com.serranoie.app.minus.presentation.ui.theme.component.SelectablePaddedItem
 import com.serranoie.app.minus.presentation.ui.theme.component.SettingsLeadingIcon
 import com.serranoie.app.minus.presentation.ui.theme.component.SettingsToggleItem
 import com.serranoie.app.minus.presentation.ui.theme.labelLargeCondensed
-import com.serranoie.app.minus.presentation.ui.theme.labelSmallCondensed
 import com.serranoie.app.minus.presentation.util.Utils
+import com.serranoie.app.minus.presentation.util.Utils.confirmFeedback
 import com.serranoie.app.minus.presentation.util.Utils.toggleFeedback
 import com.serranoie.app.minus.presentation.util.Utils.weakHapticFeedback
 import com.serranoie.app.minus.presentation.util.font.format.formatCurrencySymbolOnly
-import com.serranoie.app.minus.presentation.util.haptic.HapticUtil
+import kotlinx.coroutines.launch
 import java.math.BigDecimal
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -167,6 +138,8 @@ fun Settings(
     categories: List<Category> = emptyList(),
     currencyCode: String = "USD",
     onSetCategoryLimit: (String, BigDecimal?, CategoryLimitUnit) -> Unit,
+    onRenameCategory: (String, String) -> Unit = { _, _ -> },
+    onDeleteCategory: (String) -> Unit = {},
     onSavingsReminderToggle: (Boolean) -> Unit,
     onExportCsv: () -> Unit = {},
     onImportCsv: () -> Unit = {},
@@ -183,6 +156,7 @@ fun Settings(
     var isSavingsExpanded by remember { mutableStateOf(false) }
     var isLimitsExpanded by remember { mutableStateOf(false) }
     var limitTarget by remember { mutableStateOf<Category?>(null) }
+    var editTarget by remember { mutableStateOf<Category?>(null) }
     val dismissNotificationTimePicker = { showNotificationTimePicker = false }
     val dismissRecurrentNotificationTimePicker = { showRecurrentNotificationTimePicker = false }
     val scrollBehavior =
@@ -489,6 +463,11 @@ fun Settings(
                                             formatCurrencySymbolOnly(limit.amount, currencyCode),
                                         )
                                     } ?: stringResource(R.string.category_limit_none),
+                                    trailingContent = {
+                                        OutlinedButton(onClick = { editTarget = category }) {
+                                            Text(stringResource(R.string.edit))
+                                        }
+                                    },
                                 )
                             }
                         },
@@ -766,7 +745,7 @@ fun Settings(
                         Spacer(modifier = Modifier.width(16.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = stringResource(R.string.settings_bug_report_title),
+                                text = stringResource(R.string.bug_report_title),
                                 style = MaterialTheme.typography.bodyMediumEmphasized,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -857,6 +836,23 @@ fun Settings(
                 onSave = { amount, unit ->
                     onSetCategoryLimit(target.name, amount, unit)
                     limitTarget = null
+                },
+            )
+        }
+
+        editTarget?.let { target ->
+            CategoryEditDialog(
+                categoryName = target.name,
+                takenNames = categories.mapTo(mutableSetOf()) { it.name },
+                onDismiss = { editTarget = null },
+                onRename = { newName ->
+                    onRenameCategory(target.name, newName)
+                    editTarget = null
+                },
+                onDelete = {
+                    view.confirmFeedback()
+                    onDeleteCategory(target.name)
+                    editTarget = null
                 },
             )
         }

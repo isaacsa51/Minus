@@ -951,4 +951,39 @@
     <string name="island_charge_tomorrow">%1$s — %2$s à payer demain</string>
     <string name="island_charge_unnamed">Paiement récurrent</string>
     <string name="island_credit_owed">%1$s dû sur le crédit</string>
+    <string name="open_budget_title">Budget ouvert</string>
+    <string name="hide_upcoming_transactions">Masquer les transactions à venir</string>
+    <string name="show_upcoming_transactions">Afficher les transactions à venir</string>
+    <string-array name="history_search_examples">
+        <item>Période : du 19 nov au 30 nov</item>
+        <item>Jour : Repas 12 oct</item>
+        <item>Mois : oct au déc</item>
+        <item>Montant : Uber 150€</item>
+        <item>Plus de : Repas &gt;200</item>
+        <item>Catégorie : Courses</item>
+        <item>Notes : café avec Ana</item>
+        <item>Après une date : &gt;1/10</item>
+        <item>Texte seul : \"Tacos\"</item>
+    </string-array>
+    <string name="history_filter_date_range">%1$s – %2$s</string>
+    <string name="budget_period_open">Ouvert</string>
+    <string name="budget_period_label_balance">Solde</string>
+    <string name="open_period_toggle_title">Pas de date de fin fixe</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="one">%d transaction</item>
+        <item quantity="other">%d transactions</item>
+    </plurals>
+    <string name="income_expense_income_label">Revenus</string>
+    <string name="income_expense_net_label">Net</string>
+    <string name="income_expense_expenses_label">Dépenses</string>
+    <string name="open_period_toggle_subtitle">Pour les revenus irréguliers : suivez votre solde jusqu\'à la prochaine rentrée d\'argent</string>
+    <string name="open_period_horizon_label">Combien de temps doit-il durer ?</string>
+    <string name="open_period_no_horizon">Aucune limite</string>
+    <string name="open_period_clear_horizon">Supprimer la limite</string>
+    <string name="changelog_media_expand">Agrandir l\'image</string>
+    <string name="recurrent_payments_divider_title_today">Transactions prévues pour aujourd\'hui</string>
+    <string name="category_edit_dialog_title">Modifier la catégorie</string>
+    <string name="category_edit_name_label">Nom de la catégorie</string>
+    <string name="category_edit_name_taken">Une autre catégorie utilise déjà ce nom</string>
+    <string name="category_edit_delete_hint">La supprimer la retire du sélecteur. Les dépenses passées conservent cette catégorie.</string>
 </resources>

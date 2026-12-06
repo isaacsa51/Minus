@@ -377,4 +377,18 @@ class SettingsViewModelTest {
         }
         verify(exactly = 0) { manager.enqueueImport(any()) }
     }
+
+    @Test
+    fun `onRenameCategory delegates to the repository`() = runTest {
+        newViewModel().onRenameCategory("Cofee", "Coffee")
+
+        coVerify { budgetRepository.renameCategory("Cofee", "Coffee") }
+    }
+
+    @Test
+    fun `onDeleteCategory delegates to the repository`() = runTest {
+        newViewModel().onDeleteCategory("Coffee")
+
+        coVerify { budgetRepository.deleteCategory("Coffee") }
+    }
 }

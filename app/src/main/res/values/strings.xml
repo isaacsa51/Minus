@@ -901,6 +901,10 @@
     <string name="settings_category_limits_subtitle_count">%1$d of %2$d categories have a limit</string>
     <string name="settings_category_limits_no_categories">Categories you use will show up here.</string>
     <string name="category_limit_none">No limit</string>
+    <string name="category_edit_dialog_title">Edit category</string>
+    <string name="category_edit_name_label">Category name</string>
+    <string name="category_edit_name_taken">Another category already uses this name</string>
+    <string name="category_edit_delete_hint">Deleting removes it from the picker. Past expenses keep this category.</string>
     <string name="category_limit_summary_weekly">%1$s per week</string>
     <string name="category_limit_summary_period">%1$s per period</string>
     <string name="settings_savings_reminder_title">Savings reminder</string>

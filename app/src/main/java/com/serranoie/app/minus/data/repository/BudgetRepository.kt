@@ -74,6 +74,10 @@ interface BudgetRepository {
 
     suspend fun incrementCategoryUsage(name: String)
 
+    suspend fun renameCategory(oldName: String, newName: String)
+
+    suspend fun deleteCategory(name: String)
+
     suspend fun setCategoryLimit(name: String, limit: CategoryLimit?)
 
     suspend fun getPeriodCount(): Int

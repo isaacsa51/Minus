@@ -949,4 +949,39 @@
     <string name="island_charge_tomorrow">%1$s — %2$s سررسید فردا</string>
     <string name="island_charge_unnamed">پرداخت تکرارشونده</string>
     <string name="island_credit_owed">%1$s بدهی اعتباری</string>
+    <string name="open_budget_title">بودجه باز</string>
+    <string name="hide_upcoming_transactions">پنهان کردن تراکنش‌های آینده</string>
+    <string name="show_upcoming_transactions">نمایش تراکنش‌های آینده</string>
+    <string-array name="history_search_examples">
+        <item>بازه: 19 آبان تا 30 آبان</item>
+        <item>روز: غذا 12 مهر</item>
+        <item>ماه‌ها: مهر تا دی</item>
+        <item>مبلغ: Uber 150﷼</item>
+        <item>بیشتر از: غذا &gt;200</item>
+        <item>دسته‌بندی: خواربار</item>
+        <item>یادداشت: قهوه با آنا</item>
+        <item>بعد از تاریخ: &gt;7/10</item>
+        <item>فقط متن: \"Tacos\"</item>
+    </string-array>
+    <string name="history_filter_date_range">%1$s – %2$s</string>
+    <string name="budget_period_open">باز</string>
+    <string name="budget_period_label_balance">موجودی</string>
+    <string name="open_period_toggle_title">بدون تاریخ پایان ثابت</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="one">%d تراکنش</item>
+        <item quantity="other">%d تراکنش</item>
+    </plurals>
+    <string name="income_expense_income_label">درآمد</string>
+    <string name="income_expense_net_label">خالص</string>
+    <string name="income_expense_expenses_label">هزینه‌ها</string>
+    <string name="open_period_toggle_subtitle">برای درآمد نامنظم: موجودی‌ات را تا رسیدن پول دنبال کن</string>
+    <string name="open_period_horizon_label">چه مدت باید دوام بیاورد؟</string>
+    <string name="open_period_no_horizon">بدون سقف</string>
+    <string name="open_period_clear_horizon">حذف سقف</string>
+    <string name="changelog_media_expand">بزرگ‌نمایی تصویر</string>
+    <string name="recurrent_payments_divider_title_today">تراکنش‌های برنامه‌ریزی‌شده برای امروز</string>
+    <string name="category_edit_dialog_title">ویرایش دسته‌بندی</string>
+    <string name="category_edit_name_label">نام دسته‌بندی</string>
+    <string name="category_edit_name_taken">دسته‌بندی دیگری از این نام استفاده می‌کند</string>
+    <string name="category_edit_delete_hint">حذف، آن را از فهرست انتخاب برمی‌دارد. هزینه‌های گذشته این دسته‌بندی را نگه می‌دارند.</string>
 </resources>

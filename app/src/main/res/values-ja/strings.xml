@@ -951,4 +951,38 @@
     <string name="island_charge_tomorrow">%1$s — %2$s 明日期限</string>
     <string name="island_charge_unnamed">定期支払い</string>
     <string name="island_credit_owed">クレジットの未払い %1$s</string>
+    <string name="open_budget_title">オープン予算</string>
+    <string name="hide_upcoming_transactions">今後の取引を非表示</string>
+    <string name="show_upcoming_transactions">今後の取引を表示</string>
+    <string-array name="history_search_examples">
+        <item>期間: 11/19 .. 11/30</item>
+        <item>日付: 食費 10/12</item>
+        <item>月: 10月 .. 12月</item>
+        <item>金額: Uber ¥150</item>
+        <item>より多い: 食費 &gt;200</item>
+        <item>カテゴリ: 食料品</item>
+        <item>メモ: アナとコーヒー</item>
+        <item>日付以降: &gt;10/1</item>
+        <item>テキストのみ: \"Tacos\"</item>
+    </string-array>
+    <string name="history_filter_date_range">%1$s – %2$s</string>
+    <string name="budget_period_open">オープン</string>
+    <string name="budget_period_label_balance">残高</string>
+    <string name="open_period_toggle_title">終了日を固定しない</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="other">%d 件の取引</item>
+    </plurals>
+    <string name="income_expense_income_label">収入</string>
+    <string name="income_expense_net_label">純額</string>
+    <string name="income_expense_expenses_label">支出</string>
+    <string name="open_period_toggle_subtitle">収入が不定期な場合: 次の入金まで残高を追跡します</string>
+    <string name="open_period_horizon_label">どのくらい持たせますか？</string>
+    <string name="open_period_no_horizon">上限なし</string>
+    <string name="open_period_clear_horizon">上限を削除</string>
+    <string name="changelog_media_expand">画像を拡大</string>
+    <string name="recurrent_payments_divider_title_today">今日の予定取引</string>
+    <string name="category_edit_dialog_title">カテゴリを編集</string>
+    <string name="category_edit_name_label">カテゴリ名</string>
+    <string name="category_edit_name_taken">この名前は別のカテゴリで使われています</string>
+    <string name="category_edit_delete_hint">削除すると選択肢から消えます。過去の支出はこのカテゴリのままです。</string>
 </resources>

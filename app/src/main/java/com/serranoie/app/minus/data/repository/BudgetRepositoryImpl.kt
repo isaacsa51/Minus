@@ -443,6 +443,46 @@ class BudgetRepositoryImpl @Inject constructor(
         categoryDao.hideCategory(name)
     }
 
+    override suspend fun renameCategory(oldName: String, newName: String) {
+        val name = newName.trim()
+        if (name.isEmpty() || name == oldName) return
+        appDatabase.withTransaction {
+            val source = categoryDao.getCategoryByName(oldName) ?: return@withTransaction
+            val target = categoryDao.getCategoryByName(name)
+            if (target == null || target.id == source.id) {
+                categoryDao.updateCategory(source.copy(name = name))
+                transactionDao.reassignCategory(source.id, source.id, name)
+            } else {
+                val mergedUsage = target.usageCount + source.usageCount
+                val mergedLastUsed = listOfNotNull(source.lastUsedAt, target.lastUsedAt).maxOrNull()
+                val mergedLimitAmount = target.limitAmount ?: source.limitAmount
+                val mergedLimitUnit = if (target.limitAmount != null) {
+                    target.limitUnit
+                } else {
+                    source.limitUnit ?: target.limitUnit
+                }
+
+                categoryDao.updateCategory(
+                    target.copy(
+                        name = name,
+                        isHidden = false,
+                        usageCount = mergedUsage,
+                        lastUsedAt = mergedLastUsed,
+                        limitAmount = mergedLimitAmount,
+                        limitUnit = mergedLimitUnit,
+                    )
+                )
+                categoryDao.deleteCategoryById(source.id)
+                transactionDao.reassignCategory(source.id, target.id, name)
+            }
+        }
+    }
+
+    override suspend fun deleteCategory(name: String) {
+        categoryDao.hideCategory(name)
+        categoryDao.setLimit(name, null, null)
+    }
+
     override suspend fun incrementCategoryUsage(name: String) {
         categoryDao.incrementUsage(name)
     }

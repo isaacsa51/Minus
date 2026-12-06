@@ -951,4 +951,39 @@
     <string name="island_charge_tomorrow">%1$s — %2$s дължимо утре</string>
     <string name="island_charge_unnamed">Повтарящо се плащане</string>
     <string name="island_credit_owed">%1$s дълг по кредит</string>
+    <string name="open_budget_title">Отворен бюджет</string>
+    <string name="hide_upcoming_transactions">Скрий предстоящите транзакции</string>
+    <string name="show_upcoming_transactions">Покажи предстоящите транзакции</string>
+    <string-array name="history_search_examples">
+        <item>Период: от 19 ное до 30 ное</item>
+        <item>Ден: Храна 12 окт</item>
+        <item>Месеци: окт до дек</item>
+        <item>Сума: Uber 150€</item>
+        <item>Повече от: Храна &gt;200</item>
+        <item>Категория: Хранителни стоки</item>
+        <item>Бележки: кафе с Ана</item>
+        <item>След дата: &gt;1.10</item>
+        <item>Само текст: \"Tacos\"</item>
+    </string-array>
+    <string name="history_filter_date_range">%1$s – %2$s</string>
+    <string name="budget_period_open">Отворен</string>
+    <string name="budget_period_label_balance">Салдо</string>
+    <string name="open_period_toggle_title">Без фиксирана крайна дата</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="one">%d транзакция</item>
+        <item quantity="other">%d транзакции</item>
+    </plurals>
+    <string name="income_expense_income_label">Приходи</string>
+    <string name="income_expense_net_label">Нето</string>
+    <string name="income_expense_expenses_label">Разходи</string>
+    <string name="open_period_toggle_subtitle">За нередовни доходи: следи салдото си, докато не дойдат пари</string>
+    <string name="open_period_horizon_label">Колко време трябва да стигне?</string>
+    <string name="open_period_no_horizon">Без лимит</string>
+    <string name="open_period_clear_horizon">Премахни лимита</string>
+    <string name="changelog_media_expand">Увеличи изображението</string>
+    <string name="recurrent_payments_divider_title_today">Планирани транзакции за днес</string>
+    <string name="category_edit_dialog_title">Редактирай категорията</string>
+    <string name="category_edit_name_label">Име на категорията</string>
+    <string name="category_edit_name_taken">Друга категория вече използва това име</string>
+    <string name="category_edit_delete_hint">Изтриването я премахва от избора. Минали разходи запазват тази категория.</string>
 </resources>

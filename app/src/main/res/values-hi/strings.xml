@@ -951,4 +951,39 @@
     <string name="island_charge_tomorrow">%1$s — %2$s कल देय</string>
     <string name="island_charge_unnamed">आवर्ती भुगतान</string>
     <string name="island_credit_owed">क्रेडिट पर %1$s बकाया</string>
+    <string name="open_budget_title">ओपन बजट</string>
+    <string name="hide_upcoming_transactions">आने वाले ट्रांज़ैक्शन छिपाएं</string>
+    <string name="show_upcoming_transactions">आने वाले ट्रांज़ैक्शन दिखाएं</string>
+    <string-array name="history_search_examples">
+        <item>अवधि: 19/11 .. 30/11</item>
+        <item>दिन: खाना 12/10</item>
+        <item>महीने: अक्तूबर .. दिसंबर</item>
+        <item>राशि: Uber ₹150</item>
+        <item>इससे ज़्यादा: खाना &gt;200</item>
+        <item>कैटेगरी: किराना</item>
+        <item>नोट्स: अना के साथ कॉफ़ी</item>
+        <item>तारीख के बाद: &gt;1/10</item>
+        <item>सिर्फ़ टेक्स्ट: \"Tacos\"</item>
+    </string-array>
+    <string name="history_filter_date_range">%1$s – %2$s</string>
+    <string name="budget_period_open">ओपन</string>
+    <string name="budget_period_label_balance">बैलेंस</string>
+    <string name="open_period_toggle_title">कोई तय अंतिम तारीख नहीं</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="one">%d ट्रांज़ैक्शन</item>
+        <item quantity="other">%d ट्रांज़ैक्शन</item>
+    </plurals>
+    <string name="income_expense_income_label">आय</string>
+    <string name="income_expense_net_label">नेट</string>
+    <string name="income_expense_expenses_label">खर्च</string>
+    <string name="open_period_toggle_subtitle">अनियमित आय के लिए: पैसे आने तक अपना बैलेंस ट्रैक करें</string>
+    <string name="open_period_horizon_label">यह कितने समय तक चलना चाहिए?</string>
+    <string name="open_period_no_horizon">कोई सीमा नहीं</string>
+    <string name="open_period_clear_horizon">सीमा हटाएं</string>
+    <string name="changelog_media_expand">इमेज बड़ी करें</string>
+    <string name="recurrent_payments_divider_title_today">आज के लिए प्लान किए गए ट्रांज़ैक्शन</string>
+    <string name="category_edit_dialog_title">कैटेगरी एडिट करें</string>
+    <string name="category_edit_name_label">कैटेगरी का नाम</string>
+    <string name="category_edit_name_taken">यह नाम पहले से किसी दूसरी कैटेगरी में है</string>
+    <string name="category_edit_delete_hint">हटाने से यह चुनने की सूची से हट जाती है। पिछले खर्चों में यह कैटेगरी बनी रहती है।</string>
 </resources>

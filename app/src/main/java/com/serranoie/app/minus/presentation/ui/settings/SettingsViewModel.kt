@@ -445,6 +445,14 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
+    fun onRenameCategory(oldName: String, newName: String) {
+        viewModelScope.launch { budgetRepository.renameCategory(oldName, newName) }
+    }
+
+    fun onDeleteCategory(name: String) {
+        viewModelScope.launch { budgetRepository.deleteCategory(name) }
+    }
+
     fun onSetCategoryLimit(name: String, amount: BigDecimal?, unit: CategoryLimitUnit) {
         val limit = amount?.takeIf { it.signum() > 0 }?.let { CategoryLimit(it, unit) }
         viewModelScope.launch { budgetRepository.setCategoryLimit(name, limit) }

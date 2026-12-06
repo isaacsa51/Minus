@@ -951,4 +951,39 @@
     <string name="island_charge_tomorrow">%1$s — %2$s morgen fällig</string>
     <string name="island_charge_unnamed">Wiederkehrende Zahlung</string>
     <string name="island_credit_owed">%1$s auf Kredit geschuldet</string>
+    <string name="open_budget_title">Offenes Budget</string>
+    <string name="hide_upcoming_transactions">Anstehende Transaktionen ausblenden</string>
+    <string name="show_upcoming_transactions">Anstehende Transaktionen anzeigen</string>
+    <string-array name="history_search_examples">
+        <item>Zeitraum: vom 19 nov bis 30 nov</item>
+        <item>Tag: Essen 12 okt</item>
+        <item>Monate: okt bis dez</item>
+        <item>Betrag: Uber 150€</item>
+        <item>Mehr als: Essen &gt;200</item>
+        <item>Kategorie: Lebensmittel</item>
+        <item>Notizen: Kaffee mit Ana</item>
+        <item>Nach einem Datum: &gt;1.10</item>
+        <item>Nur Text: \"Tacos\"</item>
+    </string-array>
+    <string name="history_filter_date_range">%1$s – %2$s</string>
+    <string name="budget_period_open">Offen</string>
+    <string name="budget_period_label_balance">Saldo</string>
+    <string name="open_period_toggle_title">Kein festes Enddatum</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="one">%d Transaktion</item>
+        <item quantity="other">%d Transaktionen</item>
+    </plurals>
+    <string name="income_expense_income_label">Einnahmen</string>
+    <string name="income_expense_net_label">Netto</string>
+    <string name="income_expense_expenses_label">Ausgaben</string>
+    <string name="open_period_toggle_subtitle">Für unregelmäßiges Einkommen: Verfolge deinen Saldo, bis wieder Geld reinkommt</string>
+    <string name="open_period_horizon_label">Wie lange soll es reichen?</string>
+    <string name="open_period_no_horizon">Kein Limit</string>
+    <string name="open_period_clear_horizon">Limit entfernen</string>
+    <string name="changelog_media_expand">Bild vergrößern</string>
+    <string name="recurrent_payments_divider_title_today">Geplante Transaktionen für heute</string>
+    <string name="category_edit_dialog_title">Kategorie bearbeiten</string>
+    <string name="category_edit_name_label">Kategoriename</string>
+    <string name="category_edit_name_taken">Eine andere Kategorie verwendet diesen Namen bereits</string>
+    <string name="category_edit_delete_hint">Beim Löschen verschwindet sie aus der Auswahl. Vergangene Ausgaben behalten diese Kategorie.</string>
 </resources>

@@ -5,7 +5,15 @@ import com.serranoie.app.minus.data.local.dao.CategoryDao
 import com.serranoie.app.minus.data.local.entity.CategoryEntity
 import com.serranoie.app.minus.domain.model.CategoryLimit
 import com.serranoie.app.minus.domain.model.CategoryLimitUnit
+import androidx.room.withTransaction
+import com.serranoie.app.minus.data.local.AppDatabase
+import com.serranoie.app.minus.data.local.dao.TransactionDao
+import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.mockk
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
+import org.junit.After
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
@@ -26,7 +34,7 @@ class BudgetRepositoryImplCategoryTest {
             flowOf(rows.filter { !it.isHidden })
 
         override suspend fun getCategoryByName(name: String): CategoryEntity? =
-            rows.firstOrNull { it.name == name }
+            rows.firstOrNull { it.name.equals(name, ignoreCase = true) }
 
         override suspend fun insertCategory(category: CategoryEntity): Long {
             val id = nextId++
@@ -50,6 +58,10 @@ class BudgetRepositoryImplCategoryTest {
         override suspend fun setLimit(name: String, amount: String?, unit: String?) =
             replace(name) { it.copy(limitAmount = amount, limitUnit = unit) }
 
+        override suspend fun deleteCategoryById(id: Long) {
+            rows.removeAll { it.id == id }
+        }
+
         private fun replace(name: String, transform: (CategoryEntity) -> CategoryEntity) {
             val index = rows.indexOfFirst { it.name == name }
             if (index >= 0) rows[index] = transform(rows[index])
@@ -58,13 +70,15 @@ class BudgetRepositoryImplCategoryTest {
 
     private lateinit var categoryDao: FakeCategoryDao
     private lateinit var repo: BudgetRepositoryImpl
+    private val database = mockk<AppDatabase>()
+    private val transactionDao = mockk<TransactionDao>(relaxed = true)
 
     @Before
     fun setUp() {
         categoryDao = FakeCategoryDao()
         repo = BudgetRepositoryImpl(
-            appDatabase = mockk(relaxed = true),
-            transactionDao = mockk(relaxed = true),
+            appDatabase = database,
+            transactionDao = transactionDao,
             settingsDao = mockk(relaxed = true),
             archivedBudgetDao = mockk(relaxed = true),
             categoryDao = categoryDao,
@@ -72,6 +86,95 @@ class BudgetRepositoryImplCategoryTest {
             paidRecurrentOccurrenceDao = mockk(relaxed = true),
             savingsPocketDao = mockk(relaxed = true),
         )
+        mockkStatic("androidx.room.RoomDatabaseKt")
+        coEvery { database.withTransaction(any<suspend () -> Unit>()) } coAnswers {
+            secondArg<suspend () -> Unit>().invoke()
+        }
+    }
+
+    @After
+    fun tearDown() {
+        unmockkStatic("androidx.room.RoomDatabaseKt")
+    }
+
+    @Test
+    fun `renaming a category keeps its id and relabels its past expenses`() = runTest {
+        repo.findOrCreateCategory("Cofee")
+
+        repo.renameCategory("Cofee", "  Coffee ")
+
+        val row = categoryDao.rows.single()
+        assertThat(row.id).isEqualTo(1L)
+        assertThat(row.name).isEqualTo("Coffee")
+        coVerify { transactionDao.reassignCategory(1L, 1L, "Coffee") }
+    }
+
+    @Test
+    fun `renaming a category with a case-only change preserves the category and its id`() = runTest {
+        repo.findOrCreateCategory("Coffee")
+
+        repo.renameCategory("Coffee", "coffee")
+
+        val row = categoryDao.rows.single()
+        assertThat(row.id).isEqualTo(1L)
+        assertThat(row.name).isEqualTo("coffee")
+        coVerify { transactionDao.reassignCategory(1L, 1L, "coffee") }
+    }
+
+    @Test
+    fun `renaming onto an existing category merges usage count and inherits limit`() = runTest {
+        repo.findOrCreateCategory("Food")
+        repo.findOrCreateCategory("Comida")
+        repo.setCategoryLimit("Comida", CategoryLimit(BigDecimal("50"), CategoryLimitUnit.WEEKLY))
+
+        repo.renameCategory("Comida", "Food")
+
+        val row = categoryDao.rows.single()
+        assertThat(row.id).isEqualTo(1L)
+        assertThat(row.name).isEqualTo("Food")
+        assertThat(row.usageCount).isEqualTo(2)
+        assertThat(row.limitAmount).isEqualTo("50")
+        assertThat(row.limitUnit).isEqualTo("WEEKLY")
+        coVerify { transactionDao.reassignCategory(2L, 1L, "Food") }
+    }
+
+    @Test
+    fun `renaming onto a deleted category merges into it and restores it`() = runTest {
+        repo.findOrCreateCategory("Food")
+        repo.deleteCategory("Food")
+        repo.findOrCreateCategory("Comida")
+
+        repo.renameCategory("Comida", "Food")
+
+        val row = categoryDao.rows.single()
+        assertThat(row.id).isEqualTo(1L)
+        assertThat(row.isHidden).isFalse()
+        coVerify { transactionDao.reassignCategory(2L, 1L, "Food") }
+    }
+
+    @Test
+    fun `a blank or unchanged rename does nothing`() = runTest {
+        repo.findOrCreateCategory("Coffee")
+
+        repo.renameCategory("Coffee", "  ")
+        repo.renameCategory("Coffee", "Coffee")
+
+        assertThat(categoryDao.rows.single().name).isEqualTo("Coffee")
+        coVerify(exactly = 0) { transactionDao.reassignCategory(any(), any(), any()) }
+    }
+
+    @Test
+    fun `deleting a category hides it, clears its limit and leaves expenses alone`() = runTest {
+        repo.findOrCreateCategory("Coffee")
+        repo.setCategoryLimit("Coffee", CategoryLimit(BigDecimal("50"), CategoryLimitUnit.WEEKLY))
+
+        repo.deleteCategory("Coffee")
+
+        val row = categoryDao.rows.single()
+        assertThat(row.isHidden).isTrue()
+        assertThat(row.limitAmount).isNull()
+        assertThat(repo.getActiveCategories().first()).isEmpty()
+        coVerify(exactly = 0) { transactionDao.reassignCategory(any(), any(), any()) }
     }
 
     @Test

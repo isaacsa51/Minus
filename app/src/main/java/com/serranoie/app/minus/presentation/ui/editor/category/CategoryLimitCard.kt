@@ -17,6 +17,7 @@ import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -302,6 +303,122 @@ fun CategoryLimitDialog(
     )
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun CategoryDeleteConfirmDialog(
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                text = stringResource(R.string.delete_category),
+                style = MaterialTheme.typography.titleMediumEmphasized,
+            )
+        },
+        text = {
+            Text(
+                text = stringResource(R.string.category_edit_delete_hint),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        },
+        confirmButton = {
+            Button(
+                onClick = onConfirm,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError,
+                ),
+            ) {
+                Text(stringResource(R.string.delete), style = MaterialTheme.typography.labelSmallEmphasized)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.cancel), style = MaterialTheme.typography.labelSmallEmphasized)
+            }
+        },
+    )
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun CategoryEditDialog(
+    categoryName: String,
+    takenNames: Set<String>,
+    onDismiss: () -> Unit,
+    onRename: (String) -> Unit,
+    onDelete: () -> Unit,
+) {
+    var nameText by rememberSaveable { mutableStateOf(categoryName) }
+    var showDeleteConfirm by rememberSaveable { mutableStateOf(false) }
+    val trimmed = nameText.trim()
+    val isTaken = trimmed != categoryName && trimmed in takenNames
+    val canSave = trimmed.isNotEmpty() && trimmed != categoryName && !isTaken
+
+    if (showDeleteConfirm) {
+        CategoryDeleteConfirmDialog(
+            onConfirm = onDelete,
+            onDismiss = { showDeleteConfirm = false },
+        )
+    } else {
+        AlertDialog(
+            onDismissRequest = onDismiss,
+            title = {
+                Text(
+                    text = stringResource(R.string.category_edit_dialog_title),
+                    style = MaterialTheme.typography.titleMediumEmphasized,
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    OutlinedTextField(
+                        value = nameText,
+                        onValueChange = { nameText = it },
+                        label = { Text(stringResource(R.string.category_edit_name_label)) },
+                        singleLine = true,
+                        isError = isTaken,
+                        supportingText = if (isTaken) {
+                            { Text(stringResource(R.string.category_edit_name_taken)) }
+                        } else null,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Text(
+                        text = stringResource(R.string.category_edit_delete_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            },
+            confirmButton = {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    OutlinedIconButton(
+                        onClick = { showDeleteConfirm = true },
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.error),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Delete,
+                            contentDescription = stringResource(R.string.delete),
+                            tint = MaterialTheme.colorScheme.error,
+                        )
+                    }
+                    Spacer(modifier = Modifier.weight(1f))
+                    TextButton(onClick = onDismiss) {
+                        Text(stringResource(R.string.cancel), style = MaterialTheme.typography.labelSmallEmphasized)
+                    }
+                    Button(onClick = { onRename(trimmed) }, enabled = canSave) {
+                        Text(stringResource(R.string.save), style = MaterialTheme.typography.labelSmallEmphasized)
+                    }
+                }
+            },
+        )
+    }
+}
+
 private fun previewStatus(
     name: String,
     spent: String,
@@ -377,28 +494,24 @@ private fun SelectedCategoryLimitCardPreview() {
     }
 }
 
-@Preview(name = "Limit dialog, new")
+@Suppress("UnusedPrivateMember")
+@Preview(name = "Limit dialogs")
 @Composable
-private fun CategoryLimitDialogNewPreview() {
+private fun CategoryLimitDialogPreview() {
     MinusTheme {
-        CategoryLimitDialog(
-            categoryName = "Coffee",
-            current = null,
-            onDismiss = {},
-            onSave = { _, _ -> },
-        )
-    }
-}
-
-@Preview(name = "Limit dialog, existing")
-@Composable
-private fun CategoryLimitDialogExistingPreview() {
-    MinusTheme {
-        CategoryLimitDialog(
-            categoryName = "Coffee",
-            current = CategoryLimit(BigDecimal("50"), CategoryLimitUnit.WEEKLY),
-            onDismiss = {},
-            onSave = { _, _ -> },
-        )
+        Column {
+            CategoryLimitDialog(
+                categoryName = "Coffee",
+                current = null,
+                onDismiss = {},
+                onSave = { _, _ -> },
+            )
+            CategoryLimitDialog(
+                categoryName = "Coffee",
+                current = CategoryLimit(BigDecimal("50"), CategoryLimitUnit.WEEKLY),
+                onDismiss = {},
+                onSave = { _, _ -> },
+            )
+        }
     }
 }

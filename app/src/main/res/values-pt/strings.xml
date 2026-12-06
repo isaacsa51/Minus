@@ -951,4 +951,39 @@
     <string name="island_charge_tomorrow">%1$s — %2$s vence amanhã</string>
     <string name="island_charge_unnamed">Pagamento recorrente</string>
     <string name="island_credit_owed">%1$s devido no crédito</string>
+    <string name="open_budget_title">Orçamento aberto</string>
+    <string name="hide_upcoming_transactions">Ocultar transações futuras</string>
+    <string name="show_upcoming_transactions">Mostrar transações futuras</string>
+    <string-array name="history_search_examples">
+        <item>Intervalo: de 19 nov até 30 nov</item>
+        <item>Dia: Comida 12 out</item>
+        <item>Meses: de out até dez</item>
+        <item>Valor: Uber R$150</item>
+        <item>Mais de: Comida &gt;200</item>
+        <item>Categoria: Mercado</item>
+        <item>Notas: café com Ana</item>
+        <item>Depois de uma data: &gt;1/10</item>
+        <item>Só texto: \"Tacos\"</item>
+    </string-array>
+    <string name="history_filter_date_range">%1$s – %2$s</string>
+    <string name="budget_period_open">Aberto</string>
+    <string name="budget_period_label_balance">Saldo</string>
+    <string name="open_period_toggle_title">Sem data de término fixa</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="one">%d transação</item>
+        <item quantity="other">%d transações</item>
+    </plurals>
+    <string name="income_expense_income_label">Receitas</string>
+    <string name="income_expense_net_label">Líquido</string>
+    <string name="income_expense_expenses_label">Despesas</string>
+    <string name="open_period_toggle_subtitle">Para renda irregular: acompanhe seu saldo até o dinheiro entrar</string>
+    <string name="open_period_horizon_label">Quanto tempo deve durar?</string>
+    <string name="open_period_no_horizon">Sem limite</string>
+    <string name="open_period_clear_horizon">Remover limite</string>
+    <string name="changelog_media_expand">Ampliar imagem</string>
+    <string name="recurrent_payments_divider_title_today">Transações planejadas para hoje</string>
+    <string name="category_edit_dialog_title">Editar categoria</string>
+    <string name="category_edit_name_label">Nome da categoria</string>
+    <string name="category_edit_name_taken">Outra categoria já usa este nome</string>
+    <string name="category_edit_delete_hint">Excluir a remove do seletor. Despesas passadas mantêm esta categoria.</string>
 </resources>

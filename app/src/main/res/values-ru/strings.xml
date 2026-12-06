@@ -985,4 +985,41 @@
   <string name="island_charge_tomorrow">%1$s — %2$s к оплате завтра</string>
   <string name="island_charge_unnamed">Регулярный платёж</string>
   <string name="island_credit_owed">%1$s долг по кредиту</string>
+    <string name="open_budget_title">Открытый бюджет</string>
+    <string name="hide_upcoming_transactions">Скрыть предстоящие операции</string>
+    <string name="show_upcoming_transactions">Показать предстоящие операции</string>
+    <string-array name="history_search_examples">
+        <item>Период: 19 ноя до 30 ноя</item>
+        <item>День: Еда 12 окт</item>
+        <item>Месяцы: окт до дек</item>
+        <item>Сумма: Uber 150₽</item>
+        <item>Больше чем: Еда &gt;200</item>
+        <item>Категория: Продукты</item>
+        <item>Заметки: кофе с Аней</item>
+        <item>После даты: &gt;1.10</item>
+        <item>Только текст: \"Tacos\"</item>
+    </string-array>
+    <string name="history_filter_date_range">%1$s – %2$s</string>
+    <string name="budget_period_open">Открытый</string>
+    <string name="budget_period_label_balance">Баланс</string>
+    <string name="open_period_toggle_title">Без фиксированной даты окончания</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="one">%d операция</item>
+        <item quantity="few">%d операции</item>
+        <item quantity="many">%d операций</item>
+        <item quantity="other">%d операции</item>
+    </plurals>
+    <string name="income_expense_income_label">Доходы</string>
+    <string name="income_expense_net_label">Итог</string>
+    <string name="income_expense_expenses_label">Расходы</string>
+    <string name="open_period_toggle_subtitle">Для нерегулярного дохода: следите за балансом, пока не придут деньги</string>
+    <string name="open_period_horizon_label">Насколько должно хватить?</string>
+    <string name="open_period_no_horizon">Без лимита</string>
+    <string name="open_period_clear_horizon">Удалить лимит</string>
+    <string name="changelog_media_expand">Увеличить изображение</string>
+    <string name="recurrent_payments_divider_title_today">Запланированные операции на сегодня</string>
+    <string name="category_edit_dialog_title">Изменить категорию</string>
+    <string name="category_edit_name_label">Название категории</string>
+    <string name="category_edit_name_taken">Это название уже используется другой категорией</string>
+    <string name="category_edit_delete_hint">Удаление убирает её из выбора. Прошлые расходы сохраняют эту категорию.</string>
 </resources>

@@ -958,4 +958,32 @@
     <string name="island_charge_tomorrow">%1$s — %2$s vence mañana</string>
     <string name="island_charge_unnamed">Pago recurrente</string>
     <string name="island_credit_owed">%1$s adeudado en crédito</string>
+    <string name="open_budget_title">Presupuesto abierto</string>
+    <string-array name="history_search_examples">
+        <item>Rango: del 19 nov al 30 nov</item>
+        <item>Día: Comida 12 oct</item>
+        <item>Meses: de oct a dic</item>
+        <item>Importe: Uber $150</item>
+        <item>Más de: Comida &gt;200</item>
+        <item>Categoría: Súper</item>
+        <item>Notas: café con Ana</item>
+        <item>Después de una fecha: &gt;1/10</item>
+        <item>Solo texto: \"Tacos\"</item>
+    </string-array>
+    <string name="history_filter_date_range">%1$s – %2$s</string>
+    <string name="budget_period_open">Abierto</string>
+    <string name="budget_period_label_balance">Saldo</string>
+    <string name="open_period_toggle_title">Sin fecha de fin fija</string>
+    <string name="income_expense_income_label">Ingresos</string>
+    <string name="income_expense_net_label">Neto</string>
+    <string name="income_expense_expenses_label">Gastos</string>
+    <string name="open_period_toggle_subtitle">Para ingresos irregulares: sigue tu saldo hasta que entre dinero</string>
+    <string name="open_period_horizon_label">¿Cuánto tiempo debe durar?</string>
+    <string name="open_period_no_horizon">Sin límite</string>
+    <string name="open_period_clear_horizon">Quitar límite</string>
+    <string name="changelog_media_expand">Ampliar imagen</string>
+    <string name="category_edit_dialog_title">Editar categoría</string>
+    <string name="category_edit_name_label">Nombre de la categoría</string>
+    <string name="category_edit_name_taken">Otra categoría ya usa este nombre</string>
+    <string name="category_edit_delete_hint">Al eliminarla desaparece del selector. Los gastos anteriores conservan esta categoría.</string>
 </resources>

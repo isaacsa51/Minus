@@ -950,4 +950,38 @@
     <string name="island_charge_tomorrow">%1$s — %2$s 明天到期</string>
     <string name="island_charge_unnamed">定期付款</string>
     <string name="island_credit_owed">信用欠款 %1$s</string>
+    <string name="open_budget_title">开放预算</string>
+    <string name="hide_upcoming_transactions">隐藏即将到来的交易</string>
+    <string name="show_upcoming_transactions">显示即将到来的交易</string>
+    <string-array name="history_search_examples">
+        <item>范围: 11/19 .. 11/30</item>
+        <item>日期: 餐饮 10/12</item>
+        <item>月份: 10月 .. 12月</item>
+        <item>金额: Uber ¥150</item>
+        <item>大于: 餐饮 &gt;200</item>
+        <item>类别: 日用杂货</item>
+        <item>备注: 和安娜喝咖啡</item>
+        <item>某日期之后: &gt;10/1</item>
+        <item>仅文本: \"Tacos\"</item>
+    </string-array>
+    <string name="history_filter_date_range">%1$s – %2$s</string>
+    <string name="budget_period_open">开放</string>
+    <string name="budget_period_label_balance">余额</string>
+    <string name="open_period_toggle_title">无固定结束日期</string>
+    <plurals name="income_expense_transaction_count">
+        <item quantity="other">%d 笔交易</item>
+    </plurals>
+    <string name="income_expense_income_label">收入</string>
+    <string name="income_expense_net_label">净额</string>
+    <string name="income_expense_expenses_label">支出</string>
+    <string name="open_period_toggle_subtitle">适用于不固定收入：在收到钱之前跟踪你的余额</string>
+    <string name="open_period_horizon_label">需要维持多久？</string>
+    <string name="open_period_no_horizon">无限额</string>
+    <string name="open_period_clear_horizon">移除限额</string>
+    <string name="changelog_media_expand">放大图片</string>
+    <string name="recurrent_payments_divider_title_today">今天的计划交易</string>
+    <string name="category_edit_dialog_title">编辑类别</string>
+    <string name="category_edit_name_label">类别名称</string>
+    <string name="category_edit_name_taken">其他类别已在使用此名称</string>
+    <string name="category_edit_delete_hint">删除后它将不再出现在选择器中。过去的支出仍保留此类别。</string>
 </resources>
