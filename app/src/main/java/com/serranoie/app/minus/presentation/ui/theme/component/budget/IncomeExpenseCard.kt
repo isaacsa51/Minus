@@ -57,7 +57,18 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.layout.layout
 import kotlin.math.roundToInt
+import androidx.compose.animation.core.Animatable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.unit.em
+import com.serranoie.app.minus.domain.model.SupportedCurrency
 import java.math.BigDecimal
+import java.math.RoundingMode
 import java.time.LocalDate
 import java.time.LocalDateTime
 
@@ -215,7 +226,13 @@ private fun FlowTotalTile(
 ) {
     val context = LocalContext.current
     val (containerColor, contentColor) = flowColors(kind)
-    val formattedTotal = signedPrefix(total) + numberFormat(context, total.abs(), currency = currency)
+    val format = { value: BigDecimal -> signedPrefix(value) + numberFormat(context, value.abs(), currency = currency) }
+    val formattedTotal = format(total)
+    val symbol = remember(currency) { SupportedCurrency.findByCode(currency)?.symbol?.trim() }
+    val animation = animatedAmount(total)
+    val fitTexts = remember(animation.from, animation.to, symbol) {
+        listOf(flowAmountText(format(animation.from), symbol), flowAmountText(format(animation.to), symbol))
+    }
     val label = stringResource(kind.label)
     val count = if (compact) null else pluralStringResource(R.plurals.income_expense_transaction_count, entries.size, entries.size)
     val squash = if (compact) 1f else collapse.coerceIn(0f, 1f)
@@ -240,7 +257,8 @@ private fun FlowTotalTile(
                     ),
             ) {
                 FittedAmount(
-                    text = formattedTotal,
+                    text = flowAmountText(format(animation.shown), symbol),
+                    fitTexts = fitTexts,
                     modifier = Modifier
                         .padding(vertical = lerp(FullTile.amountPadding, CompactTile.amountPadding, squash))
                         .height(lerp(FullTile.amountHeight, CompactTile.amountHeight, squash)),
@@ -289,19 +307,22 @@ private fun FlowTileLabel(label: String, squash: Float) {
 
 @Composable
 private fun FittedAmount(
-    text: String,
+    text: AnnotatedString,
+    fitTexts: List<AnnotatedString>,
     modifier: Modifier = Modifier,
 ) {
     val measurer = rememberTextMeasurer()
     BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
         val maxW = constraints.maxWidth
         val maxH = constraints.maxHeight
-        val sizeSp = remember(text, maxW, maxH) {
+        val sizeSp = remember(fitTexts, maxW, maxH) {
             if (maxW == Constraints.Infinity || maxH == Constraints.Infinity) {
                 MIN_AMOUNT_SP
             } else {
-                fitAmount(maxW, maxH) { size ->
-                    measurer.measure(text, amountStyle(size), maxLines = 1, softWrap = false).size
+                fitTexts.minOf { fitText ->
+                    fitAmount(maxW, maxH) { size ->
+                        measurer.measure(fitText, amountStyle(size), maxLines = 1, softWrap = false).size
+                    }
                 }
             }
         }
@@ -317,6 +338,41 @@ private fun FittedAmount(
             style = style,
         )
     }
+}
+
+private class AmountAnimation(val from: BigDecimal, val to: BigDecimal, val shown: BigDecimal)
+
+@Composable
+private fun animatedAmount(target: BigDecimal): AmountAnimation {
+    var from by remember { mutableStateOf(target) }
+    var to by remember { mutableStateOf(target) }
+    val progress = remember { Animatable(1f) }
+    val spec = MaterialTheme.motionScheme.slowEffectsSpec<Float>()
+    LaunchedEffect(target) {
+        if (target.compareTo(to) == 0) return@LaunchedEffect
+        from = interpolateAmount(from, to, progress.value)
+        to = target
+        progress.snapTo(0f)
+        progress.animateTo(1f, spec)
+    }
+    return AmountAnimation(from, to, interpolateAmount(from, to, progress.value))
+}
+
+internal fun interpolateAmount(from: BigDecimal, to: BigDecimal, fraction: Float): BigDecimal {
+    if (fraction >= 1f) return to
+    val scale = maxOf(from.scale(), to.scale(), 0)
+    return from.add(to.subtract(from).multiply(BigDecimal(fraction.toDouble())))
+        .setScale(scale, RoundingMode.HALF_UP)
+}
+
+private const val CURRENCY_CODE_MIN_LENGTH = 3
+private val CURRENCY_CODE_SIZE = 0.65.em
+
+internal fun flowAmountText(text: String, symbol: String?): AnnotatedString = buildAnnotatedString {
+    append(text)
+    if (symbol == null || symbol.length < CURRENCY_CODE_MIN_LENGTH) return@buildAnnotatedString
+    val start = text.indexOf(symbol)
+    if (start >= 0) addStyle(SpanStyle(fontSize = CURRENCY_CODE_SIZE), start, start + symbol.length)
 }
 
 internal fun fitAmount(
