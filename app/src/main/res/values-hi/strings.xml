@@ -131,7 +131,7 @@
     <string name="no_ending_date">कोई समाप्ति तिथि नहीं</string>
     <string name="budget_split_logic">आप बजट को कैसे बांटना चाहते हैं?</string>
     <string name="new_budget_period">नया बजट समय-सीमा</string>
-    <string name="open_budget_title">Open Budget</string>
+    <string name="open_budget_title">ओपन बजट</string>
     <string name="budget_split_calculated_amount">हिसाब की गई रकम</string>
     <string name="budget_split_helper_format">आपके पास हर %2$s खर्च करने के लिए %1$s होंगे</string>
     <string name="budget_split_helper_static">कुल ÷ अवधि के दिन</string>
@@ -150,8 +150,8 @@
     <string name="expense_item_recurrent_subtitle_format">बार-बार होने वाला खर्च — %1$s</string>
     <string name="hide_subscriptions_outside_period">इस अवधि के बाहर प्लान किए गए ट्रांज़ैक्शन छिपाएं</string>
     <string name="show_subscriptions_outside_period">इस अवधि के बाहर प्लान किए गए ट्रांज़ैक्शन दिखाएं</string>
-    <string name="hide_upcoming_transactions">Hide upcoming transactions</string>
-    <string name="show_upcoming_transactions">Show upcoming transactions</string>
+    <string name="hide_upcoming_transactions">आने वाले ट्रांज़ैक्शन छिपाएं</string>
+    <string name="show_upcoming_transactions">आने वाले ट्रांज़ैक्शन दिखाएं</string>
     <string name="hide_past_period_expenses">पिछली अवधि के खर्च छिपाएँ</string>
     <string name="show_past_period_expenses">पिछले समय के खर्च दिखाएं</string>
     <string name="history_snackbar_delete_transaction_failed">लेन-देन हटाया नहीं जा सका</string>
@@ -161,15 +161,15 @@
     <string name="history_snackbar_restore_transaction_failed">लेन-देन को वापस नहीं लाया जा सका</string>
     <string name="history_search_placeholder">नाम, नोट, तारीख या रकम</string>
     <string-array name="history_search_examples">
-        <item>Range: 19 nov to 30 nov</item>
-        <item>Day: Food 12 oct</item>
-        <item>Months: oct to dec</item>
-        <item>Amount: Uber $150</item>
-        <item>More than: Food &gt;200</item>
-        <item>Category: Groceries</item>
-        <item>Notes: coffee with Ana</item>
-        <item>After a date: &gt;10/1</item>
-        <item>Text only: \"Tacos\"</item>
+        <item>अवधि: 19/11 .. 30/11</item>
+        <item>दिन: खाना 12/10</item>
+        <item>महीने: अक्तूबर .. दिसंबर</item>
+        <item>राशि: Uber ₹150</item>
+        <item>इससे ज़्यादा: खाना &gt;200</item>
+        <item>कैटेगरी: किराना</item>
+        <item>नोट्स: अना के साथ कॉफ़ी</item>
+        <item>तारीख के बाद: &gt;1/10</item>
+        <item>सिर्फ़ टेक्स्ट: \"Tacos\"</item>
     </string-array>
     <string name="history_search_clear">खोज साफ़ करें</string>
     <string name="history_search_no_results">\"%1$s\" से कोई खर्च मेल नहीं खाता</string>
@@ -289,18 +289,18 @@
     <string name="budget_period_weekly">हफ़्ते के हिसाब से</string>
     <string name="budget_period_biweekly">हर दो हफ़्ते में</string>
     <string name="budget_period_monthly">महीने के हिसाब से</string>
-    <string name="budget_period_open">खोलें</string>
-    <string name="budget_period_label_balance">Balance</string>
-    <string name="open_period_toggle_title">No fixed end date</string>
+    <string name="budget_period_open">ओपन</string>
+    <string name="budget_period_label_balance">बैलेंस</string>
+    <string name="open_period_toggle_title">कोई तय अंतिम तारीख नहीं</string>
     <plurals name="income_expense_transaction_count">
-        <item quantity="one">%d transaction</item>
-        <item quantity="other">%d transactions</item>
+        <item quantity="one">%d ट्रांज़ैक्शन</item>
+        <item quantity="other">%d ट्रांज़ैक्शन</item>
     </plurals>
     <string name="income_expense_income_label">आय</string>
-    <string name="income_expense_net_label">Net</string>
+    <string name="income_expense_net_label">नेट</string>
     <string name="income_expense_expenses_label">खर्च</string>
-    <string name="open_period_toggle_subtitle">For irregular income: track your balance until money comes in</string>
-    <string name="open_period_horizon_label">How long should it last?</string>
+    <string name="open_period_toggle_subtitle">अनियमित आय के लिए: पैसे आने तक अपना बैलेंस ट्रैक करें</string>
+    <string name="open_period_horizon_label">यह कितने समय तक चलना चाहिए?</string>
     <string name="open_period_no_horizon">कोई सीमा नहीं</string>
     <string name="open_period_clear_horizon">सीमा हटाएं</string>
     <string name="budget_period_label_today">आज</string>
@@ -389,7 +389,7 @@
     <string name="changelog_release_version">वर्शन %1$s</string>
     <string name="changelog_release_date">%1$s को रिलीज़ हुआ</string>
     <string name="changelog_close">बंद करें</string>
-    <string name="changelog_media_expand">Expand image</string>
+    <string name="changelog_media_expand">इमेज बड़ी करें</string>
     <string name="changelog_previous_versions">पिछला वर्शन</string>
     <string name="changelog_updated_to">इस वर्शन पर अपडेट किया गया: %1$s</string>
     <string name="changelog_see_changes">Minus अब अपडेट हो गया है।&lt;br&gt;अधिक जानकारी के लिए, &lt;a href=\"https://github.com/isaacsa51/Minus/wiki\"&gt;Wiki&lt;/a&gt; देखें।</string>
@@ -656,7 +656,7 @@
     <string name="no_transactions_subtitle">खर्च जोड़ने के लिए शुरू किया गया</string>
     <!-- Recurrent Payments Divider -->
     <string name="recurrent_payments_divider_title_upcoming">इस अवधि के बाहर प्लान किए गए ट्रांज़ैक्शन</string>
-    <string name="recurrent_payments_divider_title_today">Planned transactions for today</string>
+    <string name="recurrent_payments_divider_title_today">आज के लिए प्लान किए गए ट्रांज़ैक्शन</string>
     <string name="recurrent_payments_divider_title_current_period">इस अवधि में प्लान किए गए ट्रांज़ैक्शन</string>
     <!-- Upcoming Recurrent Item -->
     <string name="upcoming_recurrent_today">आज</string>
@@ -788,6 +788,10 @@
     <string name="settings_category_limits_subtitle_count">%2$d में से %1$d कैटेगरी की सीमा है</string>
     <string name="settings_category_limits_no_categories">आप जिन कैटेगरी का इस्तेमाल करते हैं, वे यहां दिखेंगी।</string>
     <string name="category_limit_none">कोई सीमा नहीं</string>
+    <string name="category_edit_dialog_title">कैटेगरी एडिट करें</string>
+    <string name="category_edit_name_label">कैटेगरी का नाम</string>
+    <string name="category_edit_name_taken">यह नाम पहले से किसी दूसरी कैटेगरी में है</string>
+    <string name="category_edit_delete_hint">हटाने से यह चुनने की सूची से हट जाती है। पिछले खर्चों में यह कैटेगरी बनी रहती है।</string>
     <string name="category_limit_summary_weekly">%1$s प्रति हफ़्ता</string>
     <string name="category_limit_summary_period">%1$s प्रति अवधि</string>
     <string name="settings_savings_reminder_title">बचत रिमाइंडर</string>
