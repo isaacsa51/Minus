@@ -133,7 +133,7 @@
     <string name="no_ending_date">Без даты окончания</string>
     <string name="budget_split_logic">Как распределить бюджет?</string>
     <string name="new_budget_period">Новый бюджетный период</string>
-    <string name="open_budget_title">Open Budget</string>
+    <string name="open_budget_title">Открытый бюджет</string>
     <string name="budget_split_calculated_amount">Расчётная сумма</string>
     <string name="budget_split_helper_format">Вы сможете тратить %1$s в %2$s</string>
     <string name="budget_split_helper_static">Всего ÷ число дней периода</string>
@@ -152,8 +152,8 @@
     <string name="expense_item_recurrent_subtitle_format">Регулярный расход — %1$s</string>
     <string name="hide_subscriptions_outside_period">Скрыть запланированные операции вне этого периода</string>
     <string name="show_subscriptions_outside_period">Показать запланированные операции вне этого периода</string>
-    <string name="hide_upcoming_transactions">Hide upcoming transactions</string>
-    <string name="show_upcoming_transactions">Show upcoming transactions</string>
+    <string name="hide_upcoming_transactions">Скрыть предстоящие операции</string>
+    <string name="show_upcoming_transactions">Показать предстоящие операции</string>
     <string name="hide_past_period_expenses">Скрыть расходы прошлых периодов</string>
     <string name="show_past_period_expenses">Показать расходы прошлых периодов</string>
     <string name="history_snackbar_delete_transaction_failed">Не удалось удалить операцию</string>
@@ -163,15 +163,15 @@
     <string name="history_snackbar_restore_transaction_failed">Не удалось восстановить транзакцию</string>
     <string name="history_search_placeholder">Название, заметка, дата или сумма</string>
     <string-array name="history_search_examples">
-        <item>Range: 19 nov to 30 nov</item>
-        <item>Day: Food 12 oct</item>
-        <item>Months: oct to dec</item>
-        <item>Amount: Uber $150</item>
-        <item>More than: Food &gt;200</item>
-        <item>Category: Groceries</item>
-        <item>Notes: coffee with Ana</item>
-        <item>After a date: &gt;10/1</item>
-        <item>Text only: \"Tacos\"</item>
+        <item>Период: 19 ноя до 30 ноя</item>
+        <item>День: Еда 12 окт</item>
+        <item>Месяцы: окт до дек</item>
+        <item>Сумма: Uber 150₽</item>
+        <item>Больше чем: Еда &gt;200</item>
+        <item>Категория: Продукты</item>
+        <item>Заметки: кофе с Аней</item>
+        <item>После даты: &gt;1.10</item>
+        <item>Только текст: \"Tacos\"</item>
     </string-array>
     <string name="history_search_clear">Очистить поиск</string>
     <string name="history_search_no_results">Нет расходов по запросу «%1$s»</string>
@@ -299,20 +299,20 @@
     <string name="budget_period_weekly">Неделя</string>
     <string name="budget_period_biweekly">Две недели</string>
     <string name="budget_period_monthly">Месяц</string>
-    <string name="budget_period_open">Открыть</string>
-    <string name="budget_period_label_balance">Balance</string>
-    <string name="open_period_toggle_title">No fixed end date</string>
+    <string name="budget_period_open">Открытый</string>
+    <string name="budget_period_label_balance">Баланс</string>
+    <string name="open_period_toggle_title">Без фиксированной даты окончания</string>
     <plurals name="income_expense_transaction_count">
-        <item quantity="one">%d transaction</item>
-        <item quantity="few">%d transactions</item>
-        <item quantity="many">%d transactions</item>
-        <item quantity="other">%d transactions</item>
+        <item quantity="one">%d операция</item>
+        <item quantity="few">%d операции</item>
+        <item quantity="many">%d операций</item>
+        <item quantity="other">%d операции</item>
     </plurals>
     <string name="income_expense_income_label">Доходы</string>
-    <string name="income_expense_net_label">Net</string>
+    <string name="income_expense_net_label">Итог</string>
     <string name="income_expense_expenses_label">Расходы</string>
-    <string name="open_period_toggle_subtitle">For irregular income: track your balance until money comes in</string>
-    <string name="open_period_horizon_label">How long should it last?</string>
+    <string name="open_period_toggle_subtitle">Для нерегулярного дохода: следите за балансом, пока не придут деньги</string>
+    <string name="open_period_horizon_label">Насколько должно хватить?</string>
     <string name="open_period_no_horizon">Без лимита</string>
     <string name="open_period_clear_horizon">Удалить лимит</string>
     <string name="budget_period_label_today">Сегодня</string>
@@ -407,7 +407,7 @@
     <string name="changelog_release_version">Версия %1$s</string>
     <string name="changelog_release_date">Выпущено %1$s</string>
     <string name="changelog_close">Закрыть</string>
-    <string name="changelog_media_expand">Expand image</string>
+    <string name="changelog_media_expand">Увеличить изображение</string>
     <string name="changelog_previous_versions">Предыдущая версия</string>
     <string name="changelog_updated_to">Обновлено до: %1$s</string>
     <string name="changelog_see_changes">Minus обновлен.&lt;br&gt;Для получения дополнительных сведений посетите &lt;a href=\"https://github.com/isaacsa51/Minus/wiki\"&gt;Wiki&lt;/a&gt;.</string>
@@ -674,7 +674,7 @@
     <string name="no_transactions_subtitle">Добавьте первый расход, чтобы начать</string>
     <!-- Recurrent Payments Divider -->
     <string name="recurrent_payments_divider_title_upcoming">Запланированные операции вне этого периода</string>
-    <string name="recurrent_payments_divider_title_today">Planned transactions for today</string>
+    <string name="recurrent_payments_divider_title_today">Запланированные операции на сегодня</string>
     <string name="recurrent_payments_divider_title_current_period">Запланированные операции в этом периоде</string>
     <!-- Upcoming Recurrent Item -->
     <string name="upcoming_recurrent_today">Сегодня</string>
@@ -808,6 +808,10 @@
     <string name="settings_category_limits_subtitle_count">Лимит есть у %1$d из %2$d категорий</string>
     <string name="settings_category_limits_no_categories">Здесь появятся категории, которые вы используете.</string>
     <string name="category_limit_none">Без лимита</string>
+    <string name="category_edit_dialog_title">Изменить категорию</string>
+    <string name="category_edit_name_label">Название категории</string>
+    <string name="category_edit_name_taken">Это название уже используется другой категорией</string>
+    <string name="category_edit_delete_hint">Удаление убирает её из выбора. Прошлые расходы сохраняют эту категорию.</string>
     <string name="category_limit_summary_weekly">%1$s в неделю</string>
     <string name="category_limit_summary_period">%1$s за период</string>
     <string name="settings_savings_reminder_title">Напоминание о накоплениях</string>
