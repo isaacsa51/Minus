@@ -131,7 +131,7 @@
     <string name="no_ending_date">Sin fecha de finalización</string>
     <string name="budget_split_logic">¿Cómo quieres dividir el presupuesto?</string>
     <string name="new_budget_period">Nuevo período de ahorro</string>
-    <string name="open_budget_title">Open Budget</string>
+    <string name="open_budget_title">Presupuesto abierto</string>
     <string name="budget_split_calculated_amount">Monto calculado</string>
     <string name="budget_split_helper_format">Tendrás %1$s para gastar cada %2$s</string>
     <string name="budget_split_helper_static">Total ÷ días del período</string>
@@ -161,15 +161,15 @@
     <string name="history_snackbar_restore_transaction_failed">No se pudo restaurar la transacción</string>
     <string name="history_search_placeholder">Nombre, nota, fecha o monto</string>
     <string-array name="history_search_examples">
-        <item>Range: 19 nov to 30 nov</item>
-        <item>Day: Food 12 oct</item>
-        <item>Months: oct to dec</item>
-        <item>Amount: Uber $150</item>
-        <item>More than: Food &gt;200</item>
-        <item>Category: Groceries</item>
-        <item>Notes: coffee with Ana</item>
-        <item>After a date: &gt;10/1</item>
-        <item>Text only: \"Tacos\"</item>
+        <item>Rango: del 19 nov al 30 nov</item>
+        <item>Día: Comida 12 oct</item>
+        <item>Meses: de oct a dic</item>
+        <item>Importe: Uber $150</item>
+        <item>Más de: Comida &gt;200</item>
+        <item>Categoría: Súper</item>
+        <item>Notas: café con Ana</item>
+        <item>Después de una fecha: &gt;1/10</item>
+        <item>Solo texto: \"Tacos\"</item>
     </string-array>
     <string name="history_search_clear">Borrar búsqueda</string>
     <string name="history_search_no_results">Ningún gasto coincide con \"%1$s\"</string>
@@ -289,18 +289,18 @@
     <string name="budget_period_weekly">Semanalmente</string>
     <string name="budget_period_biweekly">Quincenal</string>
     <string name="budget_period_monthly">Mensual</string>
-    <string name="budget_period_open">Abrir</string>
-    <string name="budget_period_label_balance">Balance</string>
-    <string name="open_period_toggle_title">No fixed end date</string>
+    <string name="budget_period_open">Abierto</string>
+    <string name="budget_period_label_balance">Saldo</string>
+    <string name="open_period_toggle_title">Sin fecha de fin fija</string>
     <plurals name="income_expense_transaction_count">
         <item quantity="one">%d transacción</item>
         <item quantity="other">%d transacciones</item>
     </plurals>
     <string name="income_expense_income_label">Ingresos</string>
-    <string name="income_expense_net_label">Net</string>
+    <string name="income_expense_net_label">Neto</string>
     <string name="income_expense_expenses_label">Gastos</string>
-    <string name="open_period_toggle_subtitle">For irregular income: track your balance until money comes in</string>
-    <string name="open_period_horizon_label">How long should it last?</string>
+    <string name="open_period_toggle_subtitle">Para ingresos irregulares: sigue tu saldo hasta que entre dinero</string>
+    <string name="open_period_horizon_label">¿Cuánto tiempo debe durar?</string>
     <string name="open_period_no_horizon">Sin límite</string>
     <string name="open_period_clear_horizon">Quitar límite</string>
     <string name="budget_period_label_today">Para hoy</string>
@@ -389,7 +389,7 @@
     <string name="changelog_release_version">Versión %1$s</string>
     <string name="changelog_release_date">Publicada el %1$s</string>
     <string name="changelog_close">Cerrar</string>
-    <string name="changelog_media_expand">Expand image</string>
+    <string name="changelog_media_expand">Ampliar imagen</string>
     <string name="changelog_previous_versions">Versión anterior</string>
     <string name="changelog_updated_to">Actualizado a: %1$s</string>
     <string name="changelog_see_changes">Minus se ha actualizado.&lt;br&gt;Para más detalles, visita la &lt;a href=\"https://github.com/isaacsa51/Minus/wiki\"&gt;Wiki&lt;/a&gt;.</string>
@@ -788,6 +788,10 @@
     <string name="settings_category_limits_subtitle_count">%1$d de %2$d categorías tienen límite</string>
     <string name="settings_category_limits_no_categories">Aquí aparecerán las categorías que uses.</string>
     <string name="category_limit_none">Sin límite</string>
+    <string name="category_edit_dialog_title">Editar categoría</string>
+    <string name="category_edit_name_label">Nombre de la categoría</string>
+    <string name="category_edit_name_taken">Otra categoría ya usa este nombre</string>
+    <string name="category_edit_delete_hint">Al eliminarla desaparece del selector. Los gastos anteriores conservan esta categoría.</string>
     <string name="category_limit_summary_weekly">%1$s por semana</string>
     <string name="category_limit_summary_period">%1$s por período</string>
     <string name="settings_savings_reminder_title">Recordatorio de ahorro</string>
