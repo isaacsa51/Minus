@@ -1,5 +1,7 @@
 package com.serranoie.app.minus.presentation.ui.history.sections
 
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 
@@ -55,5 +57,30 @@ class CollapsingHistoryHeaderTest {
     fun `the header only grows back with the scroll left over at the top of the list`() {
         assertThat(headerDelta(delta = 30f, preScroll = true)).isEqualTo(0f)
         assertThat(headerDelta(delta = 30f, preScroll = false)).isEqualTo(30f)
+    }
+
+    @Test
+    fun `an inverted header collapses in pre scroll and expands in post scroll`() {
+        val state = CollapsingHeaderState(inverted = true).apply { height = 300f }
+
+        val collapsed = state.connection.onPreScroll(Offset(0f, 40f), NestedScrollSource.UserInput)
+        assertThat(collapsed).isEqualTo(Offset(0f, 40f))
+        assertThat(state.offset).isEqualTo(-40f)
+
+        val ignoredPreScroll = state.connection.onPreScroll(Offset(0f, -100f), NestedScrollSource.UserInput)
+        assertThat(ignoredPreScroll).isEqualTo(Offset.Zero)
+        assertThat(state.offset).isEqualTo(-40f)
+
+        val restored = state.connection.onPostScroll(Offset.Zero, Offset(0f, -100f), NestedScrollSource.UserInput)
+        assertThat(restored).isEqualTo(Offset(0f, -40f))
+        assertThat(state.offset).isEqualTo(0f)
+    }
+
+    @Test
+    fun `an inverted header ignores positive deltas in post scroll`() {
+        val state = CollapsingHeaderState(inverted = true).apply { height = 300f }
+
+        assertThat(state.connection.onPostScroll(Offset.Zero, Offset(0f, 30f), NestedScrollSource.UserInput))
+            .isEqualTo(Offset.Zero)
     }
 }

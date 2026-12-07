@@ -29,15 +29,9 @@ internal fun headerProgress(offset: Float, range: Float): Float =
     if (range <= 0f) 0f else ((0f - offset) / range).coerceIn(0f, 1f)
 
 @Stable
-internal class CollapsingHeaderState {
+internal class CollapsingHeaderState(private val inverted: Boolean = false) {
     var height by mutableFloatStateOf(0f)
     var offset by mutableFloatStateOf(0f)
-
-    /**
-     * Chat-style history (reverseLayout): the list rests at the bottom, so the header collapses while
-     * dragging down into older items and comes back as soon as the drag heads back toward the newest.
-     */
-    var inverted = false
 
     val progress: Float get() = headerProgress(offset, height)
 
@@ -50,11 +44,14 @@ internal class CollapsingHeaderState {
 
     val connection = object : NestedScrollConnection {
         override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset =
-            if (inverted) consume(-available.y).let { Offset(0f, -it.y) }
-            else consume(headerDelta(available.y, preScroll = true))
+            if (inverted) {
+                if (available.y > 0f) consume(-available.y).let { Offset(0f, -it.y) } else Offset.Zero
+            } else consume(headerDelta(available.y, preScroll = true))
 
         override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset =
-            if (inverted) Offset.Zero else consume(headerDelta(available.y, preScroll = false))
+            if (inverted) {
+                if (available.y < 0f) consume(-available.y).let { Offset(0f, -it.y) } else Offset.Zero
+            } else consume(headerDelta(available.y, preScroll = false))
 
         override suspend fun onPostFling(consumed: Velocity, available: Velocity): Velocity {
             val target = snapHeader(offset, height)
@@ -65,7 +62,8 @@ internal class CollapsingHeaderState {
 }
 
 @Composable
-internal fun rememberCollapsingHeaderState(): CollapsingHeaderState = remember { CollapsingHeaderState() }
+internal fun rememberCollapsingHeaderState(inverted: Boolean = false): CollapsingHeaderState =
+    remember(inverted) { CollapsingHeaderState(inverted) }
 
 @Composable
 internal fun CollapsingHistoryHeader(

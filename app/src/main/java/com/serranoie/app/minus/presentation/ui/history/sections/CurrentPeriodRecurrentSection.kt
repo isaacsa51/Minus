@@ -55,7 +55,6 @@ internal fun LazyListScope.currentPeriodRecurrentSection(
     hintModifier: Modifier = Modifier,
     /** An open period without a horizon ends today, so this section only holds what is due now. */
     isOpenEnded: Boolean = false,
-    /** Chat-style layout (reverseLayout): emit the content first so the toggle stays above it. */
     reversed: Boolean = false,
 ) {
     if (upcomingRecurrentInPeriod.isEmpty()) return

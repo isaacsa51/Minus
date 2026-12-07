@@ -66,7 +66,6 @@ internal fun LazyListScope.transactionDateSections(
     firstItemHintModifier: Modifier = Modifier,
     revealKey: Any? = null,
     searchHighlight: HistorySearchHighlight? = null,
-    /** Chat-style layout: the list uses reverseLayout, so each day is emitted total → items → header. */
     reversed: Boolean = false,
 ) {
     var revealOrder = 0

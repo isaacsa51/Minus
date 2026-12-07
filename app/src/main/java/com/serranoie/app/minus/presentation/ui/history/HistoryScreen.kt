@@ -381,21 +381,29 @@ private fun HistoryListContent(
                 source: NestedScrollSource,
             ): Offset {
                 val collapseDelta = currentOnCollapseDragDelta.value
-                // reverseLayout puts the newest item at the bottom, so "can't go further down" is the list start.
+                val isInverted = currentInvertList.value
                 val canScrollTowardBottom =
-                    if (currentInvertList.value) scrollState.canScrollBackward else scrollState.canScrollForward
+                    if (isInverted) scrollState.canScrollBackward else scrollState.canScrollForward
+                val isOverscrolling = if (isInverted) available.y > 0f else available.y < 0f
+                val isDraggingOpposite = if (isInverted) available.y < 0f else available.y > 0f
+
                 if (collapseDelta != null &&
                     source == NestedScrollSource.UserInput &&
-                    available.y < 0f &&
+                    isOverscrolling &&
                     !canScrollTowardBottom
                 ) {
                     accumulatedCollapseDelta += available.y
-                    if (accumulatedCollapseDelta < -threshold.value) {
+                    val hasExceededThreshold = if (isInverted) {
+                        accumulatedCollapseDelta > threshold.value
+                    } else {
+                        accumulatedCollapseDelta < -threshold.value
+                    }
+                    if (hasExceededThreshold) {
                         collapseDelta(available.y)
                         return available
                     }
                     return available
-                } else if (available.y > 0f || canScrollTowardBottom) {
+                } else if (isDraggingOpposite || canScrollTowardBottom) {
                     accumulatedCollapseDelta = 0f
                 }
                 return Offset.Zero
@@ -404,8 +412,7 @@ private fun HistoryListContent(
     }
 
     val showSearch = uiState.transactions.isNotEmpty() && !showTutorial
-    val headerState = rememberCollapsingHeaderState()
-    headerState.inverted = invertList
+    val headerState = rememberCollapsingHeaderState(invertList)
 
     Box(modifier = modifier.fillMaxSize()) {
         Column(
@@ -665,14 +672,12 @@ private fun HistoryListContent(
                 }
 
                 if (invertList) {
-                    // reverseLayout fills from the bottom: index 0 is the bottom-most item, so the
-                    // newest content is emitted first and older content stacks above it, like a chat.
                     bottomSpacer()
-                    searchSection()
                     futureSection()
                     upcomingSection()
                     currentSection()
                     pastSection()
+                    searchSection()
                 } else {
                     searchSection()
                     upcomingSection()

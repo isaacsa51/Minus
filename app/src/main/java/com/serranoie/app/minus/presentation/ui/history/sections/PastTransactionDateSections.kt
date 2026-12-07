@@ -54,7 +54,6 @@ internal fun LazyListScope.pastTransactionDateSections(
     animatedVisibilityScope: AnimatedVisibilityScope? = null,
     creditCardCutoffDay: Int? = null,
     monthTotals: Map<LocalDate, MonthTotals> = emptyMap(),
-    /** Chat-style layout: the list uses reverseLayout, so every block is emitted bottom-up. */
     reversed: Boolean = false,
 ) {
     if (!showPastPeriod) return
@@ -68,7 +67,6 @@ internal fun LazyListScope.pastTransactionDateSections(
 
         val month = months[entryIndex]
         val totals = month?.let(monthTotals::get)
-        // The divider sits above a month's newest day; reversed, that day is emitted last for the month.
         val monthBoundary = if (reversed) months.getOrNull(entryIndex + 1) != month else months.getOrNull(entryIndex - 1) != month
         val emitMonthDivider = {
             if (monthBoundary && totals != null) {

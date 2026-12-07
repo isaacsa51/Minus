@@ -59,7 +59,6 @@ internal fun LazyListScope.futureRecurrentSection(
     creditCardCutoffDay: Int? = null,
     /** An open period without a horizon has no "this period", so these are just upcoming. */
     isOpenEnded: Boolean = false,
-    /** Chat-style layout (reverseLayout): emit the content first so the toggle stays above it. */
     reversed: Boolean = false,
 ) {
     if (futureRecurrentOutOfPeriod.isEmpty()) return
