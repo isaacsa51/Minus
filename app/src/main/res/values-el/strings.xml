@@ -131,7 +131,7 @@
     <string name="no_ending_date">Χωρίς ημερομηνία λήξης</string>
     <string name="budget_split_logic">Πώς θέλετε να χωρίσετε τον προϋπολογισμό?</string>
     <string name="new_budget_period">Νέα Περίοδος Προϋπολογισμού</string>
-    <string name="open_budget_title">Open Budget</string>
+    <string name="open_budget_title">Ανοιχτός προϋπολογισμός</string>
     <string name="budget_split_calculated_amount">Υπολογισμένο ποσό</string>
     <string name="budget_split_helper_format">Θα έχετε %1$s για να ξοδέψετε κάθε %2$s</string>
     <string name="budget_split_helper_static">Συνολικές ημέρες ÷ της περιόδου</string>
@@ -150,8 +150,8 @@
     <string name="expense_item_recurrent_subtitle_format">Επαναλαμβανόμενες δαπάνες — %1$s</string>
     <string name="hide_subscriptions_outside_period">Απόκρυψη προγραμματισμένων συναλλαγών εκτός αυτής της περιόδου</string>
     <string name="show_subscriptions_outside_period">Εμφάνιση προγραμματισμένων συναλλαγών εκτός αυτής της περιόδου</string>
-    <string name="hide_upcoming_transactions">Hide upcoming transactions</string>
-    <string name="show_upcoming_transactions">Show upcoming transactions</string>
+    <string name="hide_upcoming_transactions">Απόκρυψη επερχόμενων συναλλαγών</string>
+    <string name="show_upcoming_transactions">Εμφάνιση επερχόμενων συναλλαγών</string>
     <string name="hide_past_period_expenses">Απόκρυψη προηγούμενων εξόδων περιόδου</string>
     <string name="show_past_period_expenses">Εμφάνιση προηγούμενων εξόδων περιόδου</string>
     <string name="history_snackbar_delete_transaction_failed">Δεν ήταν δυνατή η διαγραφή της συναλλαγής</string>
@@ -161,15 +161,15 @@
     <string name="history_snackbar_restore_transaction_failed">Δεν ήταν δυνατή η επαναφορά της συναλλαγής</string>
     <string name="history_search_placeholder">Όνομα, σημείωση, ημερομηνία ή ποσό</string>
     <string-array name="history_search_examples">
-        <item>Range: 19 nov to 30 nov</item>
-        <item>Day: Food 12 oct</item>
-        <item>Months: oct to dec</item>
-        <item>Amount: Uber $150</item>
-        <item>More than: Food &gt;200</item>
-        <item>Category: Groceries</item>
-        <item>Notes: coffee with Ana</item>
-        <item>After a date: &gt;10/1</item>
-        <item>Text only: \"Tacos\"</item>
+        <item>Εύρος: 19 νοε έως 30 νοε</item>
+        <item>Ημέρα: Φαγητό 12 οκτ</item>
+        <item>Μήνες: οκτ έως δεκ</item>
+        <item>Ποσό: Uber 150€</item>
+        <item>Πάνω από: Φαγητό &gt;200</item>
+        <item>Κατηγορία: Σούπερ μάρκετ</item>
+        <item>Σημειώσεις: καφές με Άννα</item>
+        <item>Μετά από ημερομηνία: &gt;1/10</item>
+        <item>Μόνο κείμενο: \"Tacos\"</item>
     </string-array>
     <string name="history_search_clear">Εκκαθάριση αναζήτησης</string>
     <string name="history_search_no_results">Κανένα έξοδο δεν ταιριάζει με «%1$s»</string>
@@ -289,18 +289,18 @@
     <string name="budget_period_weekly">Εβδομαδιαία</string>
     <string name="budget_period_biweekly">Ανά δύο εβδομάδες</string>
     <string name="budget_period_monthly">Μηνιαία</string>
-    <string name="budget_period_open">Άνοιγμα</string>
-    <string name="budget_period_label_balance">Balance</string>
-    <string name="open_period_toggle_title">No fixed end date</string>
+    <string name="budget_period_open">Ανοιχτός</string>
+    <string name="budget_period_label_balance">Υπόλοιπο</string>
+    <string name="open_period_toggle_title">Χωρίς σταθερή ημερομηνία λήξης</string>
     <plurals name="income_expense_transaction_count">
-        <item quantity="one">%d transaction</item>
-        <item quantity="other">%d transactions</item>
+        <item quantity="one">%d συναλλαγή</item>
+        <item quantity="other">%d συναλλαγές</item>
     </plurals>
     <string name="income_expense_income_label">Έσοδα</string>
-    <string name="income_expense_net_label">Net</string>
-    <string name="income_expense_expenses_label">Δαπάνες</string>
-    <string name="open_period_toggle_subtitle">For irregular income: track your balance until money comes in</string>
-    <string name="open_period_horizon_label">How long should it last?</string>
+    <string name="income_expense_net_label">Καθαρό</string>
+    <string name="income_expense_expenses_label">Έξοδα</string>
+    <string name="open_period_toggle_subtitle">Για ακανόνιστο εισόδημα: παρακολούθησε το υπόλοιπό σου μέχρι να έρθουν χρήματα</string>
+    <string name="open_period_horizon_label">Πόσο πρέπει να κρατήσει;</string>
     <string name="open_period_no_horizon">Χωρίς όριο</string>
     <string name="open_period_clear_horizon">Αφαίρεση ορίου</string>
     <string name="budget_period_label_today">Σήμερα</string>
@@ -389,7 +389,7 @@
     <string name="changelog_release_version">Έκδοση %1$s</string>
     <string name="changelog_release_date">Κυκλοφόρησε %1$s</string>
     <string name="changelog_close">Κλείσιμο</string>
-    <string name="changelog_media_expand">Expand image</string>
+    <string name="changelog_media_expand">Μεγέθυνση εικόνας</string>
     <string name="changelog_previous_versions">Προηγούμενη έκδοση</string>
     <string name="changelog_updated_to">Ενημερώθηκε σε: %1$s</string>
     <string name="changelog_see_changes">Το Minus ενημερώθηκε.&lt;br&gt;Για περισσότερες λεπτομέρειες, επισκεφθείτε το &lt;a href=\"https://github.com/isaacsa51/Minus/wiki\"&gt;Wiki&lt;/a&gt;.</string>
@@ -656,7 +656,7 @@
     <string name="no_transactions_subtitle">Προσθέστε μια δαπάνη για να ξεκινήσετε</string>
     <!-- Recurrent Payments Divider -->
     <string name="recurrent_payments_divider_title_upcoming">Προγραμματισμένες συναλλαγές εκτός αυτής της περιόδου</string>
-    <string name="recurrent_payments_divider_title_today">Planned transactions for today</string>
+    <string name="recurrent_payments_divider_title_today">Προγραμματισμένες συναλλαγές για σήμερα</string>
     <string name="recurrent_payments_divider_title_current_period">Προγραμματισμένες συναλλαγές σε αυτήν την περίοδο</string>
     <!-- Upcoming Recurrent Item -->
     <string name="upcoming_recurrent_today">Σήμερα</string>
@@ -788,6 +788,10 @@
     <string name="settings_category_limits_subtitle_count">%1$d από %2$d κατηγορίες έχουν όριο</string>
     <string name="settings_category_limits_no_categories">Οι κατηγορίες που χρησιμοποιείτε θα εμφανιστούν εδώ.</string>
     <string name="category_limit_none">Χωρίς όριο</string>
+    <string name="category_edit_dialog_title">Επεξεργασία κατηγορίας</string>
+    <string name="category_edit_name_label">Όνομα κατηγορίας</string>
+    <string name="category_edit_name_taken">Αυτό το όνομα χρησιμοποιείται ήδη από άλλη κατηγορία</string>
+    <string name="category_edit_delete_hint">Η διαγραφή την αφαιρεί από την επιλογή. Οι προηγούμενες δαπάνες διατηρούν αυτήν την κατηγορία.</string>
     <string name="category_limit_summary_weekly">%1$s την εβδομάδα</string>
     <string name="category_limit_summary_period">%1$s ανά περίοδο</string>
     <string name="settings_savings_reminder_title">Υπενθύμιση αποταμίευσης</string>
