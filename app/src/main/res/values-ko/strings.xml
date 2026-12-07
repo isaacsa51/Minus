@@ -130,7 +130,7 @@
     <string name="no_ending_date">종료일 없음</string>
     <string name="budget_split_logic">예산을 어떻게 나누시겠습니까?</string>
     <string name="new_budget_period">새 예산 기간</string>
-    <string name="open_budget_title">Open Budget</string>
+    <string name="open_budget_title">오픈 예산</string>
     <string name="budget_split_calculated_amount">계산된 금액</string>
     <string name="budget_split_helper_format">매 %2$s마다 %1$s를 사용할 수 있습니다</string>
     <string name="budget_split_helper_static">총액 ÷ 기간 일수</string>
@@ -149,8 +149,8 @@
     <string name="expense_item_recurrent_subtitle_format">반복 지출 — %1$s</string>
     <string name="hide_subscriptions_outside_period">이번 기간 외의 예정된 거래 숨기기</string>
     <string name="show_subscriptions_outside_period">이번 기간 외의 예정된 거래 표시</string>
-    <string name="hide_upcoming_transactions">Hide upcoming transactions</string>
-    <string name="show_upcoming_transactions">Show upcoming transactions</string>
+    <string name="hide_upcoming_transactions">예정된 거래 숨기기</string>
+    <string name="show_upcoming_transactions">예정된 거래 보기</string>
     <string name="hide_past_period_expenses">지난 기간 지출 숨기기</string>
     <string name="show_past_period_expenses">지난 기간 지출 내역 표시</string>
     <string name="history_snackbar_delete_transaction_failed">거래를 삭제할 수 없습니다</string>
@@ -160,15 +160,15 @@
     <string name="history_snackbar_restore_transaction_failed">거래를 복원할 수 없습니다</string>
     <string name="history_search_placeholder">이름, 메모, 날짜 또는 금액</string>
     <string-array name="history_search_examples">
-        <item>Range: 19 nov to 30 nov</item>
-        <item>Day: Food 12 oct</item>
-        <item>Months: oct to dec</item>
-        <item>Amount: Uber $150</item>
-        <item>More than: Food &gt;200</item>
-        <item>Category: Groceries</item>
-        <item>Notes: coffee with Ana</item>
-        <item>After a date: &gt;10/1</item>
-        <item>Text only: \"Tacos\"</item>
+        <item>기간: 11/19 .. 11/30</item>
+        <item>날짜: 식비 10/12</item>
+        <item>월: 10월 .. 12월</item>
+        <item>금액: Uber ₩150</item>
+        <item>초과: 식비 &gt;200</item>
+        <item>카테고리: 장보기</item>
+        <item>메모: 아나와 커피</item>
+        <item>날짜 이후: &gt;10/1</item>
+        <item>텍스트만: \"Tacos\"</item>
     </string-array>
     <string name="history_search_clear">검색 지우기</string>
     <string name="history_search_no_results">\"%1$s\"와(과) 일치하는 지출이 없습니다</string>
@@ -284,17 +284,17 @@
     <string name="budget_period_weekly">주간</string>
     <string name="budget_period_biweekly">2주 단위</string>
     <string name="budget_period_monthly">월간</string>
-    <string name="budget_period_open">열기</string>
-    <string name="budget_period_label_balance">Balance</string>
-    <string name="open_period_toggle_title">No fixed end date</string>
+    <string name="budget_period_open">오픈</string>
+    <string name="budget_period_label_balance">잔액</string>
+    <string name="open_period_toggle_title">고정된 종료일 없음</string>
     <plurals name="income_expense_transaction_count">
-        <item quantity="other">%d transactions</item>
+        <item quantity="other">거래 %d건</item>
     </plurals>
     <string name="income_expense_income_label">수입</string>
-    <string name="income_expense_net_label">Net</string>
+    <string name="income_expense_net_label">순액</string>
     <string name="income_expense_expenses_label">지출</string>
-    <string name="open_period_toggle_subtitle">For irregular income: track your balance until money comes in</string>
-    <string name="open_period_horizon_label">How long should it last?</string>
+    <string name="open_period_toggle_subtitle">수입이 불규칙할 때: 돈이 들어올 때까지 잔액을 추적하세요</string>
+    <string name="open_period_horizon_label">얼마나 유지되어야 하나요?</string>
     <string name="open_period_no_horizon">한도 없음</string>
     <string name="open_period_clear_horizon">한도 삭제</string>
     <string name="budget_period_label_today">오늘</string>
@@ -380,7 +380,7 @@
     <string name="changelog_release_version">버전 %1$s</string>
     <string name="changelog_release_date">%1$s에 출시됨</string>
     <string name="changelog_close">닫기</string>
-    <string name="changelog_media_expand">Expand image</string>
+    <string name="changelog_media_expand">이미지 확대</string>
     <string name="changelog_previous_versions">이전 버전</string>
     <string name="changelog_updated_to">업데이트된 내용: %1$s</string>
     <string name="changelog_see_changes">Minus가 업데이트되었습니다.&lt;br&gt;자세한 내용은 &lt;a href=\"https://github.com/isaacsa51/Minus/wiki\"&gt;Wiki&lt;/a&gt;를 참조하세요.</string>
@@ -647,7 +647,7 @@
     <string name="no_transactions_subtitle">지출을 추가하여 시작하세요 시작됨</string>
     <!-- Recurrent Payments Divider -->
     <string name="recurrent_payments_divider_title_upcoming">이번 기간 외의 예정된 거래</string>
-    <string name="recurrent_payments_divider_title_today">Planned transactions for today</string>
+    <string name="recurrent_payments_divider_title_today">오늘의 예정된 거래</string>
     <string name="recurrent_payments_divider_title_current_period">이번 기간의 예정된 거래</string>
     <!-- Upcoming Recurrent Item -->
     <string name="upcoming_recurrent_today">오늘</string>
@@ -778,6 +778,10 @@
     <string name="settings_category_limits_subtitle_count">%2$d개 중 %1$d개 카테고리에 한도가 있습니다</string>
     <string name="settings_category_limits_no_categories">사용하는 카테고리가 여기에 표시됩니다.</string>
     <string name="category_limit_none">한도 없음</string>
+    <string name="category_edit_dialog_title">카테고리 편집</string>
+    <string name="category_edit_name_label">카테고리 이름</string>
+    <string name="category_edit_name_taken">다른 카테고리에서 이미 사용 중인 이름입니다</string>
+    <string name="category_edit_delete_hint">삭제하면 선택 목록에서 사라집니다. 지난 지출에는 이 카테고리가 그대로 남습니다.</string>
     <string name="category_limit_summary_weekly">주당 %1$s</string>
     <string name="category_limit_summary_period">기간당 %1$s</string>
     <string name="settings_savings_reminder_title">저축 알림</string>
