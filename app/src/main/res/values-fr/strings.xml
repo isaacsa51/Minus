@@ -131,7 +131,7 @@
     <string name="no_ending_date">Pas de date de fin</string>
     <string name="budget_split_logic">Comment voulez-vous répartir le budget ?</string>
     <string name="new_budget_period">Nouvelle période budgétaire</string>
-    <string name="open_budget_title">Open Budget</string>
+    <string name="open_budget_title">Budget ouvert</string>
     <string name="budget_split_calculated_amount">Montant calculé</string>
     <string name="budget_split_helper_format">Vous aurez %1$s à dépenser chaque %2$s</string>
     <string name="budget_split_helper_static">Total ÷ jours de la période</string>
@@ -150,8 +150,8 @@
     <string name="expense_item_recurrent_subtitle_format">Dépense récurrente — %1$s</string>
     <string name="hide_subscriptions_outside_period">Masquer les transactions prévues hors de cette période</string>
     <string name="show_subscriptions_outside_period">Afficher les transactions prévues hors de cette période</string>
-    <string name="hide_upcoming_transactions">Hide upcoming transactions</string>
-    <string name="show_upcoming_transactions">Show upcoming transactions</string>
+    <string name="hide_upcoming_transactions">Masquer les transactions à venir</string>
+    <string name="show_upcoming_transactions">Afficher les transactions à venir</string>
     <string name="hide_past_period_expenses">Masquer les dépenses de la période passée</string>
     <string name="show_past_period_expenses">Afficher les dépenses de la période passée</string>
     <string name="history_snackbar_delete_transaction_failed">Impossible de supprimer la transaction</string>
@@ -161,15 +161,15 @@
     <string name="history_snackbar_restore_transaction_failed">Impossible de restaurer la transaction</string>
     <string name="history_search_placeholder">Nom, note, date ou montant</string>
     <string-array name="history_search_examples">
-        <item>Range: 19 nov to 30 nov</item>
-        <item>Day: Food 12 oct</item>
-        <item>Months: oct to dec</item>
-        <item>Amount: Uber $150</item>
-        <item>More than: Food &gt;200</item>
-        <item>Category: Groceries</item>
-        <item>Notes: coffee with Ana</item>
-        <item>After a date: &gt;10/1</item>
-        <item>Text only: \"Tacos\"</item>
+        <item>Période : du 19 nov au 30 nov</item>
+        <item>Jour : Repas 12 oct</item>
+        <item>Mois : oct au déc</item>
+        <item>Montant : Uber 150€</item>
+        <item>Plus de : Repas &gt;200</item>
+        <item>Catégorie : Courses</item>
+        <item>Notes : café avec Ana</item>
+        <item>Après une date : &gt;1/10</item>
+        <item>Texte seul : \"Tacos\"</item>
     </string-array>
     <string name="history_search_clear">Effacer la recherche</string>
     <string name="history_search_no_results">Aucune dépense ne correspond à \"%1$s\"</string>
@@ -289,9 +289,9 @@
     <string name="budget_period_weekly">Hebdomadaire</string>
     <string name="budget_period_biweekly">Bihebdomadaire</string>
     <string name="budget_period_monthly">Mensuel</string>
-    <string name="budget_period_open">Ouvrir</string>
-    <string name="budget_period_label_balance">Balance</string>
-    <string name="open_period_toggle_title">No fixed end date</string>
+    <string name="budget_period_open">Ouvert</string>
+    <string name="budget_period_label_balance">Solde</string>
+    <string name="open_period_toggle_title">Pas de date de fin fixe</string>
     <plurals name="income_expense_transaction_count">
         <item quantity="one">%d transaction</item>
         <item quantity="other">%d transactions</item>
@@ -299,8 +299,8 @@
     <string name="income_expense_income_label">Revenus</string>
     <string name="income_expense_net_label">Net</string>
     <string name="income_expense_expenses_label">Dépenses</string>
-    <string name="open_period_toggle_subtitle">For irregular income: track your balance until money comes in</string>
-    <string name="open_period_horizon_label">How long should it last?</string>
+    <string name="open_period_toggle_subtitle">Pour les revenus irréguliers : suivez votre solde jusqu\'à la prochaine rentrée d\'argent</string>
+    <string name="open_period_horizon_label">Combien de temps doit-il durer ?</string>
     <string name="open_period_no_horizon">Aucune limite</string>
     <string name="open_period_clear_horizon">Supprimer la limite</string>
     <string name="budget_period_label_today">Budget d\'aujourd\'hui</string>
@@ -389,7 +389,7 @@
     <string name="changelog_release_version">Version %1$s</string>
     <string name="changelog_release_date">Publiée le %1$s</string>
     <string name="changelog_close">Fermer</string>
-    <string name="changelog_media_expand">Expand image</string>
+    <string name="changelog_media_expand">Agrandir l\'image</string>
     <string name="changelog_previous_versions">Versions précédentes</string>
     <string name="changelog_updated_to">Mis à jour vers : %1$s</string>
     <string name="changelog_see_changes">Minus est maintenant mis à jour.&lt;br&gt;Pour plus de détails, visitez le &lt;a href=\"https://github.com/isaacsa51/Minus/wiki\"&gt;Wiki&lt;/a&gt;.</string>
@@ -656,7 +656,7 @@
     <string name="no_transactions_subtitle">Ajoutez une dépense pour commencer</string>
     <!-- Recurrent Payments Divider -->
     <string name="recurrent_payments_divider_title_upcoming">Transactions prévues hors de cette période</string>
-    <string name="recurrent_payments_divider_title_today">Planned transactions for today</string>
+    <string name="recurrent_payments_divider_title_today">Transactions prévues pour aujourd\'hui</string>
     <string name="recurrent_payments_divider_title_current_period">Transactions prévues sur cette période</string>
     <!-- Upcoming Recurrent Item -->
     <string name="upcoming_recurrent_today">Aujourd\'hui</string>
@@ -788,6 +788,10 @@
     <string name="settings_category_limits_subtitle_count">%1$d catégories sur %2$d ont une limite</string>
     <string name="settings_category_limits_no_categories">Les catégories que vous utilisez apparaîtront ici.</string>
     <string name="category_limit_none">Aucune limite</string>
+    <string name="category_edit_dialog_title">Modifier la catégorie</string>
+    <string name="category_edit_name_label">Nom de la catégorie</string>
+    <string name="category_edit_name_taken">Une autre catégorie utilise déjà ce nom</string>
+    <string name="category_edit_delete_hint">La supprimer la retire du sélecteur. Les dépenses passées conservent cette catégorie.</string>
     <string name="category_limit_summary_weekly">%1$s par semaine</string>
     <string name="category_limit_summary_period">%1$s par période</string>
     <string name="settings_savings_reminder_title">Rappel d\'épargne</string>
