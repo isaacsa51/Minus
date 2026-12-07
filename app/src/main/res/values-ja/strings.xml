@@ -130,7 +130,7 @@
     <string name="no_ending_date">終了日なし</string>
     <string name="budget_split_logic">予算をどのように分割しますか？</string>
     <string name="new_budget_period">新しい予算期間</string>
-    <string name="open_budget_title">Open Budget</string>
+    <string name="open_budget_title">オープン予算</string>
     <string name="budget_split_calculated_amount">計算額</string>
     <string name="budget_split_helper_format">%2$sごとに%1$sを使用できるようになります</string>
     <string name="budget_split_helper_static">期間の合計：</string>
@@ -149,8 +149,8 @@
     <string name="expense_item_recurrent_subtitle_format">繰り返しの費用 — %1$s</string>
     <string name="hide_subscriptions_outside_period">この期間外の予定取引を非表示</string>
     <string name="show_subscriptions_outside_period">この期間外の予定取引を表示</string>
-    <string name="hide_upcoming_transactions">Hide upcoming transactions</string>
-    <string name="show_upcoming_transactions">Show upcoming transactions</string>
+    <string name="hide_upcoming_transactions">今後の取引を非表示</string>
+    <string name="show_upcoming_transactions">今後の取引を表示</string>
     <string name="hide_past_period_expenses">過去の経費を非表示</string>
     <string name="show_past_period_expenses">過去の経費を表示</string>
     <string name="history_snackbar_delete_transaction_failed">取引を削除できませんでした</string>
@@ -160,15 +160,15 @@
     <string name="history_snackbar_restore_transaction_failed">取引を復元できませんでした</string>
     <string name="history_search_placeholder">名前、メモ、日付、金額</string>
     <string-array name="history_search_examples">
-        <item>Range: 19 nov to 30 nov</item>
-        <item>Day: Food 12 oct</item>
-        <item>Months: oct to dec</item>
-        <item>Amount: Uber $150</item>
-        <item>More than: Food &gt;200</item>
-        <item>Category: Groceries</item>
-        <item>Notes: coffee with Ana</item>
-        <item>After a date: &gt;10/1</item>
-        <item>Text only: \"Tacos\"</item>
+        <item>期間: 11/19 .. 11/30</item>
+        <item>日付: 食費 10/12</item>
+        <item>月: 10月 .. 12月</item>
+        <item>金額: Uber ¥150</item>
+        <item>より多い: 食費 &gt;200</item>
+        <item>カテゴリ: 食料品</item>
+        <item>メモ: アナとコーヒー</item>
+        <item>日付以降: &gt;10/1</item>
+        <item>テキストのみ: \"Tacos\"</item>
     </string-array>
     <string name="history_search_clear">検索をクリア</string>
     <string name="history_search_no_results">「%1$s」に一致する支出はありません</string>
@@ -284,17 +284,17 @@
     <string name="budget_period_weekly">週単位</string>
     <string name="budget_period_biweekly">隔週</string>
     <string name="budget_period_monthly">月ごと</string>
-    <string name="budget_period_open">開く</string>
-    <string name="budget_period_label_balance">Balance</string>
-    <string name="open_period_toggle_title">No fixed end date</string>
+    <string name="budget_period_open">オープン</string>
+    <string name="budget_period_label_balance">残高</string>
+    <string name="open_period_toggle_title">終了日を固定しない</string>
     <plurals name="income_expense_transaction_count">
-        <item quantity="other">%d transactions</item>
+        <item quantity="other">%d 件の取引</item>
     </plurals>
     <string name="income_expense_income_label">収入</string>
-    <string name="income_expense_net_label">Net</string>
+    <string name="income_expense_net_label">純額</string>
     <string name="income_expense_expenses_label">支出</string>
-    <string name="open_period_toggle_subtitle">For irregular income: track your balance until money comes in</string>
-    <string name="open_period_horizon_label">How long should it last?</string>
+    <string name="open_period_toggle_subtitle">収入が不定期な場合: 次の入金まで残高を追跡します</string>
+    <string name="open_period_horizon_label">どのくらい持たせますか？</string>
     <string name="open_period_no_horizon">上限なし</string>
     <string name="open_period_clear_horizon">上限を削除</string>
     <string name="budget_period_label_today">今日</string>
@@ -380,7 +380,7 @@
     <string name="changelog_release_version">バージョン %1$s</string>
     <string name="changelog_release_date">%1$sが解放されました</string>
     <string name="changelog_close">閉じる</string>
-    <string name="changelog_media_expand">Expand image</string>
+    <string name="changelog_media_expand">画像を拡大</string>
     <string name="changelog_previous_versions">以前のバージョン</string>
     <string name="changelog_updated_to">更新先: %1$s</string>
     <string name="changelog_see_changes">Minusがアップデートされました。&lt;br&gt;詳細については、&lt;a href=\"https://github.com/isaacsa51/Minus/wiki\"&gt;Wiki&lt;/a&gt;をご覧ください。</string>
@@ -647,7 +647,7 @@
     <string name="no_transactions_subtitle">始めるには費用を追加してください</string>
     <!-- Recurrent Payments Divider -->
     <string name="recurrent_payments_divider_title_upcoming">この期間外の予定取引</string>
-    <string name="recurrent_payments_divider_title_today">Planned transactions for today</string>
+    <string name="recurrent_payments_divider_title_today">今日の予定取引</string>
     <string name="recurrent_payments_divider_title_current_period">この期間の予定取引</string>
     <!-- Upcoming Recurrent Item -->
     <string name="upcoming_recurrent_today">今日</string>
@@ -778,6 +778,10 @@
     <string name="settings_category_limits_subtitle_count">%2$d件中%1$d件のカテゴリに上限があります</string>
     <string name="settings_category_limits_no_categories">使ったカテゴリがここに表示されます。</string>
     <string name="category_limit_none">上限なし</string>
+    <string name="category_edit_dialog_title">カテゴリを編集</string>
+    <string name="category_edit_name_label">カテゴリ名</string>
+    <string name="category_edit_name_taken">この名前は別のカテゴリで使われています</string>
+    <string name="category_edit_delete_hint">削除すると選択肢から消えます。過去の支出はこのカテゴリのままです。</string>
     <string name="category_limit_summary_weekly">週%1$s</string>
     <string name="category_limit_summary_period">期間ごとに%1$s</string>
     <string name="settings_savings_reminder_title">貯蓄リマインダー</string>
