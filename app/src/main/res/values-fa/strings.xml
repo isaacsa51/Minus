@@ -131,7 +131,7 @@
     <string name="no_ending_date">بدون تاریخ پایان</string>
     <string name="budget_split_logic">چگونه می‌خواهید بودجه را تقسیم کنید؟</string>
     <string name="new_budget_period">دوره بودجه جدید</string>
-    <string name="open_budget_title">Open Budget</string>
+    <string name="open_budget_title">بودجه باز</string>
     <string name="budget_split_calculated_amount">مبلغ محاسبه‌شده</string>
     <string name="budget_split_helper_format">شما مبلغ %1$s برای خرج کردن در هر %2$s خواهید داشت</string>
     <string name="budget_split_helper_static">کل ÷ روزهای دوره</string>
@@ -150,8 +150,8 @@
     <string name="expense_item_recurrent_subtitle_format">هزینه دوره‌ای — %1$s</string>
     <string name="hide_subscriptions_outside_period">مخفی کردن تراکنش‌های برنامه‌ریزی‌شده خارج از این دوره</string>
     <string name="show_subscriptions_outside_period">نمایش تراکنش‌های برنامه‌ریزی‌شده خارج از این دوره</string>
-    <string name="hide_upcoming_transactions">Hide upcoming transactions</string>
-    <string name="show_upcoming_transactions">Show upcoming transactions</string>
+    <string name="hide_upcoming_transactions">پنهان کردن تراکنش‌های آینده</string>
+    <string name="show_upcoming_transactions">نمایش تراکنش‌های آینده</string>
     <string name="hide_past_period_expenses">مخفی کردن هزینه‌های دوره‌های قبل</string>
     <string name="show_past_period_expenses">نمایش هزینه‌های دوره گذشته</string>
     <string name="history_snackbar_delete_transaction_failed">حذف تراکنش با خطا مواجه شد</string>
@@ -161,15 +161,15 @@
     <string name="history_snackbar_restore_transaction_failed">تراکنش بازگردانی نشد</string>
     <string name="history_search_placeholder">نام، یادداشت، تاریخ یا مبلغ</string>
     <string-array name="history_search_examples">
-        <item>Range: 19 nov to 30 nov</item>
-        <item>Day: Food 12 oct</item>
-        <item>Months: oct to dec</item>
-        <item>Amount: Uber $150</item>
-        <item>More than: Food &gt;200</item>
-        <item>Category: Groceries</item>
-        <item>Notes: coffee with Ana</item>
-        <item>After a date: &gt;10/1</item>
-        <item>Text only: \"Tacos\"</item>
+        <item>بازه: 19 آبان تا 30 آبان</item>
+        <item>روز: غذا 12 مهر</item>
+        <item>ماه‌ها: مهر تا دی</item>
+        <item>مبلغ: Uber 150﷼</item>
+        <item>بیشتر از: غذا &gt;200</item>
+        <item>دسته‌بندی: خواربار</item>
+        <item>یادداشت: قهوه با آنا</item>
+        <item>بعد از تاریخ: &gt;7/10</item>
+        <item>فقط متن: \"Tacos\"</item>
     </string-array>
     <string name="history_search_clear">پاک کردن جستجو</string>
     <string name="history_search_no_results">هیچ هزینه‌ای با «%1$s» مطابقت ندارد</string>
@@ -291,18 +291,18 @@
     <string name="budget_period_weekly">هفتگی</string>
     <string name="budget_period_biweekly">دوهفته‌ای</string>
     <string name="budget_period_monthly">ماهانه</string>
-    <string name="budget_period_open">باز کردن</string>
-    <string name="budget_period_label_balance">Balance</string>
-    <string name="open_period_toggle_title">No fixed end date</string>
+    <string name="budget_period_open">باز</string>
+    <string name="budget_period_label_balance">موجودی</string>
+    <string name="open_period_toggle_title">بدون تاریخ پایان ثابت</string>
     <plurals name="income_expense_transaction_count">
-        <item quantity="one">%d transaction</item>
-        <item quantity="other">%d transactions</item>
+        <item quantity="one">%d تراکنش</item>
+        <item quantity="other">%d تراکنش</item>
     </plurals>
-    <string name="income_expense_income_label">درآمدها</string>
-    <string name="income_expense_net_label">Net</string>
+    <string name="income_expense_income_label">درآمد</string>
+    <string name="income_expense_net_label">خالص</string>
     <string name="income_expense_expenses_label">هزینه‌ها</string>
-    <string name="open_period_toggle_subtitle">For irregular income: track your balance until money comes in</string>
-    <string name="open_period_horizon_label">How long should it last?</string>
+    <string name="open_period_toggle_subtitle">برای درآمد نامنظم: موجودی‌ات را تا رسیدن پول دنبال کن</string>
+    <string name="open_period_horizon_label">چه مدت باید دوام بیاورد؟</string>
     <string name="open_period_no_horizon">بدون سقف</string>
     <string name="open_period_clear_horizon">حذف سقف</string>
     <string name="budget_period_label_today">امروز</string>
@@ -391,7 +391,7 @@
     <string name="changelog_release_version">نسخه %1$s</string>
     <string name="changelog_release_date">منتشر شده در %1$s</string>
     <string name="changelog_close">بستن</string>
-    <string name="changelog_media_expand">Expand image</string>
+    <string name="changelog_media_expand">بزرگ‌نمایی تصویر</string>
     <string name="changelog_previous_versions">نسخه قبلی</string>
     <string name="changelog_updated_to">به‌روزرسانی شده به: %1$s</string>
     <string name="changelog_see_changes">Minus اکنون به‌روزرسانی شده است.&lt;br&gt;برای جزئیات بیشتر، به &lt;a href=https://github.com/isaacsa51/Minus/wiki&gt;ویکی&lt;/a&gt; مراجعه کنید.</string>
@@ -658,7 +658,7 @@
     <string name="no_transactions_subtitle">برای شروع یک هزینه اضافه کنید</string>
     <!-- Recurrent Payments Divider -->
     <string name="recurrent_payments_divider_title_upcoming">تراکنش‌های برنامه‌ریزی‌شده خارج از این دوره</string>
-    <string name="recurrent_payments_divider_title_today">Planned transactions for today</string>
+    <string name="recurrent_payments_divider_title_today">تراکنش‌های برنامه‌ریزی‌شده برای امروز</string>
     <string name="recurrent_payments_divider_title_current_period">تراکنش‌های برنامه‌ریزی‌شده در این دوره</string>
     <!-- Upcoming Recurrent Item -->
     <string name="upcoming_recurrent_today">امروز</string>
@@ -790,6 +790,10 @@
     <string name="settings_category_limits_subtitle_count">%1$d از %2$d دسته‌بندی سقف دارند</string>
     <string name="settings_category_limits_no_categories">دسته‌بندی‌هایی که استفاده می‌کنید اینجا نشان داده می‌شوند.</string>
     <string name="category_limit_none">بدون سقف</string>
+    <string name="category_edit_dialog_title">ویرایش دسته‌بندی</string>
+    <string name="category_edit_name_label">نام دسته‌بندی</string>
+    <string name="category_edit_name_taken">دسته‌بندی دیگری از این نام استفاده می‌کند</string>
+    <string name="category_edit_delete_hint">حذف، آن را از فهرست انتخاب برمی‌دارد. هزینه‌های گذشته این دسته‌بندی را نگه می‌دارند.</string>
     <string name="category_limit_summary_weekly">%1$s در هفته</string>
     <string name="category_limit_summary_period">%1$s در هر دوره</string>
     <string name="settings_savings_reminder_title">یادآور پس‌انداز</string>
