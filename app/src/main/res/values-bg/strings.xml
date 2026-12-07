@@ -131,7 +131,7 @@
     <string name="no_ending_date">Без крайна дата</string>
     <string name="budget_split_logic">Как искате да разделите бюджета?</string>
     <string name="new_budget_period">Нов бюджетен период</string>
-    <string name="open_budget_title">Open Budget</string>
+    <string name="open_budget_title">Отворен бюджет</string>
     <string name="budget_split_calculated_amount">Изчислена сума</string>
     <string name="budget_split_helper_format">Ще имате %1$s за харчене всеки %2$s</string>
     <string name="budget_split_helper_static">Общо ÷ дни от периода</string>
@@ -150,8 +150,8 @@
     <string name="expense_item_recurrent_subtitle_format">Повтарящ се разход — %1$s</string>
     <string name="hide_subscriptions_outside_period">Скриване на планираните транзакции извън този период</string>
     <string name="show_subscriptions_outside_period">Показване на планираните транзакции извън този период</string>
-    <string name="hide_upcoming_transactions">Hide upcoming transactions</string>
-    <string name="show_upcoming_transactions">Show upcoming transactions</string>
+    <string name="hide_upcoming_transactions">Скрий предстоящите транзакции</string>
+    <string name="show_upcoming_transactions">Покажи предстоящите транзакции</string>
     <string name="hide_past_period_expenses">Скриване на разходите от минали периоди</string>
     <string name="show_past_period_expenses">Показване на разходите от минали периоди</string>
     <string name="history_snackbar_delete_transaction_failed">Транзакцията не можа да бъде изтрита</string>
@@ -161,15 +161,15 @@
     <string name="history_snackbar_restore_transaction_failed">Транзакцията не можа да бъде възстановена</string>
     <string name="history_search_placeholder">Име, бележка, дата или сума</string>
     <string-array name="history_search_examples">
-        <item>Range: 19 nov to 30 nov</item>
-        <item>Day: Food 12 oct</item>
-        <item>Months: oct to dec</item>
-        <item>Amount: Uber $150</item>
-        <item>More than: Food &gt;200</item>
-        <item>Category: Groceries</item>
-        <item>Notes: coffee with Ana</item>
-        <item>After a date: &gt;10/1</item>
-        <item>Text only: \"Tacos\"</item>
+        <item>Период: от 19 ное до 30 ное</item>
+        <item>Ден: Храна 12 окт</item>
+        <item>Месеци: окт до дек</item>
+        <item>Сума: Uber 150€</item>
+        <item>Повече от: Храна &gt;200</item>
+        <item>Категория: Хранителни стоки</item>
+        <item>Бележки: кафе с Ана</item>
+        <item>След дата: &gt;1.10</item>
+        <item>Само текст: \"Tacos\"</item>
     </string-array>
     <string name="history_search_clear">Изчистване на търсенето</string>
     <string name="history_search_no_results">Няма разходи, отговарящи на „%1$s“</string>
@@ -289,18 +289,18 @@
     <string name="budget_period_weekly">Седмично</string>
     <string name="budget_period_biweekly">Двуседмично</string>
     <string name="budget_period_monthly">Месечно</string>
-    <string name="budget_period_open">Отваряне</string>
-    <string name="budget_period_label_balance">Balance</string>
-    <string name="open_period_toggle_title">No fixed end date</string>
+    <string name="budget_period_open">Отворен</string>
+    <string name="budget_period_label_balance">Салдо</string>
+    <string name="open_period_toggle_title">Без фиксирана крайна дата</string>
     <plurals name="income_expense_transaction_count">
-        <item quantity="one">%d transaction</item>
-        <item quantity="other">%d transactions</item>
+        <item quantity="one">%d транзакция</item>
+        <item quantity="other">%d транзакции</item>
     </plurals>
     <string name="income_expense_income_label">Приходи</string>
-    <string name="income_expense_net_label">Net</string>
+    <string name="income_expense_net_label">Нето</string>
     <string name="income_expense_expenses_label">Разходи</string>
-    <string name="open_period_toggle_subtitle">For irregular income: track your balance until money comes in</string>
-    <string name="open_period_horizon_label">How long should it last?</string>
+    <string name="open_period_toggle_subtitle">За нередовни доходи: следи салдото си, докато не дойдат пари</string>
+    <string name="open_period_horizon_label">Колко време трябва да стигне?</string>
     <string name="open_period_no_horizon">Без лимит</string>
     <string name="open_period_clear_horizon">Премахни лимита</string>
     <string name="budget_period_label_today">Днес</string>
@@ -389,7 +389,7 @@
     <string name="changelog_release_version">Версия %1$s</string>
     <string name="changelog_release_date">Публикувана %1$s</string>
     <string name="changelog_close">Затвори</string>
-    <string name="changelog_media_expand">Expand image</string>
+    <string name="changelog_media_expand">Увеличи изображението</string>
     <string name="changelog_previous_versions">Предишна версия</string>
     <string name="changelog_updated_to">Актуализирано до: %1$s</string>
     <string name="changelog_see_changes">Minus вече е обновен.&lt;br&gt;За повече подробности, посетете &lt;a href=\"https://github.com/isaacsa51/Minus/wiki\"&gt;Wiki&lt;/a&gt;.</string>
@@ -656,7 +656,7 @@
     <string name="no_transactions_subtitle">Добавете разход, за да започнете</string>
     <!-- Recurrent Payments Divider -->
     <string name="recurrent_payments_divider_title_upcoming">Планирани транзакции извън този период</string>
-    <string name="recurrent_payments_divider_title_today">Planned transactions for today</string>
+    <string name="recurrent_payments_divider_title_today">Планирани транзакции за днес</string>
     <string name="recurrent_payments_divider_title_current_period">Планирани транзакции за този период</string>
     <!-- Upcoming Recurrent Item -->
     <string name="upcoming_recurrent_today">Днес</string>
@@ -788,6 +788,10 @@
     <string name="settings_category_limits_subtitle_count">%1$d от %2$d категории имат лимит</string>
     <string name="settings_category_limits_no_categories">Категориите, които използвате, ще се появят тук.</string>
     <string name="category_limit_none">Без лимит</string>
+    <string name="category_edit_dialog_title">Редактирай категорията</string>
+    <string name="category_edit_name_label">Име на категорията</string>
+    <string name="category_edit_name_taken">Друга категория вече използва това име</string>
+    <string name="category_edit_delete_hint">Изтриването я премахва от избора. Минали разходи запазват тази категория.</string>
     <string name="category_limit_summary_weekly">%1$s на седмица</string>
     <string name="category_limit_summary_period">%1$s за период</string>
     <string name="settings_savings_reminder_title">Напомняне за спестяване</string>
