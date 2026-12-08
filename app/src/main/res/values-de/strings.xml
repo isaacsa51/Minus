@@ -433,12 +433,12 @@
     <string name="settings_material_you_subtitle">Hintergrundfarben für ein dynamisches App-Theme verwenden</string>
     <string name="settings_amoled_title">AMOLED-Design</string>
     <string name="settings_amoled_subtitle">Reines Schwarz für Hintergründe und Flächen im dunklen Modus verwenden</string>
-    <string name="settings_calculator_numpad_title">Calculator-style numpad</string>
-    <string name="settings_calculator_numpad_subtitle">Lay out the numpad like Google Calculator with operators always visible. Only the layout changes, saving works the same</string>
-    <string name="settings_budget_sign_toggle_title">Show − / + buttons</string>
-    <string name="settings_budget_sign_toggle_subtitle">Pick whether an entry subtracts from or adds to your budget, next to the categories</string>
-    <string name="numpad_budget_subtract">Subtract from budget</string>
-    <string name="numpad_budget_add">Add to budget</string>
+    <string name="settings_calculator_numpad_title">Ziffernblock im Taschenrechner-Stil</string>
+    <string name="settings_calculator_numpad_subtitle">Ordnet den Ziffernblock wie im Google Rechner an, mit stets sichtbaren Operatoren. Nur das Layout ändert sich, das Speichern funktioniert gleich</string>
+    <string name="settings_budget_sign_toggle_title">− / + Tasten anzeigen</string>
+    <string name="settings_budget_sign_toggle_subtitle">Wähle neben den Kategorien, ob ein Eintrag vom Budget abgezogen oder hinzugefügt wird</string>
+    <string name="numpad_budget_subtract">Vom Budget abziehen</string>
+    <string name="numpad_budget_add">Zum Budget hinzufügen</string>
     <string name="settings_censor_mode_title">Privatsphäre-Modus</string>
     <string name="settings_censor_mode_subtitle">Alle Finanzwerte in der App verbergen und unscharf machen</string>
     <string name="settings_feature_credit_toggle_title">Kreditkarte als Zahlungsmittel nutzen</string>
@@ -524,6 +524,7 @@
     <string name="settings_what_is_this_for">Wozu ist das gut?</string>
     <string name="settings_version_title">Version</string>
     <string name="settings_version_metadata_copied">App- und Gerätedaten in die Zwischenablage kopiert</string>
+    <string name="settings_demo_data_loaded">Demodaten geladen</string>
     <!-- Bug Report -->
     <string name="bug_report_title">Feedback &amp; Support</string>
     <string name="bug_report_type_label">Report type</string>
