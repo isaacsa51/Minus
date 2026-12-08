@@ -433,6 +433,12 @@
     <string name="settings_material_you_subtitle">Hintergrundfarben für ein dynamisches App-Theme verwenden</string>
     <string name="settings_amoled_title">AMOLED-Design</string>
     <string name="settings_amoled_subtitle">Reines Schwarz für Hintergründe und Flächen im dunklen Modus verwenden</string>
+    <string name="settings_calculator_numpad_title">Calculator-style numpad</string>
+    <string name="settings_calculator_numpad_subtitle">Lay out the numpad like Google Calculator with operators always visible. Only the layout changes, saving works the same</string>
+    <string name="settings_budget_sign_toggle_title">Show − / + buttons</string>
+    <string name="settings_budget_sign_toggle_subtitle">Pick whether an entry subtracts from or adds to your budget, next to the categories</string>
+    <string name="numpad_budget_subtract">Subtract from budget</string>
+    <string name="numpad_budget_add">Add to budget</string>
     <string name="settings_censor_mode_title">Privatsphäre-Modus</string>
     <string name="settings_censor_mode_subtitle">Alle Finanzwerte in der App verbergen und unscharf machen</string>
     <string name="settings_feature_credit_toggle_title">Kreditkarte als Zahlungsmittel nutzen</string>
