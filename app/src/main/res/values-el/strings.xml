@@ -433,12 +433,12 @@
     <string name="settings_material_you_subtitle">Χρήση χρωμάτων ταπετσαρίας για την εφαρμογή ενός δυναμικού θέματος εφαρμογής</string>
     <string name="settings_amoled_title">Θέμα AMOLED</string>
     <string name="settings_amoled_subtitle">Χρήση καθαρού μαύρου για φόντο και επιφάνειες στη σκοτεινή λειτουργία</string>
-    <string name="settings_calculator_numpad_title">Calculator-style numpad</string>
-    <string name="settings_calculator_numpad_subtitle">Lay out the numpad like Google Calculator with operators always visible. Only the layout changes, saving works the same</string>
-    <string name="settings_budget_sign_toggle_title">Show − / + buttons</string>
-    <string name="settings_budget_sign_toggle_subtitle">Pick whether an entry subtracts from or adds to your budget, next to the categories</string>
-    <string name="numpad_budget_subtract">Subtract from budget</string>
-    <string name="numpad_budget_add">Add to budget</string>
+    <string name="settings_calculator_numpad_title">Αριθμητικό πληκτρολόγιο τύπου αριθμομηχανής</string>
+    <string name="settings_calculator_numpad_subtitle">Διατάσσει το αριθμητικό πληκτρολόγιο όπως η Αριθμομηχανή Google, με τους τελεστές πάντα ορατούς. Αλλάζει μόνο η διάταξη, η αποθήκευση λειτουργεί το ίδιο</string>
+    <string name="settings_budget_sign_toggle_title">Εμφάνιση κουμπιών − / +</string>
+    <string name="settings_budget_sign_toggle_subtitle">Επίλεξε δίπλα στις κατηγορίες αν μια καταχώριση αφαιρείται από τον προϋπολογισμό ή προστίθεται σε αυτόν</string>
+    <string name="numpad_budget_subtract">Αφαίρεση από τον προϋπολογισμό</string>
+    <string name="numpad_budget_add">Προσθήκη στον προϋπολογισμό</string>
     <string name="settings_censor_mode_title">Λειτουργία απορρήτου</string>
     <string name="settings_censor_mode_subtitle">Απόκρυψη και θόλωση όλων των οικονομικών αξιών σε όλη την εφαρμογή</string>
     <string name="settings_feature_credit_toggle_title">Χρήση πιστωτικής κάρτας ως πληρωμή</string>
@@ -524,6 +524,7 @@
     <string name="settings_what_is_this_for">Σε τι χρησιμεύει αυτό;</string>
     <string name="settings_version_title">Έκδοση</string>
     <string name="settings_version_metadata_copied">Η εφαρμογή και τα μεταδεδομένα της συσκευής αντιγράφηκαν στο πρόχειρο</string>
+    <string name="settings_demo_data_loaded">Τα δεδομένα επίδειξης φορτώθηκαν</string>
     <!-- Bug Report -->
     <string name="bug_report_title">Ανατροφοδότηση &amp; Υποστήριξη</string>
     <string name="bug_report_type_label">Τύπος αναφοράς</string>
