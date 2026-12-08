@@ -424,12 +424,12 @@
     <string name="settings_material_you_subtitle">壁紙の色を使用して動的なアプリのテーマを適用する</string>
     <string name="settings_amoled_title">AMOLEDテーマ</string>
     <string name="settings_amoled_subtitle">ダークモードで背景と表面を純粋な黒にする</string>
-    <string name="settings_calculator_numpad_title">Calculator-style numpad</string>
-    <string name="settings_calculator_numpad_subtitle">Lay out the numpad like Google Calculator with operators always visible. Only the layout changes, saving works the same</string>
-    <string name="settings_budget_sign_toggle_title">Show − / + buttons</string>
-    <string name="settings_budget_sign_toggle_subtitle">Pick whether an entry subtracts from or adds to your budget, next to the categories</string>
-    <string name="numpad_budget_subtract">Subtract from budget</string>
-    <string name="numpad_budget_add">Add to budget</string>
+    <string name="settings_calculator_numpad_title">電卓スタイルのテンキー</string>
+    <string name="settings_calculator_numpad_subtitle">Google 電卓のようにテンキーを配置し、演算子を常に表示します。変わるのは配置だけで、保存の動作は同じです</string>
+    <string name="settings_budget_sign_toggle_title">− / + ボタンを表示</string>
+    <string name="settings_budget_sign_toggle_subtitle">カテゴリの横で、入力を予算から差し引くか予算に加えるかを選べます</string>
+    <string name="numpad_budget_subtract">予算から差し引く</string>
+    <string name="numpad_budget_add">予算に加える</string>
     <string name="settings_censor_mode_title">プライバシーモード</string>
     <string name="settings_censor_mode_subtitle">アプリ内のすべての財務値を非表示にしたりぼかしたり</string>
     <string name="settings_feature_credit_toggle_title">クレジットカードを支払いとして使用</string>
@@ -515,6 +515,7 @@
     <string name="settings_what_is_this_for">これは何のためのものですか？</string>
     <string name="settings_version_title">バージョン</string>
     <string name="settings_version_metadata_copied">アプリとデバイスのメタデータをクリップボードにコピーしました</string>
+    <string name="settings_demo_data_loaded">デモデータを読み込みました</string>
     <!-- Bug Report -->
     <string name="bug_report_title">フィードバック &amp; サポート</string>
     <string name="bug_report_type_label">レポートの種類</string>
