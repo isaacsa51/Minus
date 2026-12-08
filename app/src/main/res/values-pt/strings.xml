@@ -433,6 +433,12 @@
     <string name="settings_material_you_subtitle">Usar cores de papel de parede para aplicar um tema dinâmico</string>
     <string name="settings_amoled_title">Tema AMOLED</string>
     <string name="settings_amoled_subtitle">Usar fundos e superfícies em preto puro no modo escuro</string>
+    <string name="settings_calculator_numpad_title">Calculator-style numpad</string>
+    <string name="settings_calculator_numpad_subtitle">Lay out the numpad like Google Calculator with operators always visible. Only the layout changes, saving works the same</string>
+    <string name="settings_budget_sign_toggle_title">Show − / + buttons</string>
+    <string name="settings_budget_sign_toggle_subtitle">Pick whether an entry subtracts from or adds to your budget, next to the categories</string>
+    <string name="numpad_budget_subtract">Subtract from budget</string>
+    <string name="numpad_budget_add">Add to budget</string>
     <string name="settings_censor_mode_title">Modo de privacidade</string>
     <string name="settings_censor_mode_subtitle">Ocultar e desfocar todos os valores financeiros no app</string>
     <string name="settings_feature_credit_toggle_title">Usar Cartão de Crédito como pagamento</string>
