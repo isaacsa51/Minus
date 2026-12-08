@@ -435,12 +435,12 @@
     <string name="settings_material_you_subtitle">استفاده از رنگ‌های تصویر زمینه برای اعمال پوسته پویای برنامه</string>
     <string name="settings_amoled_title">پوسته AMOLED</string>
     <string name="settings_amoled_subtitle">استفاده از پس‌زمینه و سطوح مشکی خالص در حالت تاریک</string>
-    <string name="settings_calculator_numpad_title">Calculator-style numpad</string>
-    <string name="settings_calculator_numpad_subtitle">Lay out the numpad like Google Calculator with operators always visible. Only the layout changes, saving works the same</string>
-    <string name="settings_budget_sign_toggle_title">Show − / + buttons</string>
-    <string name="settings_budget_sign_toggle_subtitle">Pick whether an entry subtracts from or adds to your budget, next to the categories</string>
-    <string name="numpad_budget_subtract">Subtract from budget</string>
-    <string name="numpad_budget_add">Add to budget</string>
+    <string name="settings_calculator_numpad_title">صفحه‌کلید به سبک ماشین‌حساب</string>
+    <string name="settings_calculator_numpad_subtitle">صفحه‌کلید عددی را مانند ماشین‌حساب گوگل با عملگرهای همیشه نمایان می‌چیند. فقط چیدمان تغییر می‌کند و ذخیره کردن مثل قبل است</string>
+    <string name="settings_budget_sign_toggle_title">نمایش دکمه‌های − / +</string>
+    <string name="settings_budget_sign_toggle_subtitle">کنار دسته‌ها انتخاب کنید که یک ورودی از بودجه کم شود یا به آن اضافه شود</string>
+    <string name="numpad_budget_subtract">کم کردن از بودجه</string>
+    <string name="numpad_budget_add">افزودن به بودجه</string>
     <string name="settings_censor_mode_title">حالت حریم خصوصی</string>
     <string name="settings_censor_mode_subtitle">مخفی و تار کردن تمام مبالغ مالی در سراسر برنامه</string>
     <string name="settings_feature_credit_toggle_title">استفاده از کارت اعتباری برای پرداخت</string>
@@ -526,6 +526,7 @@
     <string name="settings_what_is_this_for">این برای چیست؟</string>
     <string name="settings_version_title">نسخه</string>
     <string name="settings_version_metadata_copied">اطلاعات برنامه و دستگاه در کلیپ‌بورد کپی شد</string>
+    <string name="settings_demo_data_loaded">داده‌های نمایشی بارگذاری شد</string>
     <!-- Bug Report -->
     <string name="bug_report_title">بازخورد و پشتیبانی</string>
     <string name="bug_report_type_label">نوع گزارش</string>
