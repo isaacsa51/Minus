@@ -433,12 +433,12 @@
     <string name="settings_material_you_subtitle">Utiliser les couleurs du fond d\'écran pour appliquer un thème dynamique</string>
     <string name="settings_amoled_title">Thème AMOLED</string>
     <string name="settings_amoled_subtitle">Utiliser des fonds et surfaces noir pur en mode sombre</string>
-    <string name="settings_calculator_numpad_title">Calculator-style numpad</string>
-    <string name="settings_calculator_numpad_subtitle">Lay out the numpad like Google Calculator with operators always visible. Only the layout changes, saving works the same</string>
-    <string name="settings_budget_sign_toggle_title">Show − / + buttons</string>
-    <string name="settings_budget_sign_toggle_subtitle">Pick whether an entry subtracts from or adds to your budget, next to the categories</string>
-    <string name="numpad_budget_subtract">Subtract from budget</string>
-    <string name="numpad_budget_add">Add to budget</string>
+    <string name="settings_calculator_numpad_title">Pavé numérique façon calculatrice</string>
+    <string name="settings_calculator_numpad_subtitle">Dispose le pavé numérique comme Google Calculatrice, avec les opérateurs toujours visibles. Seule la disposition change, l\'enregistrement reste identique</string>
+    <string name="settings_budget_sign_toggle_title">Afficher les boutons − / +</string>
+    <string name="settings_budget_sign_toggle_subtitle">Choisis, à côté des catégories, si une saisie est déduite de ton budget ou y est ajoutée</string>
+    <string name="numpad_budget_subtract">Déduire du budget</string>
+    <string name="numpad_budget_add">Ajouter au budget</string>
     <string name="settings_censor_mode_title">Mode privé</string>
     <string name="settings_censor_mode_subtitle">Cacher et flouter toutes les valeurs financières dans l\'application</string>
     <string name="settings_feature_credit_toggle_title">Utiliser la carte de crédit comme paiement</string>
@@ -524,6 +524,7 @@
     <string name="settings_what_is_this_for">À quoi cela sert-il ?</string>
     <string name="settings_version_title">Version</string>
     <string name="settings_version_metadata_copied">Métadonnées de l’app et de l’appareil copiées dans le presse-papiers</string>
+    <string name="settings_demo_data_loaded">Données de démo chargées</string>
     <!-- Bug Report -->
     <string name="bug_report_title">Commentaires et assistance</string>
     <string name="bug_report_type_label">Type de rapport</string>
