@@ -524,6 +524,7 @@
     <string name="settings_what_is_this_for">What is this for?</string>
     <string name="settings_version_title">Version</string>
     <string name="settings_version_metadata_copied">App and device metadata copied to clipboard</string>
+    <string name="settings_demo_data_loaded">Demo data loaded</string>
     <!-- Bug Report -->
     <string name="bug_report_title">Feedback &amp; Support</string>
     <string name="bug_report_type_label">Report type</string>
