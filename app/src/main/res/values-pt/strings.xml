@@ -433,12 +433,12 @@
     <string name="settings_material_you_subtitle">Usar cores de papel de parede para aplicar um tema dinâmico</string>
     <string name="settings_amoled_title">Tema AMOLED</string>
     <string name="settings_amoled_subtitle">Usar fundos e superfícies em preto puro no modo escuro</string>
-    <string name="settings_calculator_numpad_title">Calculator-style numpad</string>
-    <string name="settings_calculator_numpad_subtitle">Lay out the numpad like Google Calculator with operators always visible. Only the layout changes, saving works the same</string>
-    <string name="settings_budget_sign_toggle_title">Show − / + buttons</string>
-    <string name="settings_budget_sign_toggle_subtitle">Pick whether an entry subtracts from or adds to your budget, next to the categories</string>
-    <string name="numpad_budget_subtract">Subtract from budget</string>
-    <string name="numpad_budget_add">Add to budget</string>
+    <string name="settings_calculator_numpad_title">Teclado estilo calculadora</string>
+    <string name="settings_calculator_numpad_subtitle">Organiza o teclado numérico como a Calculadora do Google, com os operadores sempre visíveis. Só o layout muda, salvar funciona igual</string>
+    <string name="settings_budget_sign_toggle_title">Mostrar botões − / +</string>
+    <string name="settings_budget_sign_toggle_subtitle">Escolha, ao lado das categorias, se um lançamento subtrai do orçamento ou soma a ele</string>
+    <string name="numpad_budget_subtract">Subtrair do orçamento</string>
+    <string name="numpad_budget_add">Somar ao orçamento</string>
     <string name="settings_censor_mode_title">Modo de privacidade</string>
     <string name="settings_censor_mode_subtitle">Ocultar e desfocar todos os valores financeiros no app</string>
     <string name="settings_feature_credit_toggle_title">Usar Cartão de Crédito como pagamento</string>
@@ -524,6 +524,7 @@
     <string name="settings_what_is_this_for">Para que serve isto?</string>
     <string name="settings_version_title">Versão</string>
     <string name="settings_version_metadata_copied">Metadados do aplicativo e do dispositivo copiados para a área de transferência</string>
+    <string name="settings_demo_data_loaded">Dados de demonstração carregados</string>
     <!-- Bug Report -->
     <string name="bug_report_title">Feedback &amp; Suporte</string>
     <string name="bug_report_type_label">Tipo de relatório</string>
