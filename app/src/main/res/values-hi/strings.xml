@@ -986,4 +986,11 @@
     <string name="category_edit_name_label">कैटेगरी का नाम</string>
     <string name="category_edit_name_taken">यह नाम पहले से किसी दूसरी कैटेगरी में है</string>
     <string name="category_edit_delete_hint">हटाने से यह चुनने की सूची से हट जाती है। पिछले खर्चों में यह कैटेगरी बनी रहती है।</string>
+    <string name="settings_calculator_numpad_title">कैलकुलेटर जैसा नंबर पैड</string>
+    <string name="settings_calculator_numpad_subtitle">नंबर पैड को Google कैलकुलेटर की तरह व्यवस्थित करें, ऑपरेटर हमेशा दिखते रहें। सिर्फ़ लेआउट बदलता है, सेव करना पहले जैसा ही है</string>
+    <string name="settings_budget_sign_toggle_title">− / + बटन दिखाएँ</string>
+    <string name="settings_budget_sign_toggle_subtitle">श्रेणियों के पास चुनें कि कोई एंट्री बजट से घटेगी या उसमें जुड़ेगी</string>
+    <string name="numpad_budget_subtract">बजट से घटाएँ</string>
+    <string name="numpad_budget_add">बजट में जोड़ें</string>
+    <string name="settings_demo_data_loaded">डेमो डेटा लोड हो गया</string>
 </resources>

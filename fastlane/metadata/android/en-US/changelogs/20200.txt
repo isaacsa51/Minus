@@ -1,0 +1,8 @@
+- refactor: make island updates reactive
+- feat: add calculator-style numpad layout and budget sign toggle
+- chore: animate amount updates and style multi-character currency codes in `IncomeExpenseCard`
+- feat: support renaming and deleting categories
+- fix: extract and improve average daily spend calculation logic
+- feat: add LKR and NPR currencies
+- feat: add option to invert history list layout
+- feat: creation of OPEN budget periods with no end date

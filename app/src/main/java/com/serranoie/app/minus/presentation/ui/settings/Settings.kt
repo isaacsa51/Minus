@@ -63,6 +63,7 @@ import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -144,6 +145,7 @@ fun Settings(
     onExportCsv: () -> Unit = {},
     onImportCsv: () -> Unit = {},
     onResetTutorial: () -> Unit = {},
+    onLoadDemoData: () -> Unit = {},
     onBugReportClick: () -> Unit = {},
     onNavigateToChangelog: () -> Unit = {},
     onNavigateToAppearance: () -> Unit = {},
@@ -167,6 +169,8 @@ fun Settings(
     val coroutineScope = rememberCoroutineScope()
     val appVersionName = "v${BuildConfig.VERSION_NAME}"
     val metadataCopiedMessage = stringResource(R.string.settings_version_metadata_copied)
+    val demoLoadedMessage = stringResource(R.string.settings_demo_data_loaded)
+    var versionTaps by remember { mutableIntStateOf(0) }
 
     Scaffold(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -765,6 +769,18 @@ fun Settings(
                     CustomPaddedListItem(
                         onClick = {
                             view.weakHapticFeedback()
+                            versionTaps++
+                            if (BuildConfig.BUILD_TYPE != "release" && versionTaps >= DEMO_DATA_TAPS) {
+                                versionTaps = 0
+                                onLoadDemoData()
+                                view.confirmFeedback()
+                                coroutineScope.launch {
+                                    snackbarHostState.showSnackbar(
+                                        message = demoLoadedMessage,
+                                        duration = SnackbarDuration.Short,
+                                    )
+                                }
+                            }
                         },
                         position = PaddedListItemPosition.Last,
                         onLongClick = {
@@ -859,6 +875,7 @@ fun Settings(
     }
 }
 
+private const val DEMO_DATA_TAPS = 5
 
 private fun Context.copyAppEnvironmentMetadataToClipboard() {
     val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager

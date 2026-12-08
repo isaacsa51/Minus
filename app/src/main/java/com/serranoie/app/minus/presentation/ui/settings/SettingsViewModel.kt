@@ -36,6 +36,7 @@ import com.serranoie.app.minus.presentation.appTheme
 import com.serranoie.app.minus.presentation.appTypography
 import com.serranoie.app.minus.presentation.dynamicColorEnabled
 import com.serranoie.app.minus.presentation.isAmoledEnabled
+import com.serranoie.app.minus.presentation.notification.NotificationScheduler
 import com.serranoie.app.minus.presentation.ui.settings.csv.CsvTransferManager
 import com.serranoie.app.minus.presentation.util.CensorManager
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -116,6 +117,7 @@ class SettingsViewModel @Inject constructor(
     private val updateNotificationTimeUseCase: UpdatePeriodEndNotificationTimeUseCase,
     private val censorManager: CensorManager,
     private val syncGoalPocket: SyncGoalPocketUseCase,
+    private val notificationScheduler: NotificationScheduler,
 ) : ViewModel() {
 
     private val _notificationPermissionGranted = MutableStateFlow(false)
@@ -556,6 +558,34 @@ class SettingsViewModel @Inject constructor(
     fun onResetTutorial() {
         viewModelScope.launch {
             settingsRepository.resetTutorials()
+        }
+    }
+
+    fun onLoadDemoData() {
+        viewModelScope.launch {
+            val zone = java.time.ZoneId.systemDefault()
+            val currency = budgetRepository.getBudgetSettingsSync()?.currencyCode ?: "USD"
+            val demo = demoData(java.time.LocalDate.now(), currency)
+            val periodId = demo.settings.startDate.atStartOfDay(zone).toInstant().toEpochMilli()
+            val transactions = demo.transactions.map {
+                it.copy(periodId = periodId, categoryId = budgetRepository.findOrCreateCategory(it.comment).id)
+            }
+            budgetRepository.replaceAllTransactions(transactions, emptyList())
+            budgetRepository.replaceAllArchivedBudgets(emptyList())
+            budgetRepository.saveBudgetSettings(demo.settings)
+            settingsRepository.setCurrentPeriod(periodId, periodId)
+            settingsRepository.setBudgetEndDate(
+                demo.settings.getPeriodEndDate().atStartOfDay(zone).toInstant().toEpochMilli()
+            )
+            settingsRepository.setCurrentPeriodRollover(BigDecimal.ZERO, false)
+            settingsRepository.clearPendingRollover()
+            settingsRepository.clearLastPeriodSnapshot()
+            settingsRepository.setPeriodEndAlreadyHandled(false)
+            settingsRepository.clearEarlyFinish()
+            notificationScheduler.rescheduleNotifications(demo.settings.getPeriodEndDate())
+            notificationScheduler.rescheduleRecurrentExpenseNotifications()
+            notificationScheduler.scheduleCreditCutoffReminder()
+            notificationScheduler.scheduleSavingsReminder()
         }
     }
 

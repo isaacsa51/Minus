@@ -986,4 +986,11 @@
     <string name="category_edit_name_label">카테고리 이름</string>
     <string name="category_edit_name_taken">다른 카테고리에서 이미 사용 중인 이름입니다</string>
     <string name="category_edit_delete_hint">삭제하면 선택 목록에서 사라집니다. 지난 지출에는 이 카테고리가 그대로 남습니다.</string>
+    <string name="settings_calculator_numpad_title">계산기 스타일 숫자 패드</string>
+    <string name="settings_calculator_numpad_subtitle">숫자 패드를 Google 계산기처럼 배치하고 연산자를 항상 표시합니다. 배치만 바뀌며 저장 방식은 같습니다</string>
+    <string name="settings_budget_sign_toggle_title">− / + 버튼 표시</string>
+    <string name="settings_budget_sign_toggle_subtitle">카테고리 옆에서 입력을 예산에서 뺄지 더할지 선택합니다</string>
+    <string name="numpad_budget_subtract">예산에서 빼기</string>
+    <string name="numpad_budget_add">예산에 더하기</string>
+    <string name="settings_demo_data_loaded">데모 데이터를 불러왔습니다</string>
 </resources>

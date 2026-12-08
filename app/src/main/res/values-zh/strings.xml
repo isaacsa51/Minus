@@ -984,4 +984,11 @@
     <string name="category_edit_name_label">类别名称</string>
     <string name="category_edit_name_taken">其他类别已在使用此名称</string>
     <string name="category_edit_delete_hint">删除后它将不再出现在选择器中。过去的支出仍保留此类别。</string>
+    <string name="settings_calculator_numpad_title">计算器样式数字键盘</string>
+    <string name="settings_calculator_numpad_subtitle">像 Google 计算器一样排列数字键盘，运算符始终可见。仅布局改变，保存方式不变</string>
+    <string name="settings_budget_sign_toggle_title">显示 − / + 按钮</string>
+    <string name="settings_budget_sign_toggle_subtitle">在类别旁选择一笔记录是从预算中扣除还是加入预算</string>
+    <string name="numpad_budget_subtract">从预算中扣除</string>
+    <string name="numpad_budget_add">加入预算</string>
+    <string name="settings_demo_data_loaded">已加载演示数据</string>
 </resources>

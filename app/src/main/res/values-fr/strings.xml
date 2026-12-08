@@ -986,4 +986,11 @@
     <string name="category_edit_name_label">Nom de la catégorie</string>
     <string name="category_edit_name_taken">Une autre catégorie utilise déjà ce nom</string>
     <string name="category_edit_delete_hint">La supprimer la retire du sélecteur. Les dépenses passées conservent cette catégorie.</string>
+    <string name="settings_calculator_numpad_title">Pavé numérique façon calculatrice</string>
+    <string name="settings_calculator_numpad_subtitle">Dispose le pavé numérique comme Google Calculatrice, avec les opérateurs toujours visibles. Seule la disposition change, l\'enregistrement reste identique</string>
+    <string name="settings_budget_sign_toggle_title">Afficher les boutons − / +</string>
+    <string name="settings_budget_sign_toggle_subtitle">Choisis, à côté des catégories, si une saisie est déduite de ton budget ou y est ajoutée</string>
+    <string name="numpad_budget_subtract">Déduire du budget</string>
+    <string name="numpad_budget_add">Ajouter au budget</string>
+    <string name="settings_demo_data_loaded">Données de démo chargées</string>
 </resources>

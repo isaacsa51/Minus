@@ -986,4 +986,11 @@
     <string name="category_edit_name_label">Име на категорията</string>
     <string name="category_edit_name_taken">Друга категория вече използва това име</string>
     <string name="category_edit_delete_hint">Изтриването я премахва от избора. Минали разходи запазват тази категория.</string>
+    <string name="settings_calculator_numpad_title">Клавиатура като калкулатор</string>
+    <string name="settings_calculator_numpad_subtitle">Подрежда цифровата клавиатура като в Google Калкулатор, с винаги видими оператори. Променя се само подредбата, запазването работи по същия начин</string>
+    <string name="settings_budget_sign_toggle_title">Показване на бутоните − / +</string>
+    <string name="settings_budget_sign_toggle_subtitle">Избери до категориите дали записът се изважда от бюджета или се добавя към него</string>
+    <string name="numpad_budget_subtract">Извади от бюджета</string>
+    <string name="numpad_budget_add">Добави към бюджета</string>
+    <string name="settings_demo_data_loaded">Демо данните са заредени</string>
 </resources>

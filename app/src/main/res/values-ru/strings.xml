@@ -1022,4 +1022,11 @@
     <string name="category_edit_name_label">Название категории</string>
     <string name="category_edit_name_taken">Это название уже используется другой категорией</string>
     <string name="category_edit_delete_hint">Удаление убирает её из выбора. Прошлые расходы сохраняют эту категорию.</string>
+    <string name="settings_calculator_numpad_title">Клавиатура в стиле калькулятора</string>
+    <string name="settings_calculator_numpad_subtitle">Располагает цифровую клавиатуру как в Google Калькуляторе, операторы всегда видны. Меняется только раскладка, сохранение работает так же</string>
+    <string name="settings_budget_sign_toggle_title">Показывать кнопки − / +</string>
+    <string name="settings_budget_sign_toggle_subtitle">Выбирайте рядом с категориями, вычитается запись из бюджета или добавляется к нему</string>
+    <string name="numpad_budget_subtract">Вычесть из бюджета</string>
+    <string name="numpad_budget_add">Добавить к бюджету</string>
+    <string name="settings_demo_data_loaded">Демо-данные загружены</string>
 </resources>

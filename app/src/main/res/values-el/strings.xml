@@ -986,4 +986,11 @@
     <string name="category_edit_name_label">Όνομα κατηγορίας</string>
     <string name="category_edit_name_taken">Αυτό το όνομα χρησιμοποιείται ήδη από άλλη κατηγορία</string>
     <string name="category_edit_delete_hint">Η διαγραφή την αφαιρεί από την επιλογή. Οι προηγούμενες δαπάνες διατηρούν αυτήν την κατηγορία.</string>
+    <string name="settings_calculator_numpad_title">Αριθμητικό πληκτρολόγιο τύπου αριθμομηχανής</string>
+    <string name="settings_calculator_numpad_subtitle">Διατάσσει το αριθμητικό πληκτρολόγιο όπως η Αριθμομηχανή Google, με τους τελεστές πάντα ορατούς. Αλλάζει μόνο η διάταξη, η αποθήκευση λειτουργεί το ίδιο</string>
+    <string name="settings_budget_sign_toggle_title">Εμφάνιση κουμπιών − / +</string>
+    <string name="settings_budget_sign_toggle_subtitle">Επίλεξε δίπλα στις κατηγορίες αν μια καταχώριση αφαιρείται από τον προϋπολογισμό ή προστίθεται σε αυτόν</string>
+    <string name="numpad_budget_subtract">Αφαίρεση από τον προϋπολογισμό</string>
+    <string name="numpad_budget_add">Προσθήκη στον προϋπολογισμό</string>
+    <string name="settings_demo_data_loaded">Τα δεδομένα επίδειξης φορτώθηκαν</string>
 </resources>

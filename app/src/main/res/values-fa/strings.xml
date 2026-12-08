@@ -984,4 +984,11 @@
     <string name="category_edit_name_label">نام دسته‌بندی</string>
     <string name="category_edit_name_taken">دسته‌بندی دیگری از این نام استفاده می‌کند</string>
     <string name="category_edit_delete_hint">حذف، آن را از فهرست انتخاب برمی‌دارد. هزینه‌های گذشته این دسته‌بندی را نگه می‌دارند.</string>
+    <string name="settings_calculator_numpad_title">صفحه‌کلید به سبک ماشین‌حساب</string>
+    <string name="settings_calculator_numpad_subtitle">صفحه‌کلید عددی را مانند ماشین‌حساب گوگل با عملگرهای همیشه نمایان می‌چیند. فقط چیدمان تغییر می‌کند و ذخیره کردن مثل قبل است</string>
+    <string name="settings_budget_sign_toggle_title">نمایش دکمه‌های − / +</string>
+    <string name="settings_budget_sign_toggle_subtitle">کنار دسته‌ها انتخاب کنید که یک ورودی از بودجه کم شود یا به آن اضافه شود</string>
+    <string name="numpad_budget_subtract">کم کردن از بودجه</string>
+    <string name="numpad_budget_add">افزودن به بودجه</string>
+    <string name="settings_demo_data_loaded">داده‌های نمایشی بارگذاری شد</string>
 </resources>

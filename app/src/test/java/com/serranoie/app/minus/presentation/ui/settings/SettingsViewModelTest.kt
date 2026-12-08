@@ -55,6 +55,8 @@ class SettingsViewModelTest {
     private val censorManager: CensorManager = mockk()
     private val censored = MutableStateFlow(false)
     private val alarmManager: AlarmManager = mockk(relaxed = true)
+    private val notificationScheduler: com.serranoie.app.minus.presentation.notification.NotificationScheduler =
+        mockk(relaxed = true)
 
     @Before
     fun setUp() {
@@ -81,6 +83,7 @@ class SettingsViewModelTest {
         updateNotificationTimeUseCase = updateNotificationTimeUseCase,
         censorManager = censorManager,
         syncGoalPocket = SyncGoalPocketUseCase(budgetRepository, settingsRepository),
+        notificationScheduler = notificationScheduler,
     )
 
     private fun budgetSettings(cutoff: Int? = null) = BudgetSettings(
@@ -260,6 +263,29 @@ class SettingsViewModelTest {
     fun `onPeriodMappingModeChange persists the mode`() = runTest {
         newViewModel().onPeriodMappingModeChange(PeriodMappingMode.CALENDAR_BUCKET)
         coVerify { settingsRepository.setPeriodMappingMode(PeriodMappingMode.CALENDAR_BUCKET) }
+    }
+
+    @Test
+    fun `onLoadDemoData replaces the data with a demo period`() = runTest {
+        coEvery { budgetRepository.getBudgetSettingsSync() } returns null
+        coEvery { budgetRepository.findOrCreateCategory(any()) } answers {
+            Category(id = firstArg<String>().length.toLong(), name = firstArg())
+        }
+        val saved = io.mockk.slot<List<com.serranoie.app.minus.domain.model.Transaction>>()
+        coEvery { budgetRepository.replaceAllTransactions(capture(saved), any(), any()) } just Runs
+
+        newViewModel().onLoadDemoData()
+
+        val start = java.time.LocalDate.now().minusDays(4)
+        val periodId = start.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        coVerify { budgetRepository.saveBudgetSettings(match { it.startDate == start && it.daysInPeriod == 18 }) }
+        coVerify { settingsRepository.setCurrentPeriod(periodId, periodId) }
+        assertThat(saved.captured).isNotEmpty()
+        assertThat(saved.captured.all { it.periodId == periodId && it.categoryId != null }).isTrue()
+        verify { notificationScheduler.rescheduleNotifications(start.plusDays(17)) }
+        verify { notificationScheduler.rescheduleRecurrentExpenseNotifications() }
+        verify { notificationScheduler.scheduleCreditCutoffReminder() }
+        verify { notificationScheduler.scheduleSavingsReminder() }
     }
 
     @Test

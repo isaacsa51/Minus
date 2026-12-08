@@ -986,4 +986,11 @@
     <string name="category_edit_name_label">Nome della categoria</string>
     <string name="category_edit_name_taken">Un\'altra categoria usa già questo nome</string>
     <string name="category_edit_delete_hint">Eliminandola sparisce dal selettore. Le spese passate mantengono questa categoria.</string>
+    <string name="settings_calculator_numpad_title">Tastierino stile calcolatrice</string>
+    <string name="settings_calculator_numpad_subtitle">Disponi il tastierino numerico come Google Calcolatrice, con gli operatori sempre visibili. Cambia solo il layout, il salvataggio funziona allo stesso modo</string>
+    <string name="settings_budget_sign_toggle_title">Mostra i pulsanti − / +</string>
+    <string name="settings_budget_sign_toggle_subtitle">Scegli, accanto alle categorie, se una voce sottrae dal bilancio o vi aggiunge</string>
+    <string name="numpad_budget_subtract">Sottrai dal bilancio</string>
+    <string name="numpad_budget_add">Aggiungi al bilancio</string>
+    <string name="settings_demo_data_loaded">Dati demo caricati</string>
 </resources>

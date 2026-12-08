@@ -985,4 +985,11 @@
     <string name="category_edit_name_label">カテゴリ名</string>
     <string name="category_edit_name_taken">この名前は別のカテゴリで使われています</string>
     <string name="category_edit_delete_hint">削除すると選択肢から消えます。過去の支出はこのカテゴリのままです。</string>
+    <string name="settings_calculator_numpad_title">電卓スタイルのテンキー</string>
+    <string name="settings_calculator_numpad_subtitle">Google 電卓のようにテンキーを配置し、演算子を常に表示します。変わるのは配置だけで、保存の動作は同じです</string>
+    <string name="settings_budget_sign_toggle_title">− / + ボタンを表示</string>
+    <string name="settings_budget_sign_toggle_subtitle">カテゴリの横で、入力を予算から差し引くか予算に加えるかを選べます</string>
+    <string name="numpad_budget_subtract">予算から差し引く</string>
+    <string name="numpad_budget_add">予算に加える</string>
+    <string name="settings_demo_data_loaded">デモデータを読み込みました</string>
 </resources>

@@ -986,4 +986,11 @@
     <string name="category_edit_name_label">Nome da categoria</string>
     <string name="category_edit_name_taken">Outra categoria já usa este nome</string>
     <string name="category_edit_delete_hint">Excluir a remove do seletor. Despesas passadas mantêm esta categoria.</string>
+    <string name="settings_calculator_numpad_title">Teclado estilo calculadora</string>
+    <string name="settings_calculator_numpad_subtitle">Organiza o teclado numérico como a Calculadora do Google, com os operadores sempre visíveis. Só o layout muda, salvar funciona igual</string>
+    <string name="settings_budget_sign_toggle_title">Mostrar botões − / +</string>
+    <string name="settings_budget_sign_toggle_subtitle">Escolha, ao lado das categorias, se um lançamento subtrai do orçamento ou soma a ele</string>
+    <string name="numpad_budget_subtract">Subtrair do orçamento</string>
+    <string name="numpad_budget_add">Somar ao orçamento</string>
+    <string name="settings_demo_data_loaded">Dados de demonstração carregados</string>
 </resources>
