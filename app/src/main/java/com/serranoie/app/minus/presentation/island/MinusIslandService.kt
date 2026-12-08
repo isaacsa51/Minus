@@ -16,23 +16,33 @@ import com.sameerasw.island.sdk.IslandTone
 import com.sameerasw.island.sdk.compose.ComposeIslandProviderService
 import com.sameerasw.island.sdk.compose.islandSnapshot
 import com.serranoie.app.minus.R
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
+import logcat.asLog
+import logcat.logcat
 import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalDateTime
+import javax.inject.Inject
 
 /**
  * Island provider for Essentials: a budget card in the island Brief, plus the page it opens.
  * Essentials binds this only after the user approves Minus in its Island settings.
  */
+@AndroidEntryPoint
 class MinusIslandService : ComposeIslandProviderService() {
+    @Inject lateinit var feed: IslandBudgetFeed
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var publishing: Job? = null
     private val pageKey = IslandSurfaceKey.brief(CARD_KEY)
@@ -40,15 +50,23 @@ class MinusIslandService : ComposeIslandProviderService() {
     override fun onAttached(host: IslandHostHandle, info: HostInfo) {
         publishing?.cancel()
         publishing = scope.launch {
-            IslandBudgetStore.observe(applicationContext).collectLatest {
-                publish(host, it)
-                if (it == null) return@collectLatest
-                while (true) {
-                    val now = LocalDateTime.now()
-                    delay(Duration.between(now, now.toLocalDate().plusDays(1).atStartOfDay()).toMillis() + 1000)
-                    publish(host, it)
-                }
+            launch {
+                feed.snapshots(days())
+                    .catch {
+                        if (it is CancellationException) throw it
+                        logcat { "Island could not compute the budget: ${it.asLog()}" }
+                    }
+                    .collect { IslandBudgetStore.update(applicationContext, it) }
             }
+            IslandBudgetStore.observe(applicationContext).collectLatest { publish(host, it) }
+        }
+    }
+
+    private fun days() = flow {
+        while (true) {
+            val now = LocalDateTime.now()
+            emit(now.toLocalDate())
+            delay(Duration.between(now, now.toLocalDate().plusDays(1).atStartOfDay()).toMillis() + 1000)
         }
     }
 

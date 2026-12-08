@@ -7,9 +7,6 @@ import com.serranoie.app.minus.domain.model.resolveViewPeriod
 import com.serranoie.app.minus.domain.model.PaidRecurrentOccurrence
 import com.serranoie.app.minus.domain.model.Transaction
 import com.serranoie.app.minus.domain.time.CalendarSystem
-import com.serranoie.app.minus.presentation.island.IslandBudgetSnapshot
-import com.serranoie.app.minus.presentation.island.IslandBudgetStore
-import com.serranoie.app.minus.presentation.island.nextIslandCharge
 import com.serranoie.app.minus.presentation.ui.history.splitRecurringAndOneTime
 import com.serranoie.app.minus.presentation.ui.theme.component.budget.pill.calculateBudgetMetrics
 import com.serranoie.app.minus.presentation.widget.DailySpending
@@ -42,8 +39,6 @@ class BudgetWidgetUpdater @Inject constructor(
     suspend fun update(baseState: BudgetUiState) {
         val currency = baseState.budgetSettings?.currencyCode ?: "USD"
         updateBudgetPill(baseState, currency)
-
-        if (baseState !== BudgetUiState.INITIAL) updateIsland(baseState, currency)
 
         val budget = baseState.budgetState ?: return
         val totalSpent = budget.totalSpentInPeriod.toInt()
@@ -106,49 +101,6 @@ class BudgetWidgetUpdater @Inject constructor(
             isOverBudget = metrics.isCurrentPeriodOverBudget,
             isOverPeriodAllocation = metrics.isOverCurrentSubPeriod,
             nextAllocation = metrics.nextPeriodAllocation,
-        )
-    }
-
-    /*
-    * [!INFO]
-    * This syncs budget period inside the island
-    * from the saameraw/essentials app.
-    */
-    private suspend fun updateIsland(baseState: BudgetUiState, currency: String) {
-        val settings = baseState.budgetSettings
-        val budgetState = baseState.budgetState
-        if (settings == null || budgetState == null) {
-            IslandBudgetStore.update(context, null)
-            return
-        }
-        val viewPeriod = settings.resolveViewPeriod(baseState.selectedViewPeriod)
-        val metrics = calculateBudgetMetrics(state = budgetState, period = viewPeriod, splitMode = settings.effectiveSplitMode)
-        val today = LocalDate.now()
-        val paidOccurrences = runCatching { budgetRepository.getPaidRecurrentOccurrences().first() }
-            .onFailure {
-                if (it is CancellationException) throw it
-                logcat { "Island could not read paid occurrences: ${it.asLog()}" }
-            }
-            .getOrDefault(emptySet())
-        IslandBudgetStore.update(
-            context,
-            IslandBudgetSnapshot(
-                date = today,
-                currency = currency,
-                viewPeriod = viewPeriod,
-                splitRemaining = metrics.periodRemaining,
-                splitSpent = metrics.periodSpent,
-                splitBudget = metrics.periodBudget,
-                spendProgress = metrics.spendProgress,
-                isOverBudget = metrics.isCurrentPeriodOverBudget,
-                isOverSplit = metrics.isOverCurrentSubPeriod,
-                periodLeft = budgetState.totalBudget - budgetState.totalSpentInPeriod,
-                daysLeft = budgetState.daysRemaining,
-                creditOwed = baseState.creditOwed,
-                nextCharge = nextIslandCharge(baseState.transactions, paidOccurrences, today),
-                startDate = settings.startDate,
-                finishDate = settings.getPeriodEndDate(),
-            ),
         )
     }
 
