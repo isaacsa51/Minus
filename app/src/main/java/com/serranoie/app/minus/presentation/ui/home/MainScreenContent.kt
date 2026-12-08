@@ -1,5 +1,6 @@
 package com.serranoie.app.minus.presentation.ui.home
 
+import com.serranoie.app.minus.domain.calculator.EXPRESSION_SYMBOLS
 import android.content.res.Configuration
 import android.util.Log
 import androidx.activity.compose.BackHandler
@@ -123,6 +124,8 @@ import com.serranoie.app.minus.presentation.ui.theme.component.numpad.EditorStat
 import com.serranoie.app.minus.presentation.ui.theme.component.numpad.LeftoverChoiceList
 import com.serranoie.app.minus.presentation.ui.theme.component.numpad.Numpad
 import com.serranoie.app.minus.presentation.ui.theme.component.numpad.SavedCategoriesGrid
+import com.serranoie.app.minus.presentation.ui.theme.component.numpad.restingNumpadRows
+import com.serranoie.app.minus.presentation.ui.theme.component.numpad.withBudgetSign
 import com.serranoie.app.minus.presentation.ui.editor.category.CategoryLimitsUi
 import com.serranoie.app.minus.presentation.ui.theme.isNightMode
 import com.serranoie.app.minus.presentation.ui.tutorial.TutorialBoxState
@@ -158,6 +161,8 @@ fun MainScreenContent(
     val categoryGridModeEnabled = mainScreenState.categoryGridModeEnabled
     val extraNoteEnabled = mainScreenState.extraNoteEnabled
     val newCategoryTagEnabled = mainScreenState.newCategoryTagEnabled
+    val calculatorNumpadLayoutEnabled = mainScreenState.calculatorNumpadLayoutEnabled
+    val budgetSignToggleEnabled = mainScreenState.budgetSignToggleEnabled
     val showBudgetPeriodSheet = mainScreenState.showBudgetPeriodSheet
     val forceBudgetPeriodSheetSetup = mainScreenState.forceBudgetPeriodSheetSetup
     val selectedViewPeriod = budgetUiState.budgetSettings.resolveViewPeriod(mainScreenState.selectedViewPeriod)
@@ -393,6 +398,8 @@ fun MainScreenContent(
                             categoryGridModeEnabled,
                             extraNoteEnabled,
                             newCategoryTagEnabled,
+                            calculatorNumpadLayoutEnabled,
+                            budgetSignToggleEnabled,
                         ) {
                             MainScreenFeatureFlags(
                                 showCreditQuickToggleFeature = showCreditQuickToggleFeature,
@@ -400,6 +407,8 @@ fun MainScreenContent(
                                 categoryGridModeEnabled = categoryGridModeEnabled,
                                 extraNoteEnabled = extraNoteEnabled,
                                 newCategoryTagEnabled = newCategoryTagEnabled,
+                                calculatorNumpadLayoutEnabled = calculatorNumpadLayoutEnabled,
+                                budgetSignToggleEnabled = budgetSignToggleEnabled,
                             )
                         }
 
@@ -466,6 +475,8 @@ fun MainScreenContent(
                             categoryGridModeEnabled,
                             extraNoteEnabled,
                             newCategoryTagEnabled,
+                            calculatorNumpadLayoutEnabled,
+                            budgetSignToggleEnabled,
                         ) {
                             MainScreenFeatureFlags(
                                 showCreditQuickToggleFeature = showCreditQuickToggleFeature,
@@ -473,6 +484,8 @@ fun MainScreenContent(
                                 categoryGridModeEnabled = categoryGridModeEnabled,
                                 extraNoteEnabled = extraNoteEnabled,
                                 newCategoryTagEnabled = newCategoryTagEnabled,
+                                calculatorNumpadLayoutEnabled = calculatorNumpadLayoutEnabled,
+                                budgetSignToggleEnabled = budgetSignToggleEnabled,
                             )
                         }
 
@@ -673,7 +686,11 @@ private fun PhoneLayout(
             .coerceAtMost(contentHeight * heightFactor)
     val rowHeightPx = defaultInternalKeyboardHeightBase / 4
     val defaultInternalKeyboardHeight =
-        if (isNumpadCollapsed) with(localDensity) { 64.dp.toPx() } else rowHeightPx * 4
+        if (isNumpadCollapsed) {
+            with(localDensity) { 64.dp.toPx() }
+        } else {
+            rowHeightPx * restingNumpadRows(featureFlags.calculatorNumpadLayoutEnabled, hasHardKeyboard)
+        }
     val calcModeKeyboardHeight =
         if (isNumpadCollapsed || hasHardKeyboard) defaultInternalKeyboardHeight else rowHeightPx * 5
 
@@ -1221,7 +1238,8 @@ private fun TabletLayout(
             .coerceAtMost(with(localDensity) { 500.dp.toPx() })
             .coerceAtMost(contentHeight / 2.5f)
     val rowHeightPx = defaultInternalKeyboardHeightBase / 4
-    val defaultInternalKeyboardHeight = rowHeightPx * 4
+    val defaultInternalKeyboardHeight =
+        rowHeightPx * restingNumpadRows(featureFlags.calculatorNumpadLayoutEnabled, hasHardKeyboard)
     val calcModeKeyboardHeight =
         if (hasHardKeyboard) defaultInternalKeyboardHeight else rowHeightPx * 5
 
@@ -1553,6 +1571,7 @@ private fun MainScreenNumpadSection(
         },
         onShowSnackbar = actions.onShowSnackbar,
         onApplyLongPress = if (choosingLeftover) null else actions.receiptScanner?.launch,
+        calculatorLayout = featureFlags.calculatorNumpadLayoutEnabled,
         onTestNotifications = {
             actions.onProcessIntent(
                 MainScreenUiIntent.ProcessBudgetNumpadIntent(
@@ -1685,6 +1704,24 @@ private fun MainScreenEditorSection(
                     BudgetEditorIntent.SetSetAsideEnabled(enabled),
                 ),
             )
+        },
+        onBudgetSignSelected = if (!featureFlags.budgetSignToggleEnabled) null else { adding ->
+            val updated = withBudgetSign(budgetUiState.numpadInput, adding)
+            if (updated != budgetUiState.numpadInput) {
+                actions.onProcessIntent(
+                    MainScreenUiIntent.ProcessBudgetNumpadIntent(BudgetNumpadIntent.ResetInputTapped),
+                )
+                if (updated.isNotEmpty()) {
+                    actions.onProcessIntent(
+                        MainScreenUiIntent.ProcessBudgetNumpadIntent(BudgetNumpadIntent.NumberTapped(updated)),
+                    )
+                }
+                actions.onProcessIntent(
+                    MainScreenUiIntent.ProcessBudgetNumpadIntent(
+                        BudgetNumpadIntent.SetCalculationMode(updated.any { it in EXPRESSION_SYMBOLS }),
+                    ),
+                )
+            }
         },
         onPocketSelected = { pocketId ->
             actions.onProcessIntent(

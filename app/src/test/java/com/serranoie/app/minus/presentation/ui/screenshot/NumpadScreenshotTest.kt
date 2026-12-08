@@ -94,6 +94,50 @@ class NumpadScreenshotTest {
     }
 
     @Test
+    fun numpadCalculatorLayout() {
+        Locale.setDefault(Locale.US)
+        paparazzi.snapshot {
+            MinusTheme(darkTheme = true) {
+                Numpad(
+                    modifier = Modifier,
+                    editorState = EditorState(
+                        mode = EditMode.ADD,
+                        rawSpentValue = "18.50+6.25",
+                        stage = EditStage.EDIT_SPENT,
+                        currentSpent = "24.75",
+                        currentComment = "",
+                        editedTransaction = null,
+                    ),
+                    calculatorLayout = true,
+                )
+            }
+        }
+    }
+
+    @Test
+    fun numpadCalculatorLayoutAdding() {
+        Locale.setDefault(Locale.US)
+        paparazzi.snapshot {
+            MinusTheme {
+                Numpad(
+                    modifier = Modifier,
+                    editorState = EditorState(
+                        mode = EditMode.ADD,
+                        rawSpentValue = "+250",
+                        stage = EditStage.EDIT_SPENT,
+                        currentSpent = "250",
+                        currentComment = "",
+                        editedTransaction = null,
+                    ),
+                    calculatorLayout = true,
+                    isCalculation = true,
+                    showThousandsShortcut = true,
+                )
+            }
+        }
+    }
+
+    @Test
     fun numpadLeftoverChoice() {
         Locale.setDefault(Locale.US)
         paparazzi.snapshot {

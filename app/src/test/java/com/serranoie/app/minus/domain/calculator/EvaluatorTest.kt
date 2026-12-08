@@ -68,5 +68,42 @@ class EvaluatorTest {
         assertNull(evaluateExpression("2**3"))
         assertNull(evaluateExpression("2/0"))
         assertNull(evaluateExpression("10+5/0"))
+        assertNull(evaluateExpression("--5"))
+        assertNull(evaluateExpression("2(+"))
+        assertNull(evaluateExpression("()"))
+        assertNull(evaluateExpression("%"))
+        assertNull(evaluateExpression("5)"))
+    }
+
+    @Test
+    fun `parentheses group before precedence applies`() {
+        assertEquals("20", evaluateExpression("(2+3)×4"))
+        assertEquals("2.5", evaluateExpression("10÷(1+3)"))
+        assertEquals("21", evaluateExpression("((1+2)×(3+4))"))
+        assertEquals("-5", evaluateExpression("-(2+3)"))
+        assertEquals("3", evaluateExpression("(-2+5)"))
+        assertEquals("150", evaluateExpression("+(100+50)"))
+    }
+
+    @Test
+    fun `unclosed parentheses are closed at the end`() {
+        assertEquals("20", evaluateExpression("(2+3)×(4"))
+        assertEquals("5", evaluateExpression("(2+3"))
+    }
+
+    @Test
+    fun `percent alone divides by one hundred`() {
+        assertEquals("0.5", evaluateExpression("50%"))
+        assertEquals("20", evaluateExpression("200×10%"))
+        assertEquals("1000", evaluateExpression("50÷5%"))
+        assertEquals("0.01", evaluateExpression("0.5%"))
+    }
+
+    @Test
+    fun `percent after plus or minus is taken of the left side`() {
+        assertEquals("220", evaluateExpression("200+10%"))
+        assertEquals("180", evaluateExpression("200-10%"))
+        assertEquals("115", evaluateExpression("100+(10+5)%"))
+        assertEquals("-90", evaluateExpression("-100-10%"))
     }
 }

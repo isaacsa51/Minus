@@ -40,7 +40,8 @@ class NumpadController(
     }
 
     private fun appendDigit(digit: String): NumpadChange {
-        val updated = _input.value + digit
+        val current = _input.value
+        val updated = if (current.lastOrNull().closesOperand()) "$current×$digit" else current + digit
         _input.value = updated
         return NumpadChange.InputChanged(updated)
     }
@@ -48,12 +49,13 @@ class NumpadController(
     private fun handleDot(): List<NumpadChange> {
         val current = _input.value
         val lastChar = current.lastOrNull()
-        val isOperator = { c: Char? -> c != null && c in "+-×÷" }
+        val isOperator = { c: Char? -> c != null && c in "+-×÷(" }
 
         val updated = when {
+            lastChar.closesOperand() -> return emptyList()
             current.isEmpty() || isOperator(lastChar) -> current + "0."
             else -> {
-                val lastOpIndex = current.indexOfLast { it in "+-×÷" }
+                val lastOpIndex = current.indexOfLast { it in "+-×÷(" }
                 val segment = current.substring(lastOpIndex + 1)
                 if (segment.contains(".")) return emptyList() // ignore extra dots in segment
                 "$current."
@@ -77,14 +79,27 @@ class NumpadController(
 
     private fun handleOperator(operator: Char, currentIsCalculation: Boolean): List<NumpadChange> {
         val current = _input.value
+        val lastChar = current.lastOrNull()
+        val endsOperand = lastChar?.isDigit() == true || lastChar.closesOperand()
         val isUnaryPossible = operator == '+' || operator == '-'
 
-        if (current.isEmpty() && !isUnaryPossible) return emptyList()
+        val updated = when (operator) {
+            '(' -> when {
+                lastChar == '.' -> return emptyList()
+                endsOperand && current.count { it == '(' } > current.count { it == ')' } -> "$current)"
+                endsOperand -> "$current×("
+                else -> "$current("
+            }
 
-        val lastChar = current.lastOrNull()
-        if (lastChar != null && (lastChar in "+-×÷" || lastChar == '.')) return emptyList()
+            '%' -> if (endsOperand && lastChar != '%') "$current%" else return emptyList()
 
-        val updated = "$current$operator"
+            else -> {
+                if ((current.isEmpty() || lastChar == '(') && !isUnaryPossible) return emptyList()
+                if (lastChar != null && (lastChar in "+-×÷" || lastChar == '.')) return emptyList()
+                "$current$operator"
+            }
+        }
+
         _input.value = updated
         return buildList {
             add(NumpadChange.InputChanged(updated))
@@ -144,6 +159,8 @@ class NumpadController(
         return NumpadChange.InputChanged(newInput)
     }
 }
+
+private fun Char?.closesOperand(): Boolean = this == ')' || this == '%'
 
 sealed interface NumpadIntent {
     data class NumberTapped(val digit: String) : NumpadIntent

@@ -46,6 +46,8 @@ class MainScreenViewModel @Inject constructor(
             categoryGridModeEnabled = settings.categoryGridModeEnabled,
             extraNoteEnabled = settings.extraNoteEnabled,
             newCategoryTagEnabled = settings.newCategoryTagEnabled,
+            calculatorNumpadLayoutEnabled = settings.calculatorNumpadLayoutEnabled,
+            budgetSignToggleEnabled = settings.budgetSignToggleEnabled,
             tutorialStage = settings.firstLaunchTutorialStage,
             selectedViewPeriod = settings.budgetSplitViewPeriod ?: local.selectedViewPeriod,
             pendingDeleteTransaction = local.pendingDeleteTransaction,

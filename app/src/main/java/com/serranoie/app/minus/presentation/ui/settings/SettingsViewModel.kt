@@ -65,6 +65,8 @@ data class SettingsUiState(
     val isMaterialYouEnabled: Boolean = false,
     val isRoundedFontEnabled: Boolean = true,
     val isAmoledEnabled: Boolean = false,
+    val isCalculatorNumpadLayoutEnabled: Boolean = false,
+    val isBudgetSignToggleEnabled: Boolean = true,
     val isCreditQuickToggleEnabled: Boolean = false,
     val showPastTransactions: Boolean = true,
     val isCategoryPickerDirectPopupEnabled: Boolean = false,
@@ -154,6 +156,8 @@ class SettingsViewModel @Inject constructor(
             isMaterialYouEnabled = settings.dynamicColorEnabled,
             isRoundedFontEnabled = settings.isRoundedFontEnabled,
             isAmoledEnabled = settings.isAmoledEnabled,
+            isCalculatorNumpadLayoutEnabled = settings.calculatorNumpadLayoutEnabled,
+            isBudgetSignToggleEnabled = settings.budgetSignToggleEnabled,
             isCreditQuickToggleEnabled = settings.isCreditQuickToggleEnabled,
             showPastTransactions = settings.showPastTransactions,
             isCategoryPickerDirectPopupEnabled = settings.categoryPickerDirectPopupEnabled,
@@ -345,6 +349,20 @@ class SettingsViewModel @Inject constructor(
         context.isAmoledEnabled = newValue
         viewModelScope.launch {
             settingsRepository.setAmoledEnabled(newValue)
+        }
+    }
+
+    fun onCalculatorNumpadLayoutToggle() {
+        val newValue = !uiState.value.isCalculatorNumpadLayoutEnabled
+        viewModelScope.launch {
+            settingsRepository.setCalculatorNumpadLayoutEnabled(newValue)
+        }
+    }
+
+    fun onBudgetSignToggleToggle() {
+        val newValue = !uiState.value.isBudgetSignToggleEnabled
+        viewModelScope.launch {
+            settingsRepository.setBudgetSignToggleEnabled(newValue)
         }
     }
 

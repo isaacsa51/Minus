@@ -122,6 +122,7 @@ fun Numpad(
     leftContent: (@Composable ColumnScope.() -> Unit)? = null,
     backspaceIcon: ImageVector = Icons.AutoMirrored.Rounded.Backspace,
     tutorialBoxState: TutorialBoxState? = null,
+    calculatorLayout: Boolean = false,
 ) {
     val view = LocalView.current
     var debugProgress by remember { mutableIntStateOf(0) }
@@ -155,9 +156,10 @@ fun Numpad(
                 hasOperators,
                 enableCalculationMode,
                 enableCalcModeSwipe,
-                hasHardKeyboard
+                hasHardKeyboard,
+                calculatorLayout,
             ) {
-                if (!enableCalculationMode || !enableCalcModeSwipe) return@pointerInput
+                if (calculatorLayout || !enableCalculationMode || !enableCalcModeSwipe) return@pointerInput
                 var accumulatedDrag = 0f
                 var lastReportedProgress = 0f
                 var lastTickProgress = 0f
@@ -222,6 +224,42 @@ fun Numpad(
                 onDelete = onDelete,
                 onApply = onApply,
                 onApplyLongPress = onApplyLongPress,
+            )
+        } else if (calculatorLayout && leftContent == null) {
+            CalculatorNumpadLayout(
+                editorState = editorState,
+                isCalculation = isCalculation,
+                backspaceIcon = backspaceIcon,
+                onNumberInput = {
+                    onNumberInput(it)
+                    if (it in 4..6 || it == 0) onNumberPressedForTutorial?.invoke()
+                    debugProgress = 0
+                },
+                onDotInput = {
+                    onDotInput()
+                    debugProgress = (debugProgress + 1).coerceAtMost(TEST_NOTIFICATION_TAP_COUNT)
+                },
+                onOperatorInput = onOperatorInput,
+                onEqualsInput = onEqualsInput,
+                onBackspace = {
+                    onBackspace()
+                    debugProgress = 0
+                },
+                onBackspaceLongPress = {
+                    onBackspaceLongPress()
+                    debugProgress = 0
+                },
+                onDelete = onDelete,
+                onApply = {
+                    if (!shouldTriggerTestNotifications()) {
+                        debugProgress = 0
+                        onApplyPressedForTutorial?.invoke()
+                        onApply()
+                    }
+                },
+                onApplyLongPress = onApplyLongPress,
+                numberHintAnchorModifier = numberHintAnchorModifier,
+                applyHintAnchorModifier = applyHintAnchorModifier,
             )
         } else {
             if (effectiveDragProgress > 0.01f || isCalculation) {

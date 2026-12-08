@@ -80,6 +80,8 @@ data class MainScreenUiState(
     val categoryGridModeEnabled: Boolean = false,
     val extraNoteEnabled: Boolean = false,
     val newCategoryTagEnabled: Boolean = false,
+    val calculatorNumpadLayoutEnabled: Boolean = false,
+    val budgetSignToggleEnabled: Boolean = true,
 )
 
 data class MainScreenActions(
@@ -103,6 +105,8 @@ data class MainScreenFeatureFlags(
     val categoryGridModeEnabled: Boolean,
     val extraNoteEnabled: Boolean,
     val newCategoryTagEnabled: Boolean,
+    val calculatorNumpadLayoutEnabled: Boolean = false,
+    val budgetSignToggleEnabled: Boolean = true,
 )
 
 data class MainScreenBudgetPeriodState(

@@ -29,7 +29,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Brightness4
+import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Contrast
+import androidx.compose.material.icons.filled.Exposure
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.LightMode
@@ -103,6 +105,8 @@ fun AppearanceOptionsScreen(
     onMaterialYouToggle: () -> Unit,
     onRoundedFontToggle: () -> Unit,
     onAmoledToggle: () -> Unit,
+    onCalculatorNumpadLayoutToggle: () -> Unit = {},
+    onBudgetSignToggleToggle: () -> Unit = {},
     onBack: () -> Unit
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
@@ -181,8 +185,28 @@ fun AppearanceOptionsScreen(
                         description = stringResource(R.string.settings_amoled_subtitle),
                         checked = state.isAmoledEnabled,
                         onToggle = onAmoledToggle,
-                        position = PaddedListItemPosition.Last,
+                        position = PaddedListItemPosition.Middle,
                         modifier = Modifier.testTag("AppearanceAmoledItem"),
+                        expandDescription = false,
+                    )
+                    SettingsToggleItem(
+                        icon = Icons.Default.Calculate,
+                        title = stringResource(R.string.settings_calculator_numpad_title),
+                        description = stringResource(R.string.settings_calculator_numpad_subtitle),
+                        checked = state.isCalculatorNumpadLayoutEnabled,
+                        onToggle = onCalculatorNumpadLayoutToggle,
+                        position = PaddedListItemPosition.Middle,
+                        modifier = Modifier.testTag("AppearanceCalculatorNumpadItem"),
+                        expandDescription = false,
+                    )
+                    SettingsToggleItem(
+                        icon = Icons.Default.Exposure,
+                        title = stringResource(R.string.settings_budget_sign_toggle_title),
+                        description = stringResource(R.string.settings_budget_sign_toggle_subtitle),
+                        checked = state.isBudgetSignToggleEnabled,
+                        onToggle = onBudgetSignToggleToggle,
+                        position = PaddedListItemPosition.Last,
+                        modifier = Modifier.testTag("AppearanceBudgetSignToggleItem"),
                         expandDescription = false,
                     )
                 }

@@ -1,5 +1,6 @@
 package com.serranoie.app.minus.presentation.ui.budget
 
+import com.serranoie.app.minus.domain.calculator.EXPRESSION_SYMBOLS
 import com.serranoie.app.minus.data.repository.BudgetRepository
 import com.serranoie.app.minus.domain.calculator.ExpenseSplit
 import com.serranoie.app.minus.domain.calculator.SplitOutcome
@@ -87,7 +88,7 @@ class BudgetTransactionHandler @Inject constructor(
 
         var normalizedInput = input
 
-        if (isCalculation && normalizedInput.any { it in "+-×÷" }) {
+        if (isCalculation && normalizedInput.any { it in EXPRESSION_SYMBOLS }) {
             val calculated = budgetExpressionEvaluator.evaluate(normalizedInput)
             if (calculated != null) {
                 normalizedInput = calculated

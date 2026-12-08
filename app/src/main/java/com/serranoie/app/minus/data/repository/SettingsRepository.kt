@@ -61,6 +61,10 @@ interface SettingsRepository {
 
     suspend fun setAmoledEnabled(enabled: Boolean)
 
+    suspend fun setCalculatorNumpadLayoutEnabled(enabled: Boolean)
+
+    suspend fun setBudgetSignToggleEnabled(enabled: Boolean)
+
     suspend fun setCreditQuickToggleEnabled(enabled: Boolean)
 
     suspend fun setShowPastTransactions(enabled: Boolean)

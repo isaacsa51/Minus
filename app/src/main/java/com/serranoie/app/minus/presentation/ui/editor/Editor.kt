@@ -2,6 +2,19 @@
 
 package com.serranoie.app.minus.presentation.ui.editor
 
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.foundation.layout.heightIn
+import com.serranoie.app.minus.presentation.ui.theme.component.numpad.BudgetSignToggle
+import com.serranoie.app.minus.presentation.ui.theme.component.numpad.isAddingToBudget
+import com.serranoie.app.minus.domain.calculator.EXPRESSION_SYMBOLS
 import android.content.res.Configuration
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.material3.Surface
@@ -189,6 +202,7 @@ fun Editor(
     onCreditToggle: (Boolean) -> Unit = {},
     onSetAsideToggle: (Boolean) -> Unit = {},
     onPocketSelected: (Long) -> Unit = {},
+    onBudgetSignSelected: ((Boolean) -> Unit)? = null,
     showCreditQuickToggleFeature: Boolean = false,
     extraNoteEnabled: Boolean = false,
     newCategoryTagEnabled: Boolean = false,
@@ -595,6 +609,7 @@ fun Editor(
                     onDisableCalculationMode = onDisableCalculationMode,
                     onApply = onApply,
                     tutorialBoxState = tutorialBoxState,
+                    onBudgetSignSelected = onBudgetSignSelected,
                     pocketPicker = if (uiState.isSetAsideEnabled) {
                         PocketPicker(uiState.pockets, uiState.selectedPocketId, onPocketSelected)
                     } else {
@@ -608,6 +623,7 @@ fun Editor(
                 IdleContent(
                     onCreateCategory = onCreateCategory,
                     newCategoryTagEnabled = newCategoryTagEnabled,
+                    onBudgetSignSelected = onBudgetSignSelected,
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
@@ -685,23 +701,24 @@ private fun EditingContent(
     onDisableCalculationMode: () -> Unit = {},
     onApply: () -> Unit = {},
     tutorialBoxState: TutorialBoxState? = null,
+    onBudgetSignSelected: ((Boolean) -> Unit)? = null,
     pocketPicker: PocketPicker? = null,
     modifier: Modifier = Modifier
 ) {
     val currencyFormat = symbolOnlyCurrencyFormat(currencyCode)
 
-    val hasExpressionOperators = remember(input) { input.any { it in "+-×÷" } }
+    val hasExpressionOperators = remember(input) { input.any { it in EXPRESSION_SYMBOLS } }
 
     val isSimpleSignEntry = remember(input) {
         (input.startsWith("+") || input.startsWith("-")) &&
-                input.substring(1).none { it in "+-×÷" }
+                input.substring(1).none { it in EXPRESSION_SYMBOLS }
     }
 
     val calculationResult = remember(input, hasExpressionOperators) {
         if (!hasExpressionOperators || input.isEmpty()) return@remember null
 
         val last = input.lastOrNull()
-        if (last != null && (last in "+-×÷" || last == '.')) {
+        if (last != null && (last in "+-×÷(" || last == '.')) {
             null
         } else {
             evaluateCalculation(input)
@@ -719,7 +736,7 @@ private fun EditingContent(
                 val leadingSign =
                     if (input.startsWith("+") || input.startsWith("-")) input[0].toString() else ""
                 val remaining = if (leadingSign.isNotEmpty()) input.substring(1) else input
-                val hasInnerOperators = remaining.any { it in "+-×÷" }
+                val hasInnerOperators = remaining.any { it in EXPRESSION_SYMBOLS }
 
                 val useLeadingSignOrder = leadingSign.isNotEmpty() && !hasInnerOperators
 
@@ -998,124 +1015,181 @@ private fun EditingContent(
 
             var lastPocketPicker by remember { mutableStateOf(pocketPicker) }
             if (pocketPicker != null) lastPocketPicker = pocketPicker
-            AnimatedContent(
-                targetState = pocketPicker != null,
-                transitionSpec = {
-                    fadeIn(tween(220, easing = EaseInOutQuad)) +
-                        slideInHorizontally(tween(220, easing = EaseInOutQuad)) { it / 4 } togetherWith
-                        fadeOut(tween(150, easing = EaseInOutQuad)) +
-                            slideOutHorizontally(tween(150, easing = EaseInOutQuad)) { it / 4 } using
-                        SizeTransform(clip = false)
-                },
-                contentAlignment = Alignment.BottomEnd,
-                label = "pocketCategorySwap",
+            var isRowEditing by remember { mutableStateOf(false) }
+            val trackRowEditing: (Boolean) -> Unit = { editing ->
+                isRowEditing = editing
+                onCategoryEditingChanged(editing)
+            }
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-            ) { showPockets ->
-                val picker = lastPocketPicker
-                if (showPockets && picker != null) {
-                    PocketChips(
-                        picker = picker,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(bottom = 26.dp),
-                    )
-                } else {
-                    if (categoryGridModeEnabled) {
-                        var isInlineNoteEditing by remember { mutableStateOf(false) }
-                        var isInlineCategoryEditing by remember { mutableStateOf(false) }
-                        Row(
+                verticalAlignment = Alignment.Bottom,
+            ) {
+                if (onBudgetSignSelected != null) {
+                    AnimatedVisibility(
+                        visible = !isRowEditing,
+                        enter = fadeIn(tween(220, easing = EaseInOutQuad)) +
+                            expandHorizontally(tween(220, easing = EaseInOutQuad)),
+                        exit = fadeOut(tween(150, easing = EaseInOutQuad)) +
+                            shrinkHorizontally(tween(150, easing = EaseInOutQuad)),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .padding(start = 24.dp, end = 8.dp, bottom = 26.dp)
+                                .heightIn(min = 44.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            BudgetSignToggle(
+                                adding = isAddingToBudget(input),
+                                onSelected = onBudgetSignSelected,
+                            )
+                        }
+                    }
+                }
+                AnimatedContent(
+                    targetState = pocketPicker != null,
+                    transitionSpec = {
+                        fadeIn(tween(220, easing = EaseInOutQuad)) +
+                            slideInHorizontally(tween(220, easing = EaseInOutQuad)) { it / 4 } togetherWith
+                            fadeOut(tween(150, easing = EaseInOutQuad)) +
+                                slideOutHorizontally(tween(150, easing = EaseInOutQuad)) { it / 4 } using
+                            SizeTransform(clip = false)
+                    },
+                    contentAlignment = Alignment.BottomEnd,
+                    label = "pocketCategorySwap",
+                    modifier = Modifier
+                        .weight(1f)
+                        .then(
+                            if (onBudgetSignSelected != null && !isRowEditing) {
+                                Modifier.fadeStartEdge(24.dp)
+                            } else {
+                                Modifier
+                            }
+                        ),
+                ) { showPockets ->
+                    val picker = lastPocketPicker
+                    if (showPockets && picker != null) {
+                        PocketChips(
+                            picker = picker,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(start = 24.dp, end = 24.dp, bottom = 26.dp),
-                            horizontalArrangement = Arrangement.End,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            if (extraNoteEnabled && !isInlineCategoryEditing) {
-                                EditableNoteTag(
-                                    currentNote = currentNote,
-                                    onNoteUpdate = onNoteUpdate,
-                                    editorFocusController = editorFocusController,
-                                    extendWidth = toolbarWidth,
-                                    onlyIcon = false,
-                                    onEdit = { editing ->
-                                        isInlineNoteEditing = editing
-                                        onCategoryEditingChanged(editing || isInlineCategoryEditing)
-                                    },
-                                )
-                            }
-                            if (!isInlineNoteEditing) {
+                                .padding(bottom = 26.dp),
+                        )
+                    } else {
+                        if (categoryGridModeEnabled) {
+                            var isInlineNoteEditing by remember { mutableStateOf(false) }
+                            var isInlineCategoryEditing by remember { mutableStateOf(false) }
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(start = 24.dp, end = 24.dp, bottom = 26.dp),
+                                horizontalArrangement = Arrangement.End,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
                                 if (extraNoteEnabled && !isInlineCategoryEditing) {
-                                    Spacer(Modifier.width(8.dp))
+                                    EditableNoteTag(
+                                        currentNote = currentNote,
+                                        onNoteUpdate = onNoteUpdate,
+                                        editorFocusController = editorFocusController,
+                                        extendWidth = toolbarWidth,
+                                        onlyIcon = false,
+                                        onEdit = { editing ->
+                                            isInlineNoteEditing = editing
+                                            trackRowEditing(editing || isInlineCategoryEditing)
+                                        },
+                                    )
                                 }
-                                EditableCategoryTag(
-                                    currentComment = currentComment,
-                                    tags = tags,
-                                    onCommentUpdate = onCommentUpdate,
-                                    editorFocusController = editorFocusController,
-                                    modifier = Modifier.let { m ->
+                                if (!isInlineNoteEditing) {
+                                    if (extraNoteEnabled && !isInlineCategoryEditing) {
+                                        Spacer(Modifier.width(8.dp))
+                                    }
+                                    EditableCategoryTag(
+                                        currentComment = currentComment,
+                                        tags = tags,
+                                        onCommentUpdate = onCommentUpdate,
+                                        editorFocusController = editorFocusController,
+                                        modifier = Modifier.let { m ->
+                                            if (tutorialBoxState != null) m.markForTutorial(
+                                                tutorialBoxState,
+                                                index = 3
+                                            ) else m
+                                        },
+                                        extendWidth = toolbarWidth,
+                                        onlyIcon = false,
+                                        onEdit = { editing ->
+                                            isInlineCategoryEditing = editing
+                                            trackRowEditing(editing || isInlineNoteEditing)
+                                        },
+                                        onDeleteTag = onDeleteTag,
+                                        directCategoryPopupEnabled = directCategoryPopupEnabled,
+                                        categoryGridModeEnabled = categoryGridModeEnabled,
+                                        isCategoryGridVisible = isCategoryGridVisible,
+                                        isCalculation = isCalculation,
+                                        onShowCategoryGrid = onShowCategoryGrid,
+                                        onHideCategoryGrid = onHideCategoryGrid,
+                                        onDisableCalculationMode = onDisableCalculationMode,
+                                        limits = limits,
+                                        splitInput = input,
+                                        currencyCode = currencyCode,
+                                    )
+                                }
+                            }
+                        } else {
+                            CategoryToolbar(
+                                tags = tags,
+                                currentComment = currentComment,
+                                stage = EditStage.EDIT_SPENT,
+                                onCommentUpdate = onCommentUpdate,
+                                currentNote = currentNote,
+                                onNoteUpdate = onNoteUpdate,
+                                extraNoteEnabled = extraNoteEnabled,
+                                onDeleteTag = onDeleteTag,
+                                onEditingChanged = trackRowEditing,
+                                editorFocusController = editorFocusController,
+                                directCategoryPopupEnabled = directCategoryPopupEnabled,
+                                categoryGridModeEnabled = categoryGridModeEnabled,
+                                isCategoryGridVisible = isCategoryGridVisible,
+                                isCalculation = isCalculation,
+                                onShowCategoryGrid = onShowCategoryGrid,
+                                onHideCategoryGrid = onHideCategoryGrid,
+                                onDisableCalculationMode = onDisableCalculationMode,
+                                limits = limits,
+                                splitInput = input,
+                                currencyCode = currencyCode,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(bottom = 26.dp)
+                                    .let { m ->
                                         if (tutorialBoxState != null) m.markForTutorial(
                                             tutorialBoxState,
                                             index = 3
                                         ) else m
                                     },
-                                    extendWidth = toolbarWidth,
-                                    onlyIcon = false,
-                                    onEdit = { editing ->
-                                        isInlineCategoryEditing = editing
-                                        onCategoryEditingChanged(editing || isInlineNoteEditing)
-                                    },
-                                    onDeleteTag = onDeleteTag,
-                                    directCategoryPopupEnabled = directCategoryPopupEnabled,
-                                    categoryGridModeEnabled = categoryGridModeEnabled,
-                                    isCategoryGridVisible = isCategoryGridVisible,
-                                    isCalculation = isCalculation,
-                                    onShowCategoryGrid = onShowCategoryGrid,
-                                    onHideCategoryGrid = onHideCategoryGrid,
-                                    onDisableCalculationMode = onDisableCalculationMode,
-                                    limits = limits,
-                                    splitInput = input,
-                                    currencyCode = currencyCode,
-                                )
-                            }
+                            )
                         }
-                    } else {
-                        CategoryToolbar(
-                            tags = tags,
-                            currentComment = currentComment,
-                            stage = EditStage.EDIT_SPENT,
-                            onCommentUpdate = onCommentUpdate,
-                            currentNote = currentNote,
-                            onNoteUpdate = onNoteUpdate,
-                            extraNoteEnabled = extraNoteEnabled,
-                            onDeleteTag = onDeleteTag,
-                            onEditingChanged = onCategoryEditingChanged,
-                            editorFocusController = editorFocusController,
-                            directCategoryPopupEnabled = directCategoryPopupEnabled,
-                            categoryGridModeEnabled = categoryGridModeEnabled,
-                            isCategoryGridVisible = isCategoryGridVisible,
-                            isCalculation = isCalculation,
-                            onShowCategoryGrid = onShowCategoryGrid,
-                            onHideCategoryGrid = onHideCategoryGrid,
-                            onDisableCalculationMode = onDisableCalculationMode,
-                            limits = limits,
-                            splitInput = input,
-                            currencyCode = currencyCode,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(bottom = 26.dp)
-                                .let { m ->
-                                    if (tutorialBoxState != null) m.markForTutorial(
-                                        tutorialBoxState,
-                                        index = 3
-                                    ) else m
-                                },
-                        )
                     }
                 }
             }
         }
     }
 }
+
+private fun Modifier.fadeStartEdge(width: Dp): Modifier =
+    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+        .drawWithContent {
+            drawContent()
+            val fade = width.toPx()
+            val brush = if (layoutDirection == LayoutDirection.Rtl) {
+                Brush.horizontalGradient(
+                    0f to Color.Black,
+                    1f to Color.Transparent,
+                    startX = size.width - fade,
+                    endX = size.width,
+                )
+            } else {
+                Brush.horizontalGradient(0f to Color.Transparent, 1f to Color.Black, startX = 0f, endX = fade)
+            }
+            drawRect(brush = brush, blendMode = BlendMode.DstIn)
+        }
 
 private class PocketPicker(
     val pockets: List<SavingsPocket>,
@@ -1164,6 +1238,7 @@ private fun SetAsideToggle(checked: Boolean, onCheckedChange: (Boolean) -> Unit)
 private fun IdleContent(
     onCreateCategory: suspend (String) -> Boolean = { true },
     newCategoryTagEnabled: Boolean = false,
+    onBudgetSignSelected: ((Boolean) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val cursorVisible = remember { mutableStateOf(true) }
@@ -1200,18 +1275,24 @@ private fun IdleContent(
                 )
             }
 
-            if (newCategoryTagEnabled) {
+            if (newCategoryTagEnabled || onBudgetSignSelected != null) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .heightIn(min = 44.dp)
                         .padding(start = 24.dp, end = 24.dp, bottom = 26.dp),
-                    horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    NewCategoryTag(
-                        onCreateCategory = onCreateCategory,
-                        extendWidth = tagWidth,
-                    )
+                    if (onBudgetSignSelected != null) {
+                        BudgetSignToggle(adding = false, onSelected = onBudgetSignSelected)
+                    }
+                    Spacer(Modifier.weight(1f))
+                    if (newCategoryTagEnabled) {
+                        NewCategoryTag(
+                            onCreateCategory = onCreateCategory,
+                            extendWidth = tagWidth,
+                        )
+                    }
                 }
             }
         }

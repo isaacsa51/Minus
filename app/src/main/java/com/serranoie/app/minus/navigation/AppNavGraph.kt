@@ -296,6 +296,8 @@ fun AppNavGraph(
                 onMaterialYouToggle = viewModel::onMaterialYouToggle,
                 onRoundedFontToggle = viewModel::onRoundedFontToggle,
                 onAmoledToggle = viewModel::onAmoledToggle,
+                onCalculatorNumpadLayoutToggle = viewModel::onCalculatorNumpadLayoutToggle,
+                onBudgetSignToggleToggle = viewModel::onBudgetSignToggleToggle,
                 onBack = { navController.popBackStack() }
             )
         }

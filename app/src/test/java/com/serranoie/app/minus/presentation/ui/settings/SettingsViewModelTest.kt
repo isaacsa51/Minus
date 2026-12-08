@@ -41,6 +41,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Before
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.math.BigDecimal
 
@@ -178,6 +179,20 @@ class SettingsViewModelTest {
     fun `onAmoledToggle flips the current value and persists it`() = runTest {
         newViewModel().onAmoledToggle()
         coVerify { settingsRepository.setAmoledEnabled(true) }
+    }
+
+    @Test
+    fun `onCalculatorNumpadLayoutToggle flips the current value and persists it`() = runTest {
+        newViewModel().onCalculatorNumpadLayoutToggle()
+        coVerify { settingsRepository.setCalculatorNumpadLayoutEnabled(true) }
+    }
+
+    @Test
+    fun `budget sign toggle is shown by default and the switch turns it off`() = runTest {
+        val viewModel = newViewModel()
+        assertTrue(viewModel.uiState.value.isBudgetSignToggleEnabled)
+        viewModel.onBudgetSignToggleToggle()
+        coVerify { settingsRepository.setBudgetSignToggleEnabled(false) }
     }
 
     @Test

@@ -83,6 +83,56 @@ class EditorScreenshotTest {
     }
 
     @Test
+    fun editorIdleWithBudgetSignToggle() {
+        Locale.setDefault(Locale.US)
+
+        paparazzi.snapshot {
+            MinusTheme {
+                Editor(
+                    onSetCategoryLimit = null,
+                    uiState = sampleBudgetUiState(),
+                    animState = AnimState.IDLE,
+                    onFocus = {},
+                    onOpenHistory = {},
+                    onOpenSettings = {},
+                    onCommentClick = {},
+                    onFinishBudgetEarly = {},
+                    onBudgetSignSelected = {},
+                    newCategoryTagEnabled = true,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+        }
+    }
+
+    @Test
+    fun editorEditingWithBudgetSignToggle() {
+        Locale.setDefault(Locale.US)
+
+        paparazzi.snapshot {
+            MinusTheme {
+                Editor(
+                    onSetCategoryLimit = null,
+                    uiState = sampleBudgetUiState().copy(
+                        numpadInput = "+250",
+                        isNumpadValid = true,
+                        animState = AnimState.EDITING,
+                        tags = listOf("food", "work"),
+                    ),
+                    animState = AnimState.EDITING,
+                    onFocus = {},
+                    onOpenHistory = {},
+                    onOpenSettings = {},
+                    onCommentClick = {},
+                    onFinishBudgetEarly = {},
+                    onBudgetSignSelected = {},
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+        }
+    }
+
+    @Test
     fun editorSetAsideWithSeveralPockets() {
         Locale.setDefault(Locale.US)
 

@@ -121,6 +121,92 @@ class NumpadControllerTest {
         assertThat(changes).containsExactly(NumpadChange.InputChanged(""))
     }
 
+    private fun NumpadController.type(vararg keys: Any) = keys.forEach { key ->
+        val intent = when (key) {
+            is Int -> NumpadIntent.NumberTapped(key.toString())
+            '.' -> NumpadIntent.DotTapped
+            else -> NumpadIntent.OperatorTapped(key as Char)
+        }
+        process(intent, currentIsCalculation = isCalculation.value)
+    }
+
+    @Test
+    fun `parentheses key opens on empty input and turns calculation mode on`() {
+        val controller = newController()
+        controller.type('(')
+        assertThat(controller.input.value).isEqualTo("(")
+        assertThat(controller.isCalculation.value).isTrue()
+    }
+
+    @Test
+    fun `parentheses key closes an open group after a number`() {
+        val controller = newController()
+        controller.type('(', 2, '+', 3, '(')
+        assertThat(controller.input.value).isEqualTo("(2+3)")
+    }
+
+    @Test
+    fun `parentheses key after a closed group or number multiplies a new group`() {
+        val controller = newController()
+        controller.type(5, '(')
+        assertThat(controller.input.value).isEqualTo("5×(")
+        controller.type(2, '(', '(')
+        assertThat(controller.input.value).isEqualTo("5×(2)×(")
+    }
+
+    @Test
+    fun `parentheses key after an operator opens a group`() {
+        val controller = newController()
+        controller.type(5, '+', '(')
+        assertThat(controller.input.value).isEqualTo("5+(")
+    }
+
+    @Test
+    fun `percent only follows a number or closed group`() {
+        val controller = newController()
+        controller.type('%')
+        assertThat(controller.input.value).isEqualTo("")
+        controller.type(2, '+', '%')
+        assertThat(controller.input.value).isEqualTo("2+")
+    }
+
+    @Test
+    fun `percent is appended after a number and a digit after it multiplies`() {
+        val controller = newController()
+        controller.type(2, 0, '%')
+        assertThat(controller.input.value).isEqualTo("20%")
+        controller.type('%')
+        assertThat(controller.input.value).isEqualTo("20%")
+        controller.type(3)
+        assertThat(controller.input.value).isEqualTo("20%×3")
+    }
+
+    @Test
+    fun `multiply and divide cannot open a group but minus can`() {
+        val controller = newController()
+        controller.type('(', '×')
+        assertThat(controller.input.value).isEqualTo("(")
+        controller.type('-', 4)
+        assertThat(controller.input.value).isEqualTo("(-4")
+    }
+
+    @Test
+    fun `dot after a closing parenthesis or percent is ignored and after opening starts zero`() {
+        val controller = newController()
+        controller.type('(', '.')
+        assertThat(controller.input.value).isEqualTo("(0.")
+        controller.type(5, '(', '.')
+        assertThat(controller.input.value).isEqualTo("(0.5)")
+    }
+
+    @Test
+    fun `equals evaluates percent and parentheses`() {
+        val controller = newController()
+        controller.type(2, 0, 0, '+', 1, 0, '%')
+        controller.process(NumpadIntent.EqualsTapped, currentIsCalculation = true)
+        assertThat(controller.input.value).isEqualTo("220")
+    }
+
     @Test
     fun `when_operator_tapped_on_non_empty_input_then_operator_is_appended_and_calculation_mode_is_set`() {
         val controller = newController()

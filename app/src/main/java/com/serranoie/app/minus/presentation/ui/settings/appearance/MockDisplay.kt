@@ -112,7 +112,7 @@ private fun MockDashboardScreen(state: SettingsUiState) {
 }
 
 @Composable
-private fun MockNumpadScreen(state: SettingsUiState) {
+internal fun MockNumpadScreen(state: SettingsUiState) {
     AppearanceMockupContainer(state) { targetState ->
         Column(
             modifier = Modifier
@@ -190,7 +190,9 @@ private fun MockNumpadScreen(state: SettingsUiState) {
 
             Spacer(Modifier.weight(1f))
 
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (targetState.isCalculatorNumpadLayoutEnabled) {
+                MockCalculatorKeys()
+            } else Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -288,6 +290,74 @@ private fun MockNumpadScreen(state: SettingsUiState) {
                                 modifier = Modifier.size(16.dp)
                             )
                         }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MockCalculatorKeys() {
+    val colors = MaterialTheme.colorScheme
+    val digit = colors.surfaceContainerHigh.copy(alpha = 0.5f)
+    val operator = colors.secondaryContainer.copy(alpha = 0.5f)
+    val keyRows = listOf(
+        listOf(1f to operator, 1f to operator, 1f to operator, 1f to operator),
+        listOf(1f to digit, 1f to digit, 1f to digit, 1f to operator),
+        listOf(1f to digit, 1f to digit, 1f to digit, 1f to operator),
+        listOf(1f to digit, 1f to digit, 1f to digit, 1f to operator),
+        listOf(1f to digit, 1f to digit, 1f to colors.tertiaryContainer.copy(alpha = 0.5f)),
+    )
+
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            listOf(colors.primary, colors.surfaceContainerHigh).forEachIndexed { index, color ->
+                val outer = 10.dp
+                val inner = 3.dp
+                Box(
+                    modifier = Modifier
+                        .width(22.dp)
+                        .height(14.dp)
+                        .background(
+                            color,
+                            if (index == 0) {
+                                RoundedCornerShape(outer, inner, inner, outer)
+                            } else {
+                                RoundedCornerShape(inner, outer, outer, inner)
+                            }
+                        )
+                )
+            }
+        }
+
+        keyRows.forEachIndexed { rowIndex, keys ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                keys.forEach { (weight, color) ->
+                    Box(
+                        modifier = Modifier
+                            .weight(weight)
+                            .height(28.dp)
+                            .background(color, CircleShape)
+                    )
+                }
+                if (rowIndex == keyRows.lastIndex) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(28.dp)
+                            .background(colors.primaryContainer, CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            Icons.Default.Check,
+                            null,
+                            tint = colors.primary,
+                            modifier = Modifier.size(14.dp)
+                        )
                     }
                 }
             }

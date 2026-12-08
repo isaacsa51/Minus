@@ -3,8 +3,10 @@ package com.serranoie.app.minus.presentation.util.font
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.text.Paragraph
 import androidx.compose.ui.text.ParagraphIntrinsics
 import androidx.compose.ui.text.TextStyle
@@ -57,38 +59,39 @@ fun calcAdaptiveFont(
     if (text.isEmpty()) return maxFontSize
 
     val density = LocalDensity.current
-    val resolver = createFontFamilyResolver(LocalContext.current)
-    val minPx = with(density) { minFontSize.toPx() }
-    val maxPx = with(density) { maxFontSize.toPx() }
+    val resolver = LocalFontFamilyResolver.current
+    return remember(width, minFontSize, maxFontSize, text, style, density, resolver) {
+        val minPx = with(density) { minFontSize.toPx() }
+        val maxPx = with(density) { maxFontSize.toPx() }
 
-    fun fits(fontPx: Float): Boolean {
-        if (fontPx <= 0f) return true
-        val fontSp = with(density) { fontPx.toSp() }
-        val intrinsics = ParagraphIntrinsics(
-            text = text,
-            style = style.copy(fontSize = fontSp),
-            density = density,
-            fontFamilyResolver = resolver
-        )
-        return intrinsics.maxIntrinsicWidth <= width
-    }
-
-    var low = minPx
-    var high = maxPx
-    var best = minPx
-
-    // Binary search for the largest font that fits width.
-    repeat(14) {
-        val mid = (low + high) / 2f
-        if (fits(mid)) {
-            best = mid
-            low = mid
-        } else {
-            high = mid
+        fun fits(fontPx: Float): Boolean {
+            if (fontPx <= 0f) return true
+            val fontSp = with(density) { fontPx.toSp() }
+            val intrinsics = ParagraphIntrinsics(
+                text = text,
+                style = style.copy(fontSize = fontSp),
+                density = density,
+                fontFamilyResolver = resolver
+            )
+            return intrinsics.maxIntrinsicWidth <= width
         }
-    }
 
-    return with(density) { best.toSp() }
+        var low = minPx
+        var high = maxPx
+        var best = minPx
+
+        repeat(14) {
+            val mid = (low + high) / 2f
+            if (fits(mid)) {
+                best = mid
+                low = mid
+            } else {
+                high = mid
+            }
+        }
+
+        with(density) { best.toSp() }
+    }
 }
 
 @Stable
