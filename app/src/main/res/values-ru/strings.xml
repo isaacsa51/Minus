@@ -451,12 +451,12 @@
     <string name="settings_material_you_subtitle">Подбирать цвета приложения по обоям</string>
     <string name="settings_amoled_title">Тема AMOLED</string>
     <string name="settings_amoled_subtitle">Чисто чёрный фон и поверхности в тёмной теме</string>
-    <string name="settings_calculator_numpad_title">Calculator-style numpad</string>
-    <string name="settings_calculator_numpad_subtitle">Lay out the numpad like Google Calculator with operators always visible. Only the layout changes, saving works the same</string>
-    <string name="settings_budget_sign_toggle_title">Show − / + buttons</string>
-    <string name="settings_budget_sign_toggle_subtitle">Pick whether an entry subtracts from or adds to your budget, next to the categories</string>
-    <string name="numpad_budget_subtract">Subtract from budget</string>
-    <string name="numpad_budget_add">Add to budget</string>
+    <string name="settings_calculator_numpad_title">Клавиатура в стиле калькулятора</string>
+    <string name="settings_calculator_numpad_subtitle">Располагает цифровую клавиатуру как в Google Калькуляторе, операторы всегда видны. Меняется только раскладка, сохранение работает так же</string>
+    <string name="settings_budget_sign_toggle_title">Показывать кнопки − / +</string>
+    <string name="settings_budget_sign_toggle_subtitle">Выбирайте рядом с категориями, вычитается запись из бюджета или добавляется к нему</string>
+    <string name="numpad_budget_subtract">Вычесть из бюджета</string>
+    <string name="numpad_budget_add">Добавить к бюджету</string>
     <string name="settings_censor_mode_title">Режим конфиденциальности</string>
     <string name="settings_censor_mode_subtitle">Скрывать и размывать все суммы в приложении</string>
     <string name="settings_feature_credit_toggle_title">Оплата кредитной картой</string>
@@ -542,6 +542,7 @@
     <string name="settings_what_is_this_for">Для чего это?</string>
     <string name="settings_version_title">Версия</string>
     <string name="settings_version_metadata_copied">Сведения о приложении и устройстве скопированы</string>
+    <string name="settings_demo_data_loaded">Демо-данные загружены</string>
     <!-- Bug Report -->
     <string name="bug_report_title">Обратная связь</string>
     <string name="bug_report_type_label">Тип обращения</string>
