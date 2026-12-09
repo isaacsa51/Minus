@@ -36,6 +36,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -116,25 +117,11 @@ fun SwipeActions(
         }
 
         val state = rememberSwipeToDismissBoxState(
-            confirmValueChange = { value ->
-                if (!currentEnabled) return@rememberSwipeToDismissBoxState false
-                when (value) {
-                    SwipeToDismissBoxValue.EndToStart -> {
-                        if (currentStartActionsConfig == DefaultSwipeActionsConfig) return@rememberSwipeToDismissBoxState false
-                        currentStartActionsConfig.onDismiss()
-                        currentStartActionsConfig.stayDismissed
-                    }
-
-                    SwipeToDismissBoxValue.StartToEnd -> {
-                        if (currentEndActionsConfig == DefaultSwipeActionsConfig) return@rememberSwipeToDismissBoxState false
-                        currentEndActionsConfig.onDismiss()
-                        currentEndActionsConfig.stayDismissed
-                    }
-
-                    else -> false
-                }
+            positionalThreshold = { totalDistance ->
+                totalDistance * minOf(currentStartActionsConfig.threshold, currentEndActionsConfig.threshold)
             }
         )
+        val scope = rememberCoroutineScope()
 
         var showingTutorial by remember { mutableStateOf(showTutorial) }
 
@@ -168,6 +155,19 @@ fun SwipeActions(
                 },
             enableDismissFromStartToEnd = currentEnabled && currentEndActionsConfig != DefaultSwipeActionsConfig,
             enableDismissFromEndToStart = currentEnabled && currentStartActionsConfig != DefaultSwipeActionsConfig,
+            onDismiss = { direction ->
+                val config = when (direction) {
+                    SwipeToDismissBoxValue.EndToStart -> currentStartActionsConfig
+                    SwipeToDismissBoxValue.StartToEnd -> currentEndActionsConfig
+                    SwipeToDismissBoxValue.Settled -> null
+                }
+                if (config == null || !currentEnabled || config == DefaultSwipeActionsConfig) {
+                    scope.launch { state.reset() }
+                } else {
+                    config.onDismiss()
+                    if (!config.stayDismissed) scope.launch { state.reset() }
+                }
+            },
             backgroundContent = {
                 val direction = state.dismissDirection
                 val isActivating = willDismissDirection != null
