@@ -3,7 +3,7 @@
     <ExternalSystemSettings>
       <option name="env">
         <map>
-          <entry key="ANDROID_SERIAL" value="adb-46061FDAS005ZH-yEglUb._adb-tls-connect._tcp" />
+          <entry key="ANDROID_SERIAL" value="192.168.100.47:5555" />
         </map>
       </option>
       <option name="executionName" />

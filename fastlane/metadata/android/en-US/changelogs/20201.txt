@@ -1,0 +1,1 @@
+- fix: trigger action on transaction when lifting finger
