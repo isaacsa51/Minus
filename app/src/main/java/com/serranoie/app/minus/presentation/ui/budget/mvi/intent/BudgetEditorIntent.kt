@@ -8,9 +8,10 @@ import com.serranoie.app.minus.presentation.ui.editor.AnimState
 import com.serranoie.app.minus.presentation.ui.editor.EditMode
 import java.math.BigDecimal
 import java.time.LocalDate
+import java.time.LocalDateTime
 
 sealed interface BudgetEditorIntent : BudgetUiIntent {
-    data class DateSelected(val date: LocalDate) : BudgetEditorIntent
+    data class EntryDateTimeSelected(val dateTime: LocalDateTime?) : BudgetEditorIntent
     data class UpdateSettings(val settings: BudgetSettings) : BudgetEditorIntent
     data class SetEditMode(val mode: EditMode) : BudgetEditorIntent
     data class SetAnimState(val state: AnimState) : BudgetEditorIntent

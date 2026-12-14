@@ -17,6 +17,7 @@ import org.junit.Rule
 import org.junit.Test
 import java.math.BigDecimal
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.util.Locale
 
 class EditorScreenshotTest {
@@ -126,6 +127,35 @@ class EditorScreenshotTest {
                     onCommentClick = {},
                     onFinishBudgetEarly = {},
                     onBudgetSignSelected = {},
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+        }
+    }
+
+    @Test
+    fun editorEditingWithEntryDateTime() {
+        Locale.setDefault(Locale.US)
+
+        paparazzi.snapshot {
+            MinusTheme {
+                Editor(
+                    onSetCategoryLimit = null,
+                    uiState = sampleBudgetUiState().copy(
+                        numpadInput = "250",
+                        isNumpadValid = true,
+                        animState = AnimState.EDITING,
+                        tags = listOf("food", "work"),
+                        entryDateTime = LocalDateTime.of(2026, 1, 10, 13, 0),
+                    ),
+                    animState = AnimState.EDITING,
+                    onFocus = {},
+                    onOpenHistory = {},
+                    onOpenSettings = {},
+                    onCommentClick = {},
+                    onFinishBudgetEarly = {},
+                    onBudgetSignSelected = {},
+                    onEntryDateTimeSelected = {},
                     modifier = Modifier.fillMaxSize(),
                 )
             }
@@ -275,7 +305,6 @@ class EditorScreenshotTest {
             totalSpentInPeriod = BigDecimal("522.45"),
         ),
         transactions = emptyList(),
-        selectedDate = LocalDate.of(2026, 1, 15),
         currentPeriodStartedAtMillis = LocalDate.of(2026, 1, 1).toEpochDay(),
         currentPeriodId = 7L,
     )

@@ -163,6 +163,7 @@ fun MainScreenContent(
     val newCategoryTagEnabled = mainScreenState.newCategoryTagEnabled
     val calculatorNumpadLayoutEnabled = mainScreenState.calculatorNumpadLayoutEnabled
     val budgetSignToggleEnabled = mainScreenState.budgetSignToggleEnabled
+    val entryDateTimePickerEnabled = mainScreenState.entryDateTimePickerEnabled
     val showBudgetPeriodSheet = mainScreenState.showBudgetPeriodSheet
     val forceBudgetPeriodSheetSetup = mainScreenState.forceBudgetPeriodSheetSetup
     val selectedViewPeriod = budgetUiState.budgetSettings.resolveViewPeriod(mainScreenState.selectedViewPeriod)
@@ -400,6 +401,7 @@ fun MainScreenContent(
                             newCategoryTagEnabled,
                             calculatorNumpadLayoutEnabled,
                             budgetSignToggleEnabled,
+                            entryDateTimePickerEnabled,
                         ) {
                             MainScreenFeatureFlags(
                                 showCreditQuickToggleFeature = showCreditQuickToggleFeature,
@@ -409,6 +411,7 @@ fun MainScreenContent(
                                 newCategoryTagEnabled = newCategoryTagEnabled,
                                 calculatorNumpadLayoutEnabled = calculatorNumpadLayoutEnabled,
                                 budgetSignToggleEnabled = budgetSignToggleEnabled,
+                                entryDateTimePickerEnabled = entryDateTimePickerEnabled,
                             )
                         }
 
@@ -477,6 +480,7 @@ fun MainScreenContent(
                             newCategoryTagEnabled,
                             calculatorNumpadLayoutEnabled,
                             budgetSignToggleEnabled,
+                            entryDateTimePickerEnabled,
                         ) {
                             MainScreenFeatureFlags(
                                 showCreditQuickToggleFeature = showCreditQuickToggleFeature,
@@ -486,6 +490,7 @@ fun MainScreenContent(
                                 newCategoryTagEnabled = newCategoryTagEnabled,
                                 calculatorNumpadLayoutEnabled = calculatorNumpadLayoutEnabled,
                                 budgetSignToggleEnabled = budgetSignToggleEnabled,
+                                entryDateTimePickerEnabled = entryDateTimePickerEnabled,
                             )
                         }
 
@@ -1703,6 +1708,11 @@ private fun MainScreenEditorSection(
                 MainScreenUiIntent.ProcessBudgetEditorIntent(
                     BudgetEditorIntent.SetSetAsideEnabled(enabled),
                 ),
+            )
+        },
+        onEntryDateTimeSelected = if (!featureFlags.entryDateTimePickerEnabled) null else { dateTime ->
+            actions.onProcessIntent(
+                MainScreenUiIntent.ProcessBudgetEditorIntent(BudgetEditorIntent.EntryDateTimeSelected(dateTime)),
             )
         },
         onBudgetSignSelected = if (!featureFlags.budgetSignToggleEnabled) null else { adding ->

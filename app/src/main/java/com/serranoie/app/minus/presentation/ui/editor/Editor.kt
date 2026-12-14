@@ -155,6 +155,10 @@ import java.time.LocalDate
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.serranoie.app.minus.presentation.ui.history.edit.TransactionDateTimeRow
+import com.serranoie.app.minus.presentation.ui.history.edit.dialogs.EditDatePickerDialog
+import com.serranoie.app.minus.presentation.ui.history.edit.dialogs.EditTimePickerDialog
+import java.time.LocalDateTime
 
 private val EditorFontSize = 96.sp
 private const val EditorSymbolScale = 0.45f
@@ -203,6 +207,7 @@ fun Editor(
     onSetAsideToggle: (Boolean) -> Unit = {},
     onPocketSelected: (Long) -> Unit = {},
     onBudgetSignSelected: ((Boolean) -> Unit)? = null,
+    onEntryDateTimeSelected: ((LocalDateTime) -> Unit)? = null,
     showCreditQuickToggleFeature: Boolean = false,
     extraNoteEnabled: Boolean = false,
     newCategoryTagEnabled: Boolean = false,
@@ -610,6 +615,15 @@ fun Editor(
                     onApply = onApply,
                     tutorialBoxState = tutorialBoxState,
                     onBudgetSignSelected = onBudgetSignSelected,
+                    entryDateTimePicker = onEntryDateTimeSelected?.let { onSelected ->
+                        val today = LocalDate.now()
+                        EntryDateTimePicker(
+                            dateTime = uiState.entryDateTime ?: LocalDateTime.now(),
+                            minDate = uiState.budgetSettings?.startDate,
+                            maxDate = uiState.budgetSettings?.let { minOf(today, it.getPeriodEndDate(today)) } ?: today,
+                            onSelected = onSelected,
+                        )
+                    },
                     pocketPicker = if (uiState.isSetAsideEnabled) {
                         PocketPicker(uiState.pockets, uiState.selectedPocketId, onPocketSelected)
                     } else {
@@ -702,6 +716,7 @@ private fun EditingContent(
     onApply: () -> Unit = {},
     tutorialBoxState: TutorialBoxState? = null,
     onBudgetSignSelected: ((Boolean) -> Unit)? = null,
+    entryDateTimePicker: EntryDateTimePicker? = null,
     pocketPicker: PocketPicker? = null,
     modifier: Modifier = Modifier
 ) {
@@ -911,6 +926,15 @@ private fun EditingContent(
         Column(
             modifier = Modifier.fillMaxSize()
         ) {
+            if (entryDateTimePicker != null) {
+                EntryDateTimeRow(
+                    picker = entryDateTimePicker,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 4.dp),
+                )
+            }
+
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1169,7 +1193,58 @@ private fun EditingContent(
                     }
                 }
             }
+
         }
+    }
+}
+
+private data class EntryDateTimePicker(
+    val dateTime: LocalDateTime,
+    val minDate: LocalDate?,
+    val maxDate: LocalDate,
+    val onSelected: (LocalDateTime) -> Unit,
+)
+
+@Composable
+private fun EntryDateTimeRow(picker: EntryDateTimePicker, modifier: Modifier = Modifier) {
+    var showDatePicker by remember { mutableStateOf(false) }
+    var showTimePicker by remember { mutableStateOf(false) }
+    val date = picker.dateTime.toLocalDate()
+    val time = picker.dateTime.toLocalTime()
+
+    TransactionDateTimeRow(
+        date = date,
+        time = time,
+        onDateClick = { showDatePicker = true },
+        onTimeClick = { showTimePicker = true },
+        today = LocalDate.now(),
+        fillWidth = true,
+        modifier = modifier,
+    )
+
+    if (showDatePicker) {
+        EditDatePickerDialog(
+            initialDate = date,
+            minDate = picker.minDate,
+            maxDate = picker.maxDate,
+            onDismiss = { showDatePicker = false },
+            onDateSelected = { selected ->
+                picker.onSelected(selected.atTime(time))
+                showDatePicker = false
+            },
+        )
+    }
+
+    if (showTimePicker) {
+        EditTimePickerDialog(
+            initialHour = time.hour,
+            initialMinute = time.minute,
+            onDismiss = { showTimePicker = false },
+            onTimeSelected = { hour, minute ->
+                picker.onSelected(date.atTime(hour, minute))
+                showTimePicker = false
+            },
+        )
     }
 }
 

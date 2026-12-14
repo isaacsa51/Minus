@@ -3,6 +3,7 @@ package com.serranoie.app.minus.presentation.ui.history.edit.dialogs
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
@@ -28,7 +29,13 @@ internal fun EditDatePickerDialog(
     val datePickerState = rememberDatePickerState(
         initialSelectedDateMillis = initialDate.atStartOfDay(ZoneOffset.UTC)
             .toInstant()
-            .toEpochMilli()
+            .toEpochMilli(),
+        selectableDates = object : SelectableDates {
+            override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+                val date = Instant.ofEpochMilli(utcTimeMillis).atZone(ZoneOffset.UTC).toLocalDate()
+                return (minDate == null || !date.isBefore(minDate)) && (maxDate == null || !date.isAfter(maxDate))
+            }
+        },
     )
 
     DatePickerDialog(
@@ -56,9 +63,6 @@ internal fun EditDatePickerDialog(
         DatePicker(state = datePickerState)
         PersianDateCaption(datePickerState.selectedDateMillis)
     }
-
-    @Suppress("UNUSED_VARIABLE")
-    val unused = listOf(minDate, maxDate)
 }
 
 

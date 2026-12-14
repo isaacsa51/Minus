@@ -64,6 +64,7 @@ interface SettingsRepository {
     suspend fun setCalculatorNumpadLayoutEnabled(enabled: Boolean)
 
     suspend fun setBudgetSignToggleEnabled(enabled: Boolean)
+    suspend fun setEntryDateTimePickerEnabled(enabled: Boolean)
 
     suspend fun setCreditQuickToggleEnabled(enabled: Boolean)
 

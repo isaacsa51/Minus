@@ -279,6 +279,94 @@ class BudgetViewModelTest {
     }
 
     @Test
+    fun entry_date_time_freezes_when_typing_starts_and_clears_after_saving() = runTest {
+        coEvery {
+            transactionHandler.applyTransaction(any(), any(), any(), any(), any(), any(), any(), any(), any())
+        } returns ApplyTransactionResult.Added(normalizedInput = "50", transactionId = 1L)
+        val viewModel = newViewModel()
+
+        viewModel.uiState.test {
+            val idle = awaitCondition { it.numpadInput == "" }
+            assertThat(idle.entryDateTime).isNull()
+            viewModel.processIntent(BudgetNumpadIntent.NumberTapped("5"))
+            val opened = awaitCondition { it.numpadInput == "5" }
+            assertThat(opened.entryDateTime).isNotNull()
+            viewModel.processIntent(BudgetNumpadIntent.NumberTapped("0"))
+            val typing = awaitCondition { it.numpadInput == "50" }
+            assertThat(typing.entryDateTime).isEqualTo(opened.entryDateTime)
+            viewModel.processIntent(BudgetNumpadIntent.ApplyTapped)
+            val saved = awaitCondition { it.numpadInput == "" }
+            assertThat(saved.entryDateTime).isNull()
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun applying_with_the_entry_date_time_setting_on_saves_the_picked_date_time() = runTest {
+        every { settingsRepository.observeSettings() } returns
+            MutableStateFlow(UserSettings.DEFAULT.copy(entryDateTimePickerEnabled = true))
+        coEvery {
+            transactionHandler.applyTransaction(any(), any(), any(), any(), any(), any(), any(), any(), any())
+        } returns ApplyTransactionResult.Added(normalizedInput = "5", transactionId = 1L)
+        val picked = LocalDateTime.of(2026, 1, 10, 13, 0)
+        val viewModel = newViewModel()
+
+        viewModel.uiState.test {
+            awaitCondition { it.numpadInput == "" }
+            viewModel.processIntent(BudgetNumpadIntent.NumberTapped("5"))
+            awaitCondition { it.numpadInput == "5" }
+            viewModel.processIntent(BudgetEditorIntent.EntryDateTimeSelected(picked))
+            viewModel.processIntent(BudgetNumpadIntent.ApplyTapped)
+            awaitCondition { it.numpadInput == "" }
+            cancelAndIgnoreRemainingEvents()
+        }
+        coVerify {
+            transactionHandler.applyTransaction(
+                input = "5",
+                isCalculation = any(),
+                isRecurrentEnabled = any(),
+                isCreditEnabled = any(),
+                comment = any(),
+                note = any(),
+                budgetSettings = any(),
+                resolveActivePeriodId = any(),
+                dateTime = picked,
+            )
+        }
+    }
+
+    @Test
+    fun applying_with_the_entry_date_time_setting_off_saves_now() = runTest {
+        coEvery {
+            transactionHandler.applyTransaction(any(), any(), any(), any(), any(), any(), any(), any(), any())
+        } returns ApplyTransactionResult.Added(normalizedInput = "5", transactionId = 1L)
+        val viewModel = newViewModel()
+
+        viewModel.uiState.test {
+            awaitCondition { it.numpadInput == "" }
+            viewModel.processIntent(BudgetNumpadIntent.NumberTapped("5"))
+            awaitCondition { it.numpadInput == "5" }
+            viewModel.processIntent(BudgetEditorIntent.EntryDateTimeSelected(LocalDateTime.of(2026, 1, 10, 13, 0)))
+            viewModel.processIntent(BudgetNumpadIntent.ApplyTapped)
+            awaitCondition { it.numpadInput == "" }
+            cancelAndIgnoreRemainingEvents()
+        }
+        coVerify {
+            transactionHandler.applyTransaction(
+                input = "5",
+                isCalculation = any(),
+                isRecurrentEnabled = any(),
+                isCreditEnabled = any(),
+                comment = any(),
+                note = any(),
+                budgetSettings = any(),
+                resolveActivePeriodId = any(),
+                dateTime = null,
+            )
+        }
+    }
+
+    @Test
     fun when_number_tapped_intent_is_processed_then_numpad_input_is_updated() = runTest {
         val viewModel = newViewModel()
 

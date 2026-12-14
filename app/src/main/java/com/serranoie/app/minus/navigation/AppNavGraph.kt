@@ -298,6 +298,7 @@ fun AppNavGraph(
                 onAmoledToggle = viewModel::onAmoledToggle,
                 onCalculatorNumpadLayoutToggle = viewModel::onCalculatorNumpadLayoutToggle,
                 onBudgetSignToggleToggle = viewModel::onBudgetSignToggleToggle,
+                onEntryDateTimePickerToggle = viewModel::onEntryDateTimePickerToggle,
                 onBack = { navController.popBackStack() }
             )
         }

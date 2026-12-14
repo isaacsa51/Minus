@@ -31,6 +31,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Brightness4
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Contrast
+import androidx.compose.material.icons.filled.EditCalendar
 import androidx.compose.material.icons.filled.Exposure
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Language
@@ -107,6 +108,7 @@ fun AppearanceOptionsScreen(
     onAmoledToggle: () -> Unit,
     onCalculatorNumpadLayoutToggle: () -> Unit = {},
     onBudgetSignToggleToggle: () -> Unit = {},
+    onEntryDateTimePickerToggle: () -> Unit = {},
     onBack: () -> Unit
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
@@ -205,8 +207,18 @@ fun AppearanceOptionsScreen(
                         description = stringResource(R.string.settings_budget_sign_toggle_subtitle),
                         checked = state.isBudgetSignToggleEnabled,
                         onToggle = onBudgetSignToggleToggle,
-                        position = PaddedListItemPosition.Last,
+                        position = PaddedListItemPosition.Middle,
                         modifier = Modifier.testTag("AppearanceBudgetSignToggleItem"),
+                        expandDescription = false,
+                    )
+                    SettingsToggleItem(
+                        icon = Icons.Default.EditCalendar,
+                        title = stringResource(R.string.settings_entry_date_time_title),
+                        description = stringResource(R.string.settings_entry_date_time_subtitle),
+                        checked = state.isEntryDateTimePickerEnabled,
+                        onToggle = onEntryDateTimePickerToggle,
+                        position = PaddedListItemPosition.Last,
+                        modifier = Modifier.testTag("AppearanceEntryDateTimeItem"),
                         expandDescription = false,
                     )
                 }

@@ -68,6 +68,7 @@ data class SettingsUiState(
     val isAmoledEnabled: Boolean = false,
     val isCalculatorNumpadLayoutEnabled: Boolean = false,
     val isBudgetSignToggleEnabled: Boolean = true,
+    val isEntryDateTimePickerEnabled: Boolean = false,
     val isCreditQuickToggleEnabled: Boolean = false,
     val showPastTransactions: Boolean = true,
     val isCategoryPickerDirectPopupEnabled: Boolean = false,
@@ -160,6 +161,7 @@ class SettingsViewModel @Inject constructor(
             isAmoledEnabled = settings.isAmoledEnabled,
             isCalculatorNumpadLayoutEnabled = settings.calculatorNumpadLayoutEnabled,
             isBudgetSignToggleEnabled = settings.budgetSignToggleEnabled,
+            isEntryDateTimePickerEnabled = settings.entryDateTimePickerEnabled,
             isCreditQuickToggleEnabled = settings.isCreditQuickToggleEnabled,
             showPastTransactions = settings.showPastTransactions,
             isCategoryPickerDirectPopupEnabled = settings.categoryPickerDirectPopupEnabled,
@@ -365,6 +367,13 @@ class SettingsViewModel @Inject constructor(
         val newValue = !uiState.value.isBudgetSignToggleEnabled
         viewModelScope.launch {
             settingsRepository.setBudgetSignToggleEnabled(newValue)
+        }
+    }
+
+    fun onEntryDateTimePickerToggle() {
+        val newValue = !uiState.value.isEntryDateTimePickerEnabled
+        viewModelScope.launch {
+            settingsRepository.setEntryDateTimePickerEnabled(newValue)
         }
     }
 
