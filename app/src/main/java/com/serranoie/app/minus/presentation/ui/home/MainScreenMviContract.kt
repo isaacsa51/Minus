@@ -82,6 +82,7 @@ data class MainScreenUiState(
     val newCategoryTagEnabled: Boolean = false,
     val calculatorNumpadLayoutEnabled: Boolean = false,
     val budgetSignToggleEnabled: Boolean = true,
+    val entryDateTimePickerEnabled: Boolean = false,
 )
 
 data class MainScreenActions(
@@ -107,6 +108,7 @@ data class MainScreenFeatureFlags(
     val newCategoryTagEnabled: Boolean,
     val calculatorNumpadLayoutEnabled: Boolean = false,
     val budgetSignToggleEnabled: Boolean = true,
+    val entryDateTimePickerEnabled: Boolean = false,
 )
 
 data class MainScreenBudgetPeriodState(

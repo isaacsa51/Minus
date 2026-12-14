@@ -44,6 +44,7 @@ class TransactionActionsControllerTest {
             note: String,
             budgetSettings: BudgetSettings?,
             resolveActivePeriodId: suspend () -> Long,
+            dateTime: LocalDateTime?,
         ): ApplyTransactionResult = applyResult
 
         override suspend fun applyRecurrent(

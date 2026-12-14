@@ -41,6 +41,7 @@ data class UserSettings(
     val isAmoledEnabled: Boolean = false,
     val calculatorNumpadLayoutEnabled: Boolean = false,
     val budgetSignToggleEnabled: Boolean = true,
+    val entryDateTimePickerEnabled: Boolean = false,
     val periodMappingMode: PeriodMappingMode = PeriodMappingMode.ACTIVE_BUDGET,
     val budgetSplitViewPeriod: BudgetPeriod? = null,
     val savingsPreferences: SavingsPreferences = SavingsPreferences.DEFAULT,

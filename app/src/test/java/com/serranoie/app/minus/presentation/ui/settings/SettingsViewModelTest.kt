@@ -41,6 +41,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Before
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.math.BigDecimal
@@ -196,6 +197,14 @@ class SettingsViewModelTest {
         assertTrue(viewModel.uiState.value.isBudgetSignToggleEnabled)
         viewModel.onBudgetSignToggleToggle()
         coVerify { settingsRepository.setBudgetSignToggleEnabled(false) }
+    }
+
+    @Test
+    fun `entry date time picker is off by default and the switch turns it on`() = runTest {
+        val viewModel = newViewModel()
+        assertFalse(viewModel.uiState.value.isEntryDateTimePickerEnabled)
+        viewModel.onEntryDateTimePickerToggle()
+        coVerify { settingsRepository.setEntryDateTimePickerEnabled(true) }
     }
 
     @Test

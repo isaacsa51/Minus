@@ -66,6 +66,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
@@ -219,7 +220,7 @@ class BudgetViewModel @Inject constructor(
             budgetSettings = settingsWithRollover,
             budgetState = budgetState,
             transactions = transactions,
-            selectedDate = editorState.selectedDate,
+            entryDateTime = editorState.entryDateTime,
             error = null,
             numpadInput = numpadInput,
             isNumpadValid = validateNumpadInput(numpadInput),
@@ -290,6 +291,14 @@ class BudgetViewModel @Inject constructor(
     )
 
     init {
+        viewModelScope.launch {
+            numpadController.input.map { it.isNotEmpty() }.distinctUntilChanged().collect { typing ->
+                editorStateController.process(
+                    EditorIntent.EntryDateTimeSelected(if (typing) LocalDateTime.now() else null),
+                    hasCreditCardCutoffDay = false,
+                )
+            }
+        }
         viewModelScope.launch {
             uiState.filter { it.error == null }.collect { baseState ->
                 budgetWidgetUpdater.update(baseState)
@@ -577,8 +586,8 @@ class BudgetViewModel @Inject constructor(
                 hasCreditCardCutoffDay = uiState.value.budgetSettings?.creditCardCutoffDay != null,
             )
 
-            is BudgetEditorIntent.DateSelected -> editorStateController.process(
-                EditorIntent.DateSelected(intent.date),
+            is BudgetEditorIntent.EntryDateTimeSelected -> editorStateController.process(
+                EditorIntent.EntryDateTimeSelected(intent.dateTime),
                 hasCreditCardCutoffDay = uiState.value.budgetSettings?.creditCardCutoffDay != null,
             )
 
@@ -696,16 +705,17 @@ class BudgetViewModel @Inject constructor(
                 }
                 return@launch
             }
-            val extraNoteEnabled = settingsRepository.observeSettings().first().extraNoteEnabled
+            val userSettings = settingsRepository.observeSettings().first()
             val actions = transactionActionsController.apply(
                 input = numpadController.input.value,
                 isCalculation = numpadController.isCalculation.value,
                 isRecurrentEnabled = uiState.value.isRecurrentEnabled,
                 isCreditEnabled = uiState.value.isCreditEnabled,
                 comment = uiState.value.currentComment,
-                note = if (extraNoteEnabled) uiState.value.currentNote else "",
+                note = if (userSettings.extraNoteEnabled) uiState.value.currentNote else "",
                 budgetSettings = uiState.value.budgetSettings,
                 resolveActivePeriodId = ::resolveActivePeriodId,
+                dateTime = if (userSettings.entryDateTimePickerEnabled) uiState.value.entryDateTime else null,
             )
             applyTransactionActions(actions)
         }
@@ -949,6 +959,7 @@ private class TransactionHandlerImpl(
         note: String,
         budgetSettings: BudgetSettings?,
         resolveActivePeriodId: suspend () -> Long,
+        dateTime: LocalDateTime?,
     ): ApplyTransactionResult = delegate.applyTransaction(
         input = input,
         isCalculation = isCalculation,
@@ -958,6 +969,7 @@ private class TransactionHandlerImpl(
         note = note,
         budgetSettings = budgetSettings,
         resolveActivePeriodId = this.resolveActivePeriodId,
+        dateTime = dateTime,
     )
 
     override suspend fun applyRecurrent(

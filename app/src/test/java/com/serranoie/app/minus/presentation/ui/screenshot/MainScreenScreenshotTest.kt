@@ -161,7 +161,6 @@ private fun sampleMainBudgetUiState(): BudgetUiState = BudgetUiState(
             periodId = 7L,
         ),
     ),
-    selectedDate = LocalDate.of(2026, 1, 15),
     currentPeriodStartedAtMillis = LocalDate.of(2026, 1, 1).toEpochDay(),
     currentPeriodId = 7L,
 )
