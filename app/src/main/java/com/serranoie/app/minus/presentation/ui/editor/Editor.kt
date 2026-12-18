@@ -41,7 +41,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -56,32 +55,23 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BarChart
-import androidx.compose.material.icons.rounded.CreditCard
-import androidx.compose.material.icons.rounded.EventRepeat
-import androidx.compose.material.icons.rounded.Savings
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
+import com.serranoie.app.minus.domain.model.PillAction
+import com.serranoie.app.minus.domain.model.PillLayout
 import com.serranoie.app.minus.domain.model.SavingsPocket
 import com.serranoie.app.minus.presentation.ui.analytics.pocketDisplayName
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleButton
-import androidx.compose.material3.ToggleButtonDefaults
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
-import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -96,11 +86,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.paneTitle
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -149,7 +134,6 @@ import com.serranoie.app.minus.presentation.util.LocalCensorMode
 import com.serranoie.app.minus.presentation.util.Utils.strongHapticFeedback
 import com.serranoie.app.minus.presentation.util.Utils.weakHapticFeedback
 import com.serranoie.app.minus.presentation.util.font.format.symbolOnlyCurrencyFormat
-import com.serranoie.app.minus.presentation.util.haptic.HapticUtil.performUIHaptic
 import java.math.BigDecimal
 import java.time.LocalDate
 import kotlin.time.Duration.Companion.milliseconds
@@ -209,6 +193,7 @@ fun Editor(
     onBudgetSignSelected: ((Boolean) -> Unit)? = null,
     onEntryDateTimeSelected: ((LocalDateTime) -> Unit)? = null,
     showCreditQuickToggleFeature: Boolean = false,
+    pillLayout: PillLayout = PillLayout.DEFAULT,
     extraNoteEnabled: Boolean = false,
     newCategoryTagEnabled: Boolean = false,
     directCategoryPopupEnabled: Boolean = false,
@@ -284,6 +269,16 @@ fun Editor(
         )
     }
 
+    val today = LocalDate.now()
+    val entryDateTimePicker = onEntryDateTimeSelected?.let { onSelected ->
+        EntryDateTimePicker(
+            dateTime = uiState.entryDateTime ?: LocalDateTime.now(),
+            minDate = uiState.budgetSettings?.startDate,
+            maxDate = uiState.budgetSettings?.let { minOf(today, it.getPeriodEndDate(today)) } ?: today,
+            onSelected = onSelected,
+        )
+    }
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -350,171 +345,18 @@ fun Editor(
                 label = "topBarTrailingSwitch"
             ) { isEditing ->
                 if (isEditing) {
-                    Row(
-                        modifier = Modifier.fillMaxHeight(),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        if (uiState.pockets.isNotEmpty()) {
-                            SetAsideToggle(
-                                checked = uiState.isSetAsideEnabled,
-                                onCheckedChange = { checked ->
-                                    performUIHaptic(view)
-                                    onSetAsideToggle(checked)
-                                },
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                        }
-                        if (showCreditQuickToggleFeature) {
-                            FlowRow(
-                                modifier = Modifier.fillMaxHeight(),
-                                horizontalArrangement = Arrangement.spacedBy(
-                                    ButtonGroupDefaults.ConnectedSpaceBetween
-                                ),
-                                verticalArrangement = Arrangement.spacedBy(2.dp)
-                            ) {
-                                val creditDescription = "Credit card payment"
-                                TooltipBox(
-                                    positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
-                                        TooltipAnchorPosition.Above
-                                    ),
-                                    tooltip = {
-                                        PlainTooltip(
-                                            modifier = Modifier.semantics {
-                                                liveRegion = LiveRegionMode.Assertive
-                                                paneTitle = creditDescription
-                                            }
-                                        ) { Text(creditDescription) }
-                                    },
-                                    state = rememberTooltipState(),
-                                ) {
-                                    ToggleButton(
-                                        checked = uiState.isCreditEnabled,
-                                        onCheckedChange = {
-                                            performUIHaptic(view)
-                                            onCreditToggle(it)
-                                        },
-                                        shapes = ButtonGroupDefaults.connectedLeadingButtonShapes(),
-                                        modifier = Modifier
-                                            .fillMaxHeight()
-                                            .semantics { role = Role.RadioButton }
-                                            .let { m ->
-                                                if (tutorialBoxState != null) m.markForTutorial(
-                                                    tutorialBoxState,
-                                                    index = 8
-                                                ) else m
-                                            },
-                                        colors = ToggleButtonDefaults.toggleButtonColors(
-                                            containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(
-                                                alpha = 0.65f
-                                            ),
-                                            checkedContainerColor = MaterialTheme.colorScheme.tertiary,
-                                            contentColor = MaterialTheme.colorScheme.tertiary,
-                                            checkedContentColor = MaterialTheme.colorScheme.onTertiary
-                                        )
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Rounded.CreditCard,
-                                            contentDescription = creditDescription
-                                        )
-                                    }
-                                }
-
-                                val recurrentDescription = "Recurrent payment"
-                                TooltipBox(
-                                    positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
-                                        TooltipAnchorPosition.Above
-                                    ),
-                                    tooltip = {
-                                        PlainTooltip(
-                                            modifier = Modifier.semantics {
-                                                liveRegion = LiveRegionMode.Assertive
-                                                paneTitle = recurrentDescription
-                                            }
-                                        ) { Text(recurrentDescription) }
-                                    },
-                                    state = rememberTooltipState(),
-                                ) {
-                                    ToggleButton(
-                                        checked = uiState.isRecurrentEnabled,
-                                        onCheckedChange = { checked ->
-                                            performUIHaptic(view)
-                                            onRecurrentToggle(checked)
-                                        },
-                                        shapes = ButtonGroupDefaults.connectedTrailingButtonShapes(),
-                                        modifier = Modifier
-                                            .fillMaxHeight()
-                                            .semantics { role = Role.RadioButton }
-                                            .let { m ->
-                                                if (tutorialBoxState != null) m.markForTutorial(
-                                                    tutorialBoxState,
-                                                    index = 4
-                                                ) else m
-                                            },
-                                        colors = ToggleButtonDefaults.toggleButtonColors(
-                                            containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(
-                                                alpha = 0.65f
-                                            ),
-                                            checkedContainerColor = MaterialTheme.colorScheme.tertiary,
-                                            contentColor = MaterialTheme.colorScheme.tertiary,
-                                            checkedContentColor = MaterialTheme.colorScheme.onTertiary
-                                        )
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Rounded.EventRepeat,
-                                            contentDescription = recurrentDescription
-                                        )
-                                    }
-                                }
-                            }
-                        } else {
-                            val recurrentDescription = "Recurrent payment"
-                            TooltipBox(
-                                positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
-                                    TooltipAnchorPosition.Below
-                                ),
-                                tooltip = {
-                                    PlainTooltip(
-                                        modifier = Modifier.semantics {
-                                            liveRegion = LiveRegionMode.Assertive
-                                            paneTitle = recurrentDescription
-                                        }
-                                    ) { Text(recurrentDescription) }
-                                },
-                                state = rememberTooltipState(),
-                            ) {
-                                ToggleButton(
-                                    checked = uiState.isRecurrentEnabled,
-                                    onCheckedChange = { checked ->
-                                        performUIHaptic(view)
-                                        onRecurrentToggle(checked)
-                                    },
-                                    shapes = ToggleButtonDefaults.shapes(),
-                                    modifier = Modifier
-                                        .fillMaxHeight()
-                                        .semantics { role = Role.RadioButton }
-                                        .let { m ->
-                                            if (tutorialBoxState != null) m.markForTutorial(
-                                                tutorialBoxState,
-                                                index = 4
-                                            ) else m
-                                        },
-                                    colors = ToggleButtonDefaults.toggleButtonColors(
-                                        containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(
-                                            alpha = 0.65f
-                                        ),
-                                        checkedContainerColor = MaterialTheme.colorScheme.tertiary,
-                                        contentColor = MaterialTheme.colorScheme.tertiary,
-                                        checkedContentColor = MaterialTheme.colorScheme.onTertiary
-                                    )
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.EventRepeat,
-                                        contentDescription = recurrentDescription
-                                    )
-                                }
-                            }
-                        }
-                    }
+                    PillActionRow(
+                        layout = pillLayout
+                            .let { if (showCreditQuickToggleFeature) it else it.without(PillAction.CREDIT) }
+                            .let { if (uiState.pockets.isEmpty()) it.without(PillAction.SAVINGS) else it },
+                        isSetAsideEnabled = uiState.isSetAsideEnabled,
+                        isCreditEnabled = uiState.isCreditEnabled,
+                        isRecurrentEnabled = uiState.isRecurrentEnabled,
+                        onSetAsideToggle = onSetAsideToggle,
+                        onCreditToggle = onCreditToggle,
+                        onRecurrentToggle = onRecurrentToggle,
+                        tutorialBoxState = tutorialBoxState,
+                    )
                 } else {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (showAnalyticsButton) {
@@ -615,15 +457,7 @@ fun Editor(
                     onApply = onApply,
                     tutorialBoxState = tutorialBoxState,
                     onBudgetSignSelected = onBudgetSignSelected,
-                    entryDateTimePicker = onEntryDateTimeSelected?.let { onSelected ->
-                        val today = LocalDate.now()
-                        EntryDateTimePicker(
-                            dateTime = uiState.entryDateTime ?: LocalDateTime.now(),
-                            minDate = uiState.budgetSettings?.startDate,
-                            maxDate = uiState.budgetSettings?.let { minOf(today, it.getPeriodEndDate(today)) } ?: today,
-                            onSelected = onSelected,
-                        )
-                    },
+                    entryDateTimePicker = entryDateTimePicker,
                     pocketPicker = if (uiState.isSetAsideEnabled) {
                         PocketPicker(uiState.pockets, uiState.selectedPocketId, onPocketSelected)
                     } else {
@@ -1287,25 +1121,6 @@ private fun PocketChips(picker: PocketPicker, modifier: Modifier = Modifier) {
                 onClick = { picker.onSelect(pocket.id) },
             )
         }
-    }
-}
-
-@Composable
-private fun SetAsideToggle(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
-    val description = stringResource(R.string.pockets_set_aside)
-    ToggleButton(
-        checked = checked,
-        onCheckedChange = onCheckedChange,
-        shapes = ToggleButtonDefaults.shapes(),
-        modifier = Modifier.fillMaxHeight(),
-        colors = ToggleButtonDefaults.toggleButtonColors(
-            containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.65f),
-            checkedContainerColor = MaterialTheme.colorScheme.tertiary,
-            contentColor = MaterialTheme.colorScheme.tertiary,
-            checkedContentColor = MaterialTheme.colorScheme.onTertiary,
-        ),
-    ) {
-        Icon(imageVector = Icons.Rounded.Savings, contentDescription = description)
     }
 }
 

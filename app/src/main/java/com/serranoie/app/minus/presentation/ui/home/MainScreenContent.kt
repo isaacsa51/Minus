@@ -164,6 +164,7 @@ fun MainScreenContent(
     val calculatorNumpadLayoutEnabled = mainScreenState.calculatorNumpadLayoutEnabled
     val budgetSignToggleEnabled = mainScreenState.budgetSignToggleEnabled
     val entryDateTimePickerEnabled = mainScreenState.entryDateTimePickerEnabled
+    val pillLayout = mainScreenState.pillLayout
     val showBudgetPeriodSheet = mainScreenState.showBudgetPeriodSheet
     val forceBudgetPeriodSheetSetup = mainScreenState.forceBudgetPeriodSheetSetup
     val selectedViewPeriod = budgetUiState.budgetSettings.resolveViewPeriod(mainScreenState.selectedViewPeriod)
@@ -402,6 +403,7 @@ fun MainScreenContent(
                             calculatorNumpadLayoutEnabled,
                             budgetSignToggleEnabled,
                             entryDateTimePickerEnabled,
+                            pillLayout,
                         ) {
                             MainScreenFeatureFlags(
                                 showCreditQuickToggleFeature = showCreditQuickToggleFeature,
@@ -412,6 +414,7 @@ fun MainScreenContent(
                                 calculatorNumpadLayoutEnabled = calculatorNumpadLayoutEnabled,
                                 budgetSignToggleEnabled = budgetSignToggleEnabled,
                                 entryDateTimePickerEnabled = entryDateTimePickerEnabled,
+                                pillLayout = pillLayout,
                             )
                         }
 
@@ -481,6 +484,7 @@ fun MainScreenContent(
                             calculatorNumpadLayoutEnabled,
                             budgetSignToggleEnabled,
                             entryDateTimePickerEnabled,
+                            pillLayout,
                         ) {
                             MainScreenFeatureFlags(
                                 showCreditQuickToggleFeature = showCreditQuickToggleFeature,
@@ -491,6 +495,7 @@ fun MainScreenContent(
                                 calculatorNumpadLayoutEnabled = calculatorNumpadLayoutEnabled,
                                 budgetSignToggleEnabled = budgetSignToggleEnabled,
                                 entryDateTimePickerEnabled = entryDateTimePickerEnabled,
+                                pillLayout = pillLayout,
                             )
                         }
 
@@ -1741,6 +1746,7 @@ private fun MainScreenEditorSection(
             )
         },
         showCreditQuickToggleFeature = featureFlags.showCreditQuickToggleFeature,
+        pillLayout = featureFlags.pillLayout,
         extraNoteEnabled = featureFlags.extraNoteEnabled,
         newCategoryTagEnabled = featureFlags.newCategoryTagEnabled,
         directCategoryPopupEnabled = featureFlags.directCategoryPopupEnabled,

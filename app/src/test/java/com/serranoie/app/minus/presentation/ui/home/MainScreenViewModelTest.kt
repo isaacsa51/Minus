@@ -8,6 +8,7 @@ import com.serranoie.app.minus.domain.model.BudgetPeriod
 import com.serranoie.app.minus.domain.model.FirstLaunchTutorialStage
 import com.serranoie.app.minus.domain.model.Transaction
 import com.serranoie.app.minus.domain.model.UserSettings
+import com.serranoie.app.minus.domain.model.PillLayout
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
@@ -58,6 +59,18 @@ class MainScreenViewModelTest {
         while (true) {
             val item = awaitItem()
             if (predicate(item)) return item
+        }
+    }
+
+    @Test
+    fun the_saved_pill_layout_reaches_the_home_screen_state() = runTest {
+        val saved = PillLayout.decode("S,C|R")!!
+        settingsFlow.value = UserSettings(pillLayout = saved)
+        val viewModel = newViewModel()
+
+        viewModel.uiState.test {
+            assertThat(expectMostRecentItem().pillLayout).isEqualTo(saved)
+            cancelAndIgnoreRemainingEvents()
         }
     }
 

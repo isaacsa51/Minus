@@ -6,6 +6,7 @@ import com.serranoie.app.minus.domain.model.ContrastMode
 import com.serranoie.app.minus.domain.model.FirstLaunchTutorialStage
 import com.serranoie.app.minus.domain.model.LeftoverChoice
 import com.serranoie.app.minus.domain.model.PeriodMappingMode
+import com.serranoie.app.minus.domain.model.PillLayout
 import com.serranoie.app.minus.domain.model.RemainingBudgetStrategy
 import com.serranoie.app.minus.domain.model.SavingsPreferences
 import com.serranoie.app.minus.domain.model.ThemeMode
@@ -65,6 +66,7 @@ interface SettingsRepository {
 
     suspend fun setBudgetSignToggleEnabled(enabled: Boolean)
     suspend fun setEntryDateTimePickerEnabled(enabled: Boolean)
+    suspend fun setPillLayout(layout: PillLayout)
 
     suspend fun setCreditQuickToggleEnabled(enabled: Boolean)
 

@@ -143,7 +143,7 @@ fun EditableCategoryTag(
     var renderPopup by remember { mutableStateOf(false) }
 
     LaunchedEffect(currentComment) {
-        if (currentComment.isBlank()) {
+        if (currentComment.isBlank() && !(startInEditMode && isEdit)) {
             isEdit = false
             isShowSuggestions = false
             renderPopup = false
