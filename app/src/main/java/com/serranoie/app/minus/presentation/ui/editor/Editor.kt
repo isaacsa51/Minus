@@ -148,7 +148,7 @@ import com.serranoie.app.minus.presentation.ui.tutorial.markForTutorial
 import com.serranoie.app.minus.presentation.util.LocalCensorMode
 import com.serranoie.app.minus.presentation.util.Utils.strongHapticFeedback
 import com.serranoie.app.minus.presentation.util.Utils.weakHapticFeedback
-import com.serranoie.app.minus.presentation.util.font.format.symbolOnlyCurrencyFormat
+import com.serranoie.app.minus.presentation.util.font.format.typedAmountFormat
 import com.serranoie.app.minus.presentation.util.haptic.HapticUtil.performUIHaptic
 import java.math.BigDecimal
 import java.time.LocalDate
@@ -720,7 +720,6 @@ private fun EditingContent(
     pocketPicker: PocketPicker? = null,
     modifier: Modifier = Modifier
 ) {
-    val currencyFormat = symbolOnlyCurrencyFormat(currencyCode)
 
     val hasExpressionOperators = remember(input) { input.any { it in EXPRESSION_SYMBOLS } }
 
@@ -757,7 +756,7 @@ private fun EditingContent(
 
                 val formattedRemaining = if (useLeadingSignOrder) {
                     val value = remaining.toBigDecimalOrNull() ?: BigDecimal.ZERO
-                    val formatted = currencyFormat.format(value)
+                    val formatted = typedAmountFormat(currencyCode, input).format(value)
                     formatted.replace(currencySymbol, "").trim()
                 } else {
                     remaining
@@ -825,7 +824,7 @@ private fun EditingContent(
                 }.toAnnotatedString()
             } else {
                 val value = input.toBigDecimalOrNull() ?: BigDecimal.ZERO
-                val formatted = currencyFormat.format(value)
+                val formatted = typedAmountFormat(currencyCode, input).format(value)
                 val amount = formatted.replace(currencySymbol, "").trim()
                 AnnotatedString.Builder().apply {
                     if (formatted.startsWith(currencySymbol)) {

@@ -406,4 +406,42 @@ class NumpadControllerTest {
         assertThat(controller.input.value).isEqualTo("")
         assertThat(change).isEqualTo(NumpadChange.InputChanged(""))
     }
+
+    private fun NumpadController.tapAll(keys: String) {
+        keys.forEach { key ->
+            val intent = when (key) {
+                '.' -> NumpadIntent.DotTapped
+                '+', '-', '×', '÷' -> NumpadIntent.OperatorTapped(key)
+                else -> NumpadIntent.NumberTapped(key.toString())
+            }
+            process(intent, currentIsCalculation = false)
+        }
+    }
+
+    @Test
+    fun `when_two_decimal_digits_entered_then_further_digits_are_ignored`() {
+        val controller = newController()
+
+        controller.tapAll("10.111111")
+
+        assertThat(controller.input.value).isEqualTo("10.11")
+    }
+
+    @Test
+    fun `when_one_decimal_digit_entered_then_a_zero_can_be_added_as_second_digit`() {
+        val controller = newController()
+
+        controller.tapAll("10.10")
+
+        assertThat(controller.input.value).isEqualTo("10.10")
+    }
+
+    @Test
+    fun `when_calculation_segment_has_two_decimals_then_further_digits_are_ignored`() {
+        val controller = newController()
+
+        controller.tapAll("5+3.14159")
+
+        assertThat(controller.input.value).isEqualTo("5+3.14")
+    }
 }
