@@ -111,4 +111,28 @@ class ExpenseNotificationParserTest {
         assertEquals(BigDecimal("42.90"), parse("Purchase approved $42.90 USD at STARBUCKS"))
         assertEquals(BigDecimal("420.00"), parse("Compra MXN $420.00 en OXXO", "MXN"))
     }
+
+    private fun parseSigned(text: String, allowIncome: Boolean) =
+        ExpenseNotificationParser.parseSigned(text, "USD", deny, allowIncome)
+
+    @Test
+    fun signed_parse_flags_a_plus_amount_as_income_when_allowed() {
+        assertEquals(
+            SignedAmount(BigDecimal("50.00"), isIncome = true),
+            parseSigned("You received +$50.00 from Maria", allowIncome = true),
+        )
+    }
+
+    @Test
+    fun signed_parse_still_ignores_a_plus_amount_when_income_is_not_allowed() {
+        assertNull(parseSigned("You received +$50.00 from Maria", allowIncome = false))
+    }
+
+    @Test
+    fun signed_parse_reports_plain_amounts_as_expenses() {
+        assertEquals(
+            SignedAmount(BigDecimal("12.00"), isIncome = false),
+            parseSigned("You spent $12.00 at the shop", allowIncome = true),
+        )
+    }
 }

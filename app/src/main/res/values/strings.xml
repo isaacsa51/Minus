@@ -574,6 +574,7 @@
     <string name="notification_scan_queued_message">%1$s saved for your next period.</string>
     <!-- Comma separated, lowercase. Words that mean a notification is NOT a charge: refunds, incoming money, balances and promotions. Matched as plain substrings, so avoid short words that appear inside longer ones. -->
     <string name="notification_scan_deny_words">refund,refunded,credited,deposit,deposited,balance,cashback,otp,one-time code,verification code,discount,promo</string>
+    <string name="notification_auto_save_note">Automatically saved via notification</string>
     <string name="settings_feature_experimental">Experimental</string>
     <string name="settings_feature_state_on">On</string>
     <string name="settings_feature_state_off">Off</string>

@@ -7,9 +7,15 @@ import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import com.serranoie.app.minus.R
 import com.serranoie.app.minus.data.repository.BudgetRepository
+import com.serranoie.app.minus.data.repository.NotificationRuleRepository
 import com.serranoie.app.minus.data.repository.SettingsRepository
 import com.serranoie.app.minus.domain.notification.ExpenseNotificationParser
+import com.serranoie.app.minus.domain.notification.NotificationRuleMatcher
+import com.serranoie.app.minus.domain.notification.RuleAction
+import com.serranoie.app.minus.domain.usecase.GetCurrentPeriodIdUseCase
 import com.serranoie.app.minus.presentation.notification.NotificationHelper
+import com.serranoie.app.minus.presentation.ui.budget.ApplyTransactionResult
+import com.serranoie.app.minus.presentation.ui.budget.BudgetTransactionHandler
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -46,8 +52,18 @@ class ExpenseNotificationListener : NotificationListenerService() {
     @Inject
     lateinit var notificationHelper: NotificationHelper
 
+    @Inject
+    lateinit var notificationRuleRepository: NotificationRuleRepository
+
+    @Inject
+    lateinit var budgetTransactionHandler: BudgetTransactionHandler
+
+    @Inject
+    lateinit var getCurrentPeriodIdUseCase: GetCurrentPeriodIdUseCase
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val seen = ArrayDeque<Pair<String, Long>>()
+    private val autoSaved = ArrayDeque<Pair<String, Long>>()
 
     @Volatile
     private var connectedAt = Long.MAX_VALUE
@@ -89,7 +105,7 @@ class ExpenseNotificationListener : NotificationListenerService() {
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         if (sbn.packageName == packageName) return
         if (sbn.postTime < connectedAt) return
-        if (!enabled || sbn.packageName !in watchedPackages) return
+        if (!enabled) return
 
         val flags = sbn.notification?.flags ?: return
         if (flags and Notification.FLAG_GROUP_SUMMARY != 0) return
@@ -101,6 +117,15 @@ class ExpenseNotificationListener : NotificationListenerService() {
         scope.launch {
             try {
                 val currencyCode = budgetRepository.getBudgetSettingsSync()?.currencyCode ?: "USD"
+
+                val autoSaveRules = notificationRuleRepository.getRules().filter {
+                    it.action == RuleAction.AUTO_SAVE &&
+                        NotificationRuleMatcher.matches(it, sbn.packageName, text)
+                }
+                if (autoSaveRules.isNotEmpty() && autoSave(sbn, text, currencyCode)) return@launch
+
+                if (sbn.packageName !in watchedPackages) return@launch
+
                 val amount = ExpenseNotificationParser.parse(
                     text = text,
                     currencyCode = currencyCode,
@@ -125,6 +150,69 @@ class ExpenseNotificationListener : NotificationListenerService() {
                 logcat { "Error handling scanned notification\n${e.asLog()}" }
             }
         }
+    }
+
+    private suspend fun autoSave(
+        sbn: StatusBarNotification,
+        text: String,
+        currencyCode: String,
+    ): Boolean {
+        val signed = ExpenseNotificationParser.parseSigned(
+            text = text,
+            currencyCode = currencyCode,
+            denyWords = getString(R.string.notification_scan_deny_words).split(","),
+            allowIncome = true,
+        ) ?: return false
+
+        if (!admitAutoSave("${sbn.key}|${text.hashCode()}")) return true
+
+        val input = if (signed.isIncome) {
+            "+${signed.amount.toPlainString()}"
+        } else {
+            signed.amount.toPlainString()
+        }
+        val budgetSettings = budgetRepository.getBudgetSettingsSync()
+        val result = budgetTransactionHandler.applyTransaction(
+            input = input,
+            isCalculation = false,
+            isRecurrentEnabled = false,
+            isCreditEnabled = false,
+            comment = appLabel(sbn.packageName),
+            note = getString(R.string.notification_auto_save_note),
+            budgetSettings = budgetSettings,
+            resolveActivePeriodId = { getCurrentPeriodIdUseCase() },
+        )
+
+        when (result) {
+            is ApplyTransactionResult.Added -> notificationHelper.showSpendSavedNotification(
+                notificationId = sbn.key.hashCode(),
+                amount = signed.amount.toPlainString(),
+                currency = currencyCode,
+                transactionId = result.transactionId,
+                queuedForNextPeriod = false,
+            )
+
+            is ApplyTransactionResult.QueuedForNextPeriod -> notificationHelper.showSpendSavedNotification(
+                notificationId = sbn.key.hashCode(),
+                amount = signed.amount.toPlainString(),
+                currency = currencyCode,
+                transactionId = 0L,
+                queuedForNextPeriod = true,
+            )
+
+            else -> logcat { "Auto-save from notification rejected: $result" }
+        }
+        return true
+    }
+
+    private fun admitAutoSave(key: String): Boolean = synchronized(autoSaved) {
+        val now = System.currentTimeMillis()
+        while (autoSaved.isNotEmpty() && now - autoSaved.first().second > RATE_WINDOW_MS) {
+            autoSaved.removeFirst()
+        }
+        if (autoSaved.any { it.first == key }) return false
+        autoSaved.addLast(key to now)
+        true
     }
 
     private fun readText(sbn: StatusBarNotification): String {

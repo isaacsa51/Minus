@@ -5,6 +5,8 @@ import java.math.BigDecimal
 
 const val PENDING_QUICK_ADD_AMOUNT_KEY_NAME = "pending_quick_add_amount"
 
+data class SignedAmount(val amount: BigDecimal, val isIncome: Boolean)
+
 object ExpenseNotificationParser {
 
     private const val EVIDENCE_WINDOW = 8
@@ -18,7 +20,14 @@ object ExpenseNotificationParser {
         text: String,
         currencyCode: String,
         denyWords: List<String>,
-    ): BigDecimal? {
+    ): BigDecimal? = parseSigned(text, currencyCode, denyWords, allowIncome = false)?.amount
+
+    fun parseSigned(
+        text: String,
+        currencyCode: String,
+        denyWords: List<String>,
+        allowIncome: Boolean,
+    ): SignedAmount? {
         if (text.isBlank()) return null
         val haystack = text.lowercase()
 
@@ -33,7 +42,8 @@ object ExpenseNotificationParser {
                 (match.range.first - SIGN_WINDOW).coerceAtLeast(0),
                 match.range.first,
             )
-            if (match.value.startsWith("+") || leading.contains('+')) continue
+            val isIncome = match.value.startsWith("+") || leading.contains('+')
+            if (isIncome && !allowIncome) continue
 
             val from = (match.range.first - EVIDENCE_WINDOW).coerceAtLeast(0)
             val to = (match.range.last + EVIDENCE_WINDOW).coerceAtMost(haystack.length - 1)
@@ -41,7 +51,7 @@ object ExpenseNotificationParser {
 
             val amount = normalize(match.value) ?: continue
             if (amount.compareTo(BigDecimal.ZERO) == 0) continue
-            return amount
+            return SignedAmount(amount.abs(), isIncome)
         }
         return null
     }
