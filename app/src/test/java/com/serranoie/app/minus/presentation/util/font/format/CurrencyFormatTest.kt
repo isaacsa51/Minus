@@ -105,4 +105,36 @@ class CurrencyFormatTest {
         assertThat(formatCurrencySymbolOnly(BigDecimal("10000"), "IRT"))
             .isEqualTo("10,000 تومان")
     }
+
+    @Test
+    fun `typedFractionDigits counts the digits typed after the dot, capped at two`() {
+        assertThat(typedFractionDigits("10")).isEqualTo(0)
+        assertThat(typedFractionDigits("10.1")).isEqualTo(1)
+        assertThat(typedFractionDigits("10.10")).isEqualTo(2)
+        assertThat(typedFractionDigits("10.1111")).isEqualTo(2)
+    }
+
+    @Test
+    fun `typedAmountFormat keeps a trailing zero that was typed`() {
+        assertThat(typedAmountFormat("USD", "10.10").format(BigDecimal("10.1")))
+            .isEqualTo("$10.10")
+    }
+
+    @Test
+    fun `typedAmountFormat does not add decimals that were not typed`() {
+        assertThat(typedAmountFormat("USD", "10").format(BigDecimal("10")))
+            .isEqualTo("$10")
+    }
+
+    @Test
+    fun `currencyFractionDigits follows the currency default and falls back to two`() {
+        assertThat(currencyFractionDigits("USD")).isEqualTo(2)
+        assertThat(currencyFractionDigits("XyZ")).isEqualTo(2)
+    }
+
+    @Test
+    fun `a history amount keeps both cents digits for a two-decimal currency`() {
+        assertThat(symbolOnlyCurrencyFormat("USD", minimumFractionDigits = currencyFractionDigits("USD")).format(BigDecimal("10.1")))
+            .isEqualTo("$10.10")
+    }
 }

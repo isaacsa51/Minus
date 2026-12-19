@@ -22,6 +22,8 @@ import com.serranoie.app.minus.data.repository.SettingsRepository
 import com.serranoie.app.minus.domain.model.AppColorScheme
 import com.serranoie.app.minus.domain.model.ContrastMode
 import com.serranoie.app.minus.domain.model.PeriodMappingMode
+import com.serranoie.app.minus.domain.model.PillAction
+import com.serranoie.app.minus.domain.model.PillLayout
 import com.serranoie.app.minus.domain.model.Category
 import com.serranoie.app.minus.domain.model.CategoryLimit
 import com.serranoie.app.minus.domain.model.CategoryLimitUnit
@@ -69,6 +71,8 @@ data class SettingsUiState(
     val isCalculatorNumpadLayoutEnabled: Boolean = false,
     val isBudgetSignToggleEnabled: Boolean = true,
     val isEntryDateTimePickerEnabled: Boolean = false,
+    val pillLayout: PillLayout = PillLayout.DEFAULT,
+    val hasSavingsPockets: Boolean = false,
     val isCreditQuickToggleEnabled: Boolean = false,
     val showPastTransactions: Boolean = true,
     val isCategoryPickerDirectPopupEnabled: Boolean = false,
@@ -132,13 +136,17 @@ class SettingsViewModel @Inject constructor(
 
     val uiState: StateFlow<SettingsUiState> = combine(
         settingsRepository.observeSettings(),
-        combine(budgetRepository.getBudgetSettings(), budgetRepository.getActiveCategories()) { budget, categories ->
-            budget to categories
+        combine(
+            budgetRepository.getBudgetSettings(),
+            budgetRepository.getActiveCategories(),
+            budgetRepository.getSavingsPockets(),
+        ) { budget, categories, pockets ->
+            Triple(budget, categories, pockets.isNotEmpty())
         },
         censorManager.isCensored,
         _notificationPermissionGranted,
         combine(syncFolderLabel, syncStatus) { label, status -> label to status }
-    ) { settings, (budgetSettings, categories), isCensored, permissionGranted, sync ->
+    ) { settings, (budgetSettings, categories, hasSavingsPockets), isCensored, permissionGranted, sync ->
         SettingsUiState(
             currentTheme = when (settings.themeMode) {
                 ThemeMode.LIGHT -> "Light"
@@ -162,6 +170,8 @@ class SettingsViewModel @Inject constructor(
             isCalculatorNumpadLayoutEnabled = settings.calculatorNumpadLayoutEnabled,
             isBudgetSignToggleEnabled = settings.budgetSignToggleEnabled,
             isEntryDateTimePickerEnabled = settings.entryDateTimePickerEnabled,
+            pillLayout = settings.pillLayout,
+            hasSavingsPockets = hasSavingsPockets,
             isCreditQuickToggleEnabled = settings.isCreditQuickToggleEnabled,
             showPastTransactions = settings.showPastTransactions,
             isCategoryPickerDirectPopupEnabled = settings.categoryPickerDirectPopupEnabled,
@@ -374,6 +384,21 @@ class SettingsViewModel @Inject constructor(
         val newValue = !uiState.value.isEntryDateTimePickerEnabled
         viewModelScope.launch {
             settingsRepository.setEntryDateTimePickerEnabled(newValue)
+        }
+    }
+
+    fun onPillPresetSelected(index: Int) {
+        savePillLayout(uiState.value.pillLayout.withPreset(index))
+    }
+
+    fun onPillActionToggle(action: PillAction) {
+        savePillLayout(uiState.value.pillLayout.toggle(action))
+    }
+
+    private fun savePillLayout(layout: PillLayout) {
+        if (layout == uiState.value.pillLayout) return
+        viewModelScope.launch {
+            settingsRepository.setPillLayout(layout)
         }
     }
 

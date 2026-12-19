@@ -509,6 +509,28 @@
     <string name="settings_budget_sign_toggle_subtitle">Pick whether an entry subtracts from or adds to your budget, next to the categories</string>
     <string name="settings_entry_date_time_title">Date and time on new entries</string>
     <string name="settings_entry_date_time_subtitle">Show date and time buttons while typing, to log an expense on an earlier day or time</string>
+    <string name="pill_action_date_time">Date and time</string>
+    <string name="settings_pill_layout_title">Top bar actions</string>
+    <string name="settings_layout_edit_button">Edit layout and actions</string>
+    <string name="settings_layout_page_numpad">Numpad</string>
+    <string name="settings_layout_page_categories">Categories</string>
+    <string name="settings_pill_action_savings_needs_pocket">Appears once you have a savings pocket. Create one in Analytics, under Savings pockets</string>
+    <string name="settings_pill_action_credit_needs_feature">Appears once Use Credit Card as payment is on in Features</string>
+    <string-array name="settings_layout_preview_categories">
+        <item>Groceries</item>
+        <item>Coffee</item>
+        <item>Transport</item>
+        <item>Rent</item>
+        <item>Gym</item>
+        <item>Gifts</item>
+    </string-array>
+    <string name="settings_pill_layout_preset_payments_grouped">Payments together</string>
+    <string name="settings_pill_layout_preset_separate">All separate</string>
+    <string name="settings_pill_layout_preset_payments_first">Payments first</string>
+    <string name="settings_pill_layout_preset_one_group">All in one group</string>
+    <string name="settings_pill_action_shown">Shown while you type an amount</string>
+    <string name="settings_pill_action_credit">Credit card payment</string>
+    <string name="settings_pill_action_recurring">Recurring payment</string>
     <string name="numpad_budget_subtract">Subtract from budget</string>
     <string name="numpad_budget_add">Add to budget</string>
     <string name="settings_censor_mode_title">Privacy mode</string>

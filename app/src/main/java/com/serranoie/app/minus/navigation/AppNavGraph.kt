@@ -235,11 +235,7 @@ fun AppNavGraph(
                 state = uiState,
                 onCreditQuickToggle = viewModel::onCreditQuickToggleFeatureToggle,
                 onShowPastTransactionsToggle = viewModel::onShowPastTransactionsToggle,
-                onCategoryPickerDirectPopupToggle = viewModel::onCategoryPickerDirectPopupFeatureToggle,
-                onCategoryGridModeToggle = viewModel::onCategoryGridModeToggle,
-                onExtraNoteToggle = viewModel::onExtraNoteToggle,
                 onReserveUpcomingChargesToggle = viewModel::onReserveUpcomingChargesToggle,
-                onNewCategoryTagToggle = viewModel::onNewCategoryTagToggle,
                 onInvertHistoryListToggle = viewModel::onInvertHistoryListToggle,
                 onNavigateToCsvSyncGuide = {
                     navController.navigate(Screen.CsvSyncGuide.route)
@@ -339,6 +335,12 @@ fun AppNavGraph(
                 onCalculatorNumpadLayoutToggle = viewModel::onCalculatorNumpadLayoutToggle,
                 onBudgetSignToggleToggle = viewModel::onBudgetSignToggleToggle,
                 onEntryDateTimePickerToggle = viewModel::onEntryDateTimePickerToggle,
+                onPillPresetSelected = viewModel::onPillPresetSelected,
+                onPillActionToggle = viewModel::onPillActionToggle,
+                onExtraNoteToggle = viewModel::onExtraNoteToggle,
+                onNewCategoryTagToggle = viewModel::onNewCategoryTagToggle,
+                onCategoryPickerDirectPopupToggle = viewModel::onCategoryPickerDirectPopupFeatureToggle,
+                onCategoryGridModeToggle = viewModel::onCategoryGridModeToggle,
                 onBack = { navController.popBackStack() }
             )
         }

@@ -13,6 +13,7 @@ import com.serranoie.app.minus.domain.model.ContrastMode
 import com.serranoie.app.minus.domain.model.FirstLaunchTutorialStage
 import com.serranoie.app.minus.domain.model.LeftoverChoice
 import com.serranoie.app.minus.domain.model.PeriodMappingMode
+import com.serranoie.app.minus.domain.model.PillLayout
 import com.serranoie.app.minus.domain.model.RemainingBudgetStrategy
 import com.serranoie.app.minus.domain.model.SavingsPreferences
 import com.serranoie.app.minus.domain.model.SavingsSplitPreset
@@ -50,6 +51,7 @@ const val AMOLED_KEY_NAME = "amoled_enabled"
 const val CALCULATOR_NUMPAD_LAYOUT_KEY_NAME = "calculator_numpad_layout_enabled"
 const val BUDGET_SIGN_TOGGLE_KEY_NAME = "budget_sign_toggle_enabled"
 const val ENTRY_DATE_TIME_PICKER_KEY_NAME = "entry_date_time_picker_enabled"
+const val PILL_LAYOUT_KEY_NAME = "pill_layout"
 const val CATEGORY_PICKER_DIRECT_POPUP_KEY_NAME = "category_picker_direct_popup_enabled"
 const val CATEGORY_GRID_MODE_KEY_NAME = "category_grid_mode_enabled"
 const val EXTRA_NOTE_ENABLED_KEY_NAME = "extra_note_enabled"
@@ -110,6 +112,7 @@ private val BUDGET_SIGN_TOGGLE =
     booleanPreferencesKey(BUDGET_SIGN_TOGGLE_KEY_NAME)
 private val ENTRY_DATE_TIME_PICKER =
     booleanPreferencesKey(ENTRY_DATE_TIME_PICKER_KEY_NAME)
+private val PILL_LAYOUT = stringPreferencesKey(PILL_LAYOUT_KEY_NAME)
 private val CATEGORY_PICKER_DIRECT_POPUP_ENABLED =
     booleanPreferencesKey(CATEGORY_PICKER_DIRECT_POPUP_KEY_NAME)
 private val CATEGORY_GRID_MODE_ENABLED =
@@ -198,6 +201,7 @@ class SettingsRepositoryImpl @Inject constructor(
                 calculatorNumpadLayoutEnabled = preferences[CALCULATOR_NUMPAD_LAYOUT] ?: false,
                 budgetSignToggleEnabled = preferences[BUDGET_SIGN_TOGGLE] ?: true,
                 entryDateTimePickerEnabled = preferences[ENTRY_DATE_TIME_PICKER] ?: false,
+                pillLayout = preferences[PILL_LAYOUT]?.let(PillLayout::decode) ?: PillLayout.DEFAULT,
                 showPastTransactions = preferences[SHOW_PAST_TRANSACTIONS] ?: true,
                 isCreditQuickToggleEnabled = preferences[CREDIT_QUICK_TOGGLE_FEATURE_ENABLED] ?: false,
                 categoryPickerDirectPopupEnabled = preferences[CATEGORY_PICKER_DIRECT_POPUP_ENABLED] ?: false,
@@ -428,6 +432,12 @@ class SettingsRepositoryImpl @Inject constructor(
     override suspend fun setEntryDateTimePickerEnabled(enabled: Boolean) {
         dataStore.edit { preferences ->
             preferences[ENTRY_DATE_TIME_PICKER] = enabled
+        }
+    }
+
+    override suspend fun setPillLayout(layout: PillLayout) {
+        dataStore.edit { preferences ->
+            preferences[PILL_LAYOUT] = layout.encode()
         }
     }
 
