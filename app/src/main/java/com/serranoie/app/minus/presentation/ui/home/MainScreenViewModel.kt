@@ -49,6 +49,7 @@ class MainScreenViewModel @Inject constructor(
             calculatorNumpadLayoutEnabled = settings.calculatorNumpadLayoutEnabled,
             budgetSignToggleEnabled = settings.budgetSignToggleEnabled,
             entryDateTimePickerEnabled = settings.entryDateTimePickerEnabled,
+            pillLayout = settings.pillLayout,
             tutorialStage = settings.firstLaunchTutorialStage,
             selectedViewPeriod = settings.budgetSplitViewPeriod ?: local.selectedViewPeriod,
             pendingDeleteTransaction = local.pendingDeleteTransaction,

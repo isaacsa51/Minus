@@ -3,6 +3,7 @@ package com.serranoie.app.minus.presentation.ui.home
 import com.serranoie.app.minus.domain.model.BudgetPeriod
 import com.serranoie.app.minus.domain.model.FirstLaunchTutorialStage
 import com.serranoie.app.minus.domain.model.LeftoverChoice
+import com.serranoie.app.minus.domain.model.PillLayout
 import com.serranoie.app.minus.domain.model.Transaction
 import com.serranoie.app.minus.presentation.ui.budget.mvi.intent.BudgetEditorIntent
 import com.serranoie.app.minus.presentation.ui.budget.mvi.intent.BudgetNumpadIntent
@@ -83,6 +84,7 @@ data class MainScreenUiState(
     val calculatorNumpadLayoutEnabled: Boolean = false,
     val budgetSignToggleEnabled: Boolean = true,
     val entryDateTimePickerEnabled: Boolean = false,
+    val pillLayout: PillLayout = PillLayout.DEFAULT,
 )
 
 data class MainScreenActions(
@@ -109,6 +111,7 @@ data class MainScreenFeatureFlags(
     val calculatorNumpadLayoutEnabled: Boolean = false,
     val budgetSignToggleEnabled: Boolean = true,
     val entryDateTimePickerEnabled: Boolean = false,
+    val pillLayout: PillLayout = PillLayout.DEFAULT,
 )
 
 data class MainScreenBudgetPeriodState(
