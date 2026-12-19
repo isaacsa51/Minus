@@ -44,7 +44,9 @@ import com.serranoie.app.minus.presentation.ui.settings.appearance.AppearanceOpt
 import com.serranoie.app.minus.presentation.ui.settings.bugreport.BugReportScreen
 import com.serranoie.app.minus.presentation.ui.settings.features.CsvSyncGuideScreen
 import com.serranoie.app.minus.presentation.ui.settings.features.FeatureLabScreen
+import com.serranoie.app.minus.presentation.ui.settings.features.NotificationAppRulesScreen
 import com.serranoie.app.minus.presentation.ui.settings.features.NotificationScanScreen
+import com.serranoie.app.minus.presentation.ui.settings.features.NotificationRulesViewModel
 import com.serranoie.app.minus.presentation.ui.settings.features.NotificationScanViewModel
 import com.serranoie.app.minus.presentation.ui.subscriptions.SubscriptionsScreen
 import logcat.logcat
@@ -256,13 +258,51 @@ fun AppNavGraph(
                 }
             }
 
+            val rulesViewModel: NotificationRulesViewModel = hiltViewModel()
+            val rulesState by rulesViewModel.uiState.collectAsStateWithLifecycle()
+
+            LaunchedEffect(lifecycleOwner) {
+                lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                    rulesViewModel.refreshLastSeen()
+                }
+            }
+
             NotificationScanScreen(
                 state = uiState,
                 onEnabledToggle = viewModel::onEnabledToggle,
                 onAppToggle = viewModel::onAppToggle,
                 onQueryChange = viewModel::onQueryChange,
                 onOpenAccessSettings = viewModel::openAccessSettings,
+                rules = rulesState,
+                onSaveRule = rulesViewModel::saveRule,
+                onOpenApp = { navController.navigate(Screen.NotificationAppRules.createRoute(it)) },
+                onSetAppEnabled = rulesViewModel::setAppEnabled,
+                onRefreshRules = rulesViewModel::refreshCurrentNotifications,
                 onBack = { navController.popBackStack() },
+            )
+        }
+
+        screen(
+            popDirection = popDirection,
+            animated = animated,
+            route = Screen.NotificationAppRules.route,
+            arguments = listOf(
+                navArgument(Screen.NotificationAppRules.ARG_PACKAGE) {
+                    type = NavType.StringType
+                },
+            ),
+        ) { backStackEntry ->
+            val packageArg = backStackEntry.arguments?.getString(Screen.NotificationAppRules.ARG_PACKAGE).orEmpty()
+            val rulesViewModel: NotificationRulesViewModel = hiltViewModel()
+            val rulesState by rulesViewModel.uiState.collectAsStateWithLifecycle()
+
+            NotificationAppRulesScreen(
+                sourcePackage = packageArg.takeUnless { it == Screen.NotificationAppRules.ANY_APP },
+                state = rulesState,
+                onSave = rulesViewModel::saveRule,
+                onToggleRule = rulesViewModel::setEnabled,
+                onDeleteRule = rulesViewModel::deleteRule,
+                onSetAppEnabled = rulesViewModel::setAppEnabled,
             )
         }
 
