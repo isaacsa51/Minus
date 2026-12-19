@@ -57,7 +57,16 @@ class NotificationRuleMatcherTest {
         val r = rule(cardEnding = "2561")
         assertTrue(NotificationRuleMatcher.matches(r, bank, "Card *2561 charged 12.00"))
         assertFalse(NotificationRuleMatcher.matches(r, bank, "Card *25613 charged 12.00"))
-        assertFalse(NotificationRuleMatcher.matches(r, bank, "Card 2561 charged 12.00"))
+        assertTrue(NotificationRuleMatcher.matches(r, bank, "Card 2561 charged 12.00"))
+    }
+
+    @Test
+    fun card_ending_matches_the_common_bank_formats() {
+        val r = rule(cardEnding = "2561")
+        assertTrue(NotificationRuleMatcher.matches(r, bank, "Compra con tarjeta terminación 2561 por $12.00"))
+        assertTrue(NotificationRuleMatcher.matches(r, bank, "Tarjeta •••• 2561 cargo aprobado"))
+        assertTrue(NotificationRuleMatcher.matches(r, bank, "Card **** 2561 charged 12.00"))
+        assertFalse(NotificationRuleMatcher.matches(r, bank, "Charged $2561.00 to your card"))
     }
 
     @Test

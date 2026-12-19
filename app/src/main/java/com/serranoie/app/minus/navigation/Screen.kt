@@ -29,4 +29,11 @@ sealed class Screen(val route: String) {
     data object CsvSyncGuide : Screen("csv_sync_guide")
 
     data object NotificationScan : Screen("notification_scan")
+
+    data object NotificationAppRules : Screen("notification_scan/app/{package}") {
+        fun createRoute(sourcePackage: String?) = "notification_scan/app/${sourcePackage ?: ANY_APP}"
+
+        const val ARG_PACKAGE = "package"
+        const val ANY_APP = "any"
+    }
 }

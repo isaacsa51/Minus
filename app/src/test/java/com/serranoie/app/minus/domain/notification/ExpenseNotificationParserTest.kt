@@ -135,4 +135,11 @@ class ExpenseNotificationParserTest {
             parseSigned("You spent $12.00 at the shop", allowIncome = true),
         )
     }
+
+    @Test
+    fun amount_next_to_the_currency_wins_over_a_terminal_id_in_the_title() {
+        val text = "COPPEL INSURGENTES 675MAZ \$110.00 con TDC Oro ••9197"
+        val result = ExpenseNotificationParser.parseSigned(text, "MXN", emptyList(), allowIncome = true)
+        assertEquals(BigDecimal("110.00"), result?.amount)
+    }
 }

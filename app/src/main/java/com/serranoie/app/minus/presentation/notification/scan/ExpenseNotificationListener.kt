@@ -12,6 +12,9 @@ import com.serranoie.app.minus.data.repository.SettingsRepository
 import com.serranoie.app.minus.domain.notification.ExpenseNotificationParser
 import com.serranoie.app.minus.domain.notification.NotificationRuleMatcher
 import com.serranoie.app.minus.domain.notification.RuleAction
+import com.serranoie.app.minus.domain.notification.RuleKind
+import java.util.concurrent.ConcurrentHashMap
+import com.serranoie.app.minus.domain.notification.markedAs
 import com.serranoie.app.minus.domain.usecase.GetCurrentPeriodIdUseCase
 import com.serranoie.app.minus.presentation.notification.NotificationHelper
 import com.serranoie.app.minus.presentation.ui.budget.ApplyTransactionResult
@@ -35,6 +38,17 @@ class ExpenseNotificationListener : NotificationListenerService() {
         private const val DEDUP_WINDOW_MS = 60_000L
         private const val RATE_WINDOW_MS = 60 * 60_000L
         private const val MAX_PER_RATE_WINDOW = 10
+
+        @Volatile
+        private var connected: ExpenseNotificationListener? = null
+        private val lastSeenAt = ConcurrentHashMap<String, Long>()
+
+        fun lastSeenTimes(): Map<String, Long> = lastSeenAt.toMap()
+
+        fun activeNotificationTexts(): List<Pair<String, String>>? {
+            val listener = connected ?: return null
+            return runCatching { listener.activeTexts() }.getOrNull()
+        }
 
         fun requestRebindIfGranted(context: Context) {
             val component = ComponentName(context, ExpenseNotificationListener::class.java)
@@ -79,6 +93,7 @@ class ExpenseNotificationListener : NotificationListenerService() {
     override fun onListenerConnected() {
         super.onListenerConnected()
         connectedAt = System.currentTimeMillis()
+        connected = this
         settingsJob?.cancel()
         settingsJob = scope.launch {
             settingsRepository.observeSettings().collect { settings ->
@@ -93,17 +108,20 @@ class ExpenseNotificationListener : NotificationListenerService() {
     override fun onListenerDisconnected() {
         super.onListenerDisconnected()
         connectedAt = Long.MAX_VALUE
+        connected = null
         settingsJob?.cancel()
         settingsJob = null
     }
 
     override fun onDestroy() {
+        connected = null
         scope.cancel()
         super.onDestroy()
     }
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         if (sbn.packageName == packageName) return
+        lastSeenAt[sbn.packageName] = sbn.postTime
         if (sbn.postTime < connectedAt) return
         if (!enabled) return
 
@@ -118,13 +136,15 @@ class ExpenseNotificationListener : NotificationListenerService() {
             try {
                 val currencyCode = budgetRepository.getBudgetSettingsSync()?.currencyCode ?: "USD"
 
-                val autoSaveRules = notificationRuleRepository.getRules().filter {
-                    it.action == RuleAction.AUTO_SAVE &&
-                        NotificationRuleMatcher.matches(it, sbn.packageName, text)
+                val matchingRules = notificationRuleRepository.getRules().filter {
+                    NotificationRuleMatcher.matches(it, sbn.packageName, text)
                 }
-                if (autoSaveRules.isNotEmpty() && autoSave(sbn, text, currencyCode)) return@launch
+                val autoSaveRequested = matchingRules.any { it.action == RuleAction.AUTO_SAVE }
+                val autoSaveKind = matchingRules.firstOrNull { it.action == RuleAction.AUTO_SAVE }?.kind
+                if (autoSaveRequested && autoSave(sbn, text, currencyCode, autoSaveKind ?: RuleKind.EXPENSE)) return@launch
 
-                if (sbn.packageName !in watchedPackages) return@launch
+                val remindRequested = matchingRules.any { it.action == RuleAction.REMIND_TO_DEDUCT }
+                if (sbn.packageName !in watchedPackages && !remindRequested) return@launch
 
                 val amount = ExpenseNotificationParser.parse(
                     text = text,
@@ -156,13 +176,14 @@ class ExpenseNotificationListener : NotificationListenerService() {
         sbn: StatusBarNotification,
         text: String,
         currencyCode: String,
+        kind: RuleKind,
     ): Boolean {
         val signed = ExpenseNotificationParser.parseSigned(
             text = text,
             currencyCode = currencyCode,
-            denyWords = getString(R.string.notification_scan_deny_words).split(","),
+            denyWords = if (kind == RuleKind.INCOME) emptyList() else getString(R.string.notification_scan_deny_words).split(","),
             allowIncome = true,
-        ) ?: return false
+        )?.markedAs(kind) ?: return false
 
         if (!admitAutoSave("${sbn.key}|${text.hashCode()}")) return true
 
@@ -214,6 +235,8 @@ class ExpenseNotificationListener : NotificationListenerService() {
         autoSaved.addLast(key to now)
         true
     }
+
+    private fun activeTexts(): List<Pair<String, String>> = activeNotifications.orEmpty().map { it.packageName to readText(it) }
 
     private fun readText(sbn: StatusBarNotification): String {
         val extras = sbn.notification?.extras ?: return ""
