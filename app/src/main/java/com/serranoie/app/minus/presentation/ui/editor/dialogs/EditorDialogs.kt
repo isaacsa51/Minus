@@ -7,7 +7,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -21,6 +20,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.serranoie.app.minus.R
+import com.serranoie.app.minus.presentation.ui.theme.component.input.SolidContainerTextInput
 import logcat.logcat
 
 private const val TAG = "CreditCutoffDayDialog"
@@ -56,7 +56,7 @@ fun CreditCutoffDayDialog(
                     text = stringResource(R.string.credit_cutoff_dialog_message),
                     style = MaterialTheme.typography.bodyMedium
                 )
-                OutlinedTextField(
+                SolidContainerTextInput(
                     value = cutoffDayInput,
                     onValueChange = { value ->
                         if (value.length <= 2 && value.all { it.isDigit() }) {
@@ -64,8 +64,10 @@ fun CreditCutoffDayDialog(
                             cutoffDayInput = value
                         }
                     },
-                    label = { Text(stringResource(R.string.credit_cutoff_dialog_label)) },
+                    label = stringResource(R.string.credit_cutoff_dialog_label),
                     singleLine = true,
+                    isFirst = true,
+                    isLast = true,
                     isError = cutoffDayInput.isNotBlank() && !isValid,
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Number,

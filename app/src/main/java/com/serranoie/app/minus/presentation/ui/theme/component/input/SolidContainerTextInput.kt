@@ -2,6 +2,7 @@ package com.serranoie.app.minus.presentation.ui.theme.component.input
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -26,6 +27,7 @@ fun SolidContainerTextInput(
     supportingText: String? = null,
     isError: Boolean = false,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
 ) {
     val shape = RoundedCornerShape(
         topStart = if (isFirst) 18.dp else 4.dp,
@@ -46,6 +48,7 @@ fun SolidContainerTextInput(
         minLines = if (singleLine) 1 else 2,
         maxLines = if (singleLine) 1 else 4,
         keyboardOptions = keyboardOptions,
+        keyboardActions = keyboardActions,
         shape = shape,
         colors = TextFieldDefaults.colors(
             focusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,

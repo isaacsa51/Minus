@@ -823,6 +823,8 @@
 
     <!-- Spend Budget Card -->
     <string name="spend_budget_card_spent_label">Spent</string>
+    <string name="spend_budget_card_available_label">Available</string>
+    <string name="spend_budget_card_toggle_action">Switch between spent and available</string>
     <string name="spend_budget_card_available_percent_format">Available: %1$s%%</string>
 
     <!-- Categories Chart -->
