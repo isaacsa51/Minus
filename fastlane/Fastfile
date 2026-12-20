@@ -181,7 +181,7 @@ platform :android do
     # Standalone Wear OS APK from the :wear module — the app that runs ON the
     # watch (com.google.android.wearable.standalone=true). Signed with the same
     # release key as :app (shared applicationId). Its Gradle output is
-    # Minus-Watch-v<x>.apk, distinct from :app's wear-flavor Minus-WearOS-v<x>.apk,
+    # Minus-WatchApp-v<x>.apk, distinct from :app's wear-flavor Minus-Phone-WatchSync-v<x>.apk,
     # so both attach to the same Release without a filename collision.
     gradle(task: ":wear:assembleRelease")
 

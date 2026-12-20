@@ -186,7 +186,7 @@ android {
             if (output != null) {
                 val flavorName = name.replaceFirstChar { it.titlecase() }
                 output.outputFileName = if (flavorName.contains("wear", ignoreCase = true)) {
-                    "Minus-WearOS-v$versionLabel.apk"
+                    "Minus-Phone-WatchSync-v$versionLabel.apk"
                 } else {
                     "Minus-v$versionLabel.apk"
                 }
