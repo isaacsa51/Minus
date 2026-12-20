@@ -316,7 +316,7 @@
     <string name="settings_amoled_subtitle">Χρήση καθαρού μαύρου για φόντο και επιφάνειες στη σκοτεινή λειτουργία</string>
     <string name="settings_censor_mode_title">Λειτουργία απορρήτου</string>
     <string name="settings_censor_mode_subtitle">Απόκρυψη και θόλωση όλων των οικονομικών αξιών σε όλη την εφαρμογή</string>
-    <string name="settings_feature_credit_toggle_title">Χρήση πιστωτικής κάρτας ως πληρωμή</string>
+    <string name="settings_feature_credit_toggle_title">Πιστωτική κάρτα ως πληρωμή</string>
     <string name="settings_feature_credit_toggle_subtitle">Πατήστε για να δείτε περισσότερες λεπτομέρειες</string>
     <string name="settings_feature_credit_toggle_details">Όταν ενεργοποιηθεί, μπορείτε τώρα να σημειώσετε πληρωμές που γίνονται με πιστωτική κάρτα. \nδηλώνοντας μια ημερομηνία χρέωσης, θα ξέρετε πόσα πρέπει να πληρώσετε την τράπεζά σας πριν να πληρώσετε τους τόκους, μέσω μιας κοινοποίησης χωριστής από την περίοδο τιμολόγησης.</string>
     <string name="settings_feature_credit_toggle_switch_label">Ενεργοποίηση CC χρήσης</string>

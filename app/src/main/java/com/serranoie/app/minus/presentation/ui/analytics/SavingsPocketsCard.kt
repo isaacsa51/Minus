@@ -171,12 +171,18 @@ fun SavingsPocketsCard(
                     stringResource(
                         R.string.pockets_delete_title,
                         pocketDisplayName(current.status.pocket)
-                    )
+                    ),
+                    style = MaterialTheme.typography.titleMediumEmphasized,
                 )
             },
             text = { Text(stringResource(R.string.pockets_delete_desc)) },
             dismissButton = {
-                TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.cancel)) }
+                TextButton(onClick = { dialog = null }) {
+                    Text(
+                        stringResource(R.string.cancel),
+                        style = MaterialTheme.typography.labelMediumEmphasized
+                    )
+                }
             },
             confirmButton = {
                 Button(
@@ -188,7 +194,12 @@ fun SavingsPocketsCard(
                         containerColor = MaterialTheme.colorScheme.error,
                         contentColor = MaterialTheme.colorScheme.onError,
                     ),
-                ) { Text(stringResource(R.string.delete)) }
+                ) {
+                    Text(
+                        stringResource(R.string.delete),
+                        style = MaterialTheme.typography.labelMediumEmphasized
+                    )
+                }
             },
         )
     }
@@ -406,7 +417,10 @@ private fun PocketRow(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (isEmpty && !status.pocket.isGoalPocket) {
                         OutlinedButton(
-                            onClick = onDelete,
+                            onClick = {
+                                onDelete()
+                                HapticUtil.performHeavyHaptic(view)
+                            },
                             shapes = ButtonDefaults.shapes(),
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
                             border = BorderStroke(

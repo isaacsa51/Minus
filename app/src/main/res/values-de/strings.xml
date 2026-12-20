@@ -322,7 +322,7 @@
     <string name="settings_amoled_subtitle">Reines Schwarz für Hintergründe und Flächen im dunklen Modus verwenden</string>
     <string name="settings_censor_mode_title">Privatsphäre-Modus</string>
     <string name="settings_censor_mode_subtitle">Alle Finanzwerte in der App verbergen und unscharf machen</string>
-    <string name="settings_feature_credit_toggle_title">Kreditkarte als Zahlungsmittel nutzen</string>
+    <string name="settings_feature_credit_toggle_title">Kreditkarte als Zahlungsmittel</string>
     <string name="settings_feature_credit_toggle_subtitle">Tippen für weitere Details</string>
     <string name="settings_feature_credit_toggle_details">Wenn aktiviert, kannst du Zahlungen markieren, die mit Kreditkarte getätigt wurden. \nIndem du ein Abrechnungsdatum angibst, weißt du über eine von der Abrechnungsperiode getrennte Benachrichtigung, wie viel du deiner Bank zahlen musst, bevor Zinsen anfallen.</string>
     <string name="settings_feature_credit_toggle_switch_label">Kreditkartennutzung aktivieren</string>

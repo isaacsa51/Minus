@@ -316,7 +316,7 @@
     <string name="settings_amoled_subtitle">डार्क मोड में शुद्ध काली पृष्ठभूमि और सतहों का उपयोग करें</string>
     <string name="settings_censor_mode_title">प्राइवेसी मोड</string>
     <string name="settings_censor_mode_subtitle">ऐप में सभी फाइनेंशियल वैल्यू को छिपाएं और धुंधला करें</string>
-    <string name="settings_feature_credit_toggle_title">पेमेंट के लिए क्रेडिट कार्ड का इस्तेमाल करें</string>
+    <string name="settings_feature_credit_toggle_title">पेमेंट के लिए क्रेडिट कार्ड</string>
     <string name="settings_feature_credit_toggle_subtitle">ज़्यादा जानकारी के लिए टैप करें</string>
     <string name="settings_feature_credit_toggle_details">चालू होने पर, आप अब क्रेडिट कार्ड से किए गए पेमेंट को मार्क कर सकते हैं। बिलिंग की तारीख बताकर, आपको पता चल जाएगा कि ब्याज लगने से पहले बैंक को कितना पेमेंट करना है; यह जानकारी बिलिंग पीरियड से अलग एक नोटिफ़िकेशन के ज़रिए मिलेगी।</string>
     <string name="settings_feature_credit_toggle_switch_label">CC का इस्तेमाल चालू करें</string>

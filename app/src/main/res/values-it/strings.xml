@@ -319,7 +319,7 @@
     <string name="settings_amoled_subtitle">Usa sfondi e superfici in nero puro nella modalità scura</string>
     <string name="settings_censor_mode_title">Modalità privacy</string>
     <string name="settings_censor_mode_subtitle">Nascondi e sfoca tutti i valori finanziari nell\'app</string>
-    <string name="settings_feature_credit_toggle_title">Usa carta di credito come pagamento</string>
+    <string name="settings_feature_credit_toggle_title">Carta di credito come pagamento</string>
     <string name="settings_feature_credit_toggle_subtitle">Tocca per vedere maggiori dettagli</string>
     <string name="settings_feature_credit_toggle_details">Quando è attivato, è ora possibile contrassegnare i pagamenti effettuati con una carta di credito. \nDichiarando una data di fatturazione, saprai quanto pagare la tua banca prima di dover pagare gli interessi, mediante una notifica separata dal periodo di fatturazione.</string>
     <string name="settings_feature_credit_toggle_switch_label">Abilita utilizzo CC</string>
