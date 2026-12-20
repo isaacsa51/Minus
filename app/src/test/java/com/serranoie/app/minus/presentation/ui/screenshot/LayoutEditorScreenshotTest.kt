@@ -4,7 +4,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.InterceptPlatformTextInput
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import com.android.ide.common.rendering.api.SessionParams
@@ -12,6 +14,7 @@ import com.serranoie.app.minus.domain.model.PillLayout
 import com.serranoie.app.minus.presentation.ui.settings.SettingsUiState
 import com.serranoie.app.minus.presentation.ui.settings.appearance.LayoutEditor
 import com.serranoie.app.minus.presentation.ui.theme.MinusTheme
+import kotlinx.coroutines.awaitCancellation
 import org.junit.Rule
 import org.junit.Test
 import java.util.Locale
@@ -67,10 +70,13 @@ class LayoutEditorScreenshotTest {
         paparazzi.snapshot { Screen { LayoutEditor(state = state, initialPage = page) } }
     }
 
+    @OptIn(ExperimentalComposeUiApi::class)
     @Composable
     private fun Screen(content: @Composable () -> Unit) {
-        MinusTheme(darkTheme = false) {
-            Box(Modifier.background(MaterialTheme.colorScheme.surface)) { content() }
+        InterceptPlatformTextInput(interceptor = { _, _ -> awaitCancellation() }) {
+            MinusTheme(darkTheme = false) {
+                Box(Modifier.background(MaterialTheme.colorScheme.surface)) { content() }
+            }
         }
     }
 }

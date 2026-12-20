@@ -110,12 +110,14 @@ class EditorStateController {
             showRecurrentDialog = false,
             pendingRecurrentAmount = null,
             pendingRecurrentComment = "",
+            isRecurrentEnabled = false,
         )
         _state.value = updated
         return listOf(
             EditorChange.RecurrentDialogVisibilityChanged(false),
             EditorChange.PendingRecurrentAmountChanged(null),
             EditorChange.PendingRecurrentCommentChanged(""),
+            EditorChange.RecurrentEnabledChanged(false),
         )
     }
 

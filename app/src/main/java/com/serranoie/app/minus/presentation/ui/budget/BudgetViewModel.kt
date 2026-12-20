@@ -569,6 +569,7 @@ class BudgetViewModel @Inject constructor(
                     EditorIntent.SetRecurrentEnabled(intent.enabled),
                     hasCreditCardCutoffDay = uiState.value.budgetSettings?.creditCardCutoffDay != null,
                 )
+                if (intent.enabled) handleApply(forceRecurrent = true)
             }
 
             is BudgetEditorIntent.SetCreditEnabled -> editorStateController.process(
@@ -693,7 +694,7 @@ class BudgetViewModel @Inject constructor(
         }
     }
 
-    private fun handleApply() {
+    private fun handleApply(forceRecurrent: Boolean = false) {
         viewModelScope.launch {
             if (setAsideSaving.get()) return@launch
             if (setAside.value.enabled) {
@@ -709,7 +710,7 @@ class BudgetViewModel @Inject constructor(
             val actions = transactionActionsController.apply(
                 input = numpadController.input.value,
                 isCalculation = numpadController.isCalculation.value,
-                isRecurrentEnabled = uiState.value.isRecurrentEnabled,
+                isRecurrentEnabled = forceRecurrent || uiState.value.isRecurrentEnabled,
                 isCreditEnabled = uiState.value.isCreditEnabled,
                 comment = uiState.value.currentComment,
                 note = if (userSettings.extraNoteEnabled) uiState.value.currentNote else "",

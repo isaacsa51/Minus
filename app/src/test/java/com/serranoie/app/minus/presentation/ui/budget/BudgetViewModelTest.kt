@@ -795,6 +795,90 @@ class BudgetViewModelTest {
     }
 
     @Test
+    fun `turning recurrent on with an amount opens the dialog right away`() = runTest {
+        coEvery {
+            transactionHandler.applyTransaction(any(), any(), any(), any(), any(), any(), any(), any())
+        } returns ApplyTransactionResult.ShowRecurrentDialog(
+            normalizedInput = "12.34",
+            amount = BigDecimal("12.34"),
+        )
+        val viewModel = newViewModel()
+
+        viewModel.uiState.test {
+            awaitCondition { !it.showRecurrentDialog }
+            typeAmount(viewModel, "1234")
+            viewModel.processIntent(BudgetEditorIntent.SetRecurrentEnabled(true))
+            awaitCondition { it.showRecurrentDialog && it.pendingRecurrentAmount == BigDecimal("12.34") }
+            cancelAndIgnoreRemainingEvents()
+        }
+        coVerify(exactly = 1) {
+            transactionHandler.applyTransaction(
+                input = any(),
+                isCalculation = any(),
+                isRecurrentEnabled = true,
+                isCreditEnabled = any(),
+                comment = any(),
+                note = any(),
+                budgetSettings = any(),
+                resolveActivePeriodId = any(),
+                dateTime = any(),
+            )
+        }
+    }
+
+    @Test
+    fun `turning recurrent on with no amount keeps the toggle on without a dialog`() = runTest {
+        coEvery {
+            transactionHandler.applyTransaction(any(), any(), any(), any(), any(), any(), any(), any())
+        } returns ApplyTransactionResult.InvalidInput
+        val viewModel = newViewModel()
+
+        viewModel.uiState.test {
+            awaitCondition { !it.isRecurrentEnabled }
+            viewModel.processIntent(BudgetEditorIntent.SetRecurrentEnabled(true))
+            awaitCondition { it.isRecurrentEnabled }
+            advanceUntilIdle()
+            assertThat(viewModel.uiState.value.showRecurrentDialog).isFalse()
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `turning recurrent off does not run the save path`() = runTest {
+        val viewModel = newViewModel()
+
+        viewModel.uiState.test {
+            awaitCondition { !it.isRecurrentEnabled }
+            viewModel.processIntent(BudgetEditorIntent.SetRecurrentEnabled(false))
+            advanceUntilIdle()
+            cancelAndIgnoreRemainingEvents()
+        }
+        coVerify(exactly = 0) {
+            transactionHandler.applyTransaction(any(), any(), any(), any(), any(), any(), any(), any(), any())
+        }
+    }
+
+    @Test
+    fun `dismissing the recurrent dialog turns the toggle off`() = runTest {
+        coEvery {
+            transactionHandler.applyTransaction(any(), any(), any(), any(), any(), any(), any(), any())
+        } returns ApplyTransactionResult.ShowRecurrentDialog(
+            normalizedInput = "12.34",
+            amount = BigDecimal("12.34"),
+        )
+        val viewModel = newViewModel()
+
+        viewModel.uiState.test {
+            typeAmount(viewModel, "1234")
+            viewModel.processIntent(BudgetEditorIntent.SetRecurrentEnabled(true))
+            awaitCondition { it.showRecurrentDialog }
+            viewModel.processIntent(BudgetEditorIntent.DismissRecurrentDialog)
+            awaitCondition { !it.showRecurrentDialog && !it.isRecurrentEnabled }
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
     fun `set aside and recurrent switch each other off`() = runTest {
         pocketsFlow.value = listOf(trip)
         val viewModel = newViewModel()

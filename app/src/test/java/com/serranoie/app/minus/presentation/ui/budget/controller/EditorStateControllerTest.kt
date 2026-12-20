@@ -201,8 +201,9 @@ class EditorStateControllerTest {
     }
 
     @Test
-    fun `when_dismiss_recurrent_dialog_is_processed_then_dialog_and_pending_values_are_cleared`() {
+    fun `when_dismiss_recurrent_dialog_is_processed_then_dialog_pending_values_and_toggle_are_cleared`() {
         val controller = newController()
+        controller.process(EditorIntent.SetRecurrentEnabled(true), hasCreditCardCutoffDay = false)
         controller.showRecurrentDialog(BigDecimal("12.34"), "Coffee")
 
         val changes = controller.process(EditorIntent.DismissRecurrentDialog, hasCreditCardCutoffDay = false)
@@ -211,10 +212,12 @@ class EditorStateControllerTest {
         assertThat(state.showRecurrentDialog).isFalse()
         assertThat(state.pendingRecurrentAmount).isNull()
         assertThat(state.pendingRecurrentComment).isEqualTo("")
+        assertThat(state.isRecurrentEnabled).isFalse()
         assertThat(changes).containsExactly(
             EditorChange.RecurrentDialogVisibilityChanged(false),
             EditorChange.PendingRecurrentAmountChanged(null),
             EditorChange.PendingRecurrentCommentChanged(""),
+            EditorChange.RecurrentEnabledChanged(false),
         )
     }
 
