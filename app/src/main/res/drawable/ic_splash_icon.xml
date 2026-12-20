@@ -5,8 +5,8 @@
     android:viewportHeight="243">
   <group android:scaleX="0.41555557"
       android:scaleY="0.41555557"
-      android:translateX="71.01"
-      android:translateY="71.01">
+      android:translateX="73.71"
+      android:translateY="73.71">
     <group
         android:name="plus"
         android:pivotX="55.5"
