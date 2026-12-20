@@ -19,7 +19,9 @@ import android.content.res.Configuration
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.material3.Surface
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.animation.core.EaseInOutQuad
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalAnimationApi
@@ -32,7 +34,9 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -74,6 +78,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -275,7 +280,10 @@ fun Editor(
         EntryDateTimePicker(
             dateTime = uiState.entryDateTime ?: LocalDateTime.now(),
             minDate = uiState.budgetSettings?.startDate,
-            maxDate = uiState.budgetSettings?.let { minOf(today, it.getPeriodEndDate(today)) } ?: today,
+            // OPEN periods have no fixed end, so future dates must stay selectable.
+            maxDate = uiState.budgetSettings?.let { settings ->
+                if (settings.period == BudgetPeriod.OPEN) null else minOf(today, settings.getPeriodEndDate(today))
+            } ?: today,
             onSelected = onSelected,
         )
     }
@@ -760,13 +768,35 @@ private fun EditingContent(
         Column(
             modifier = Modifier.fillMaxSize()
         ) {
-            if (entryDateTimePicker != null) {
-                EntryDateTimeRow(
-                    picker = entryDateTimePicker,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 4.dp),
-                )
+            var lastEntryDateTimePicker by remember { mutableStateOf(entryDateTimePicker) }
+            if (entryDateTimePicker != null) lastEntryDateTimePicker = entryDateTimePicker
+            // Start hidden so the row animates in on first show instead of appearing already visible.
+            // SideEffect updates the target in the same composition (LaunchedEffect hopped to a coroutine,
+            // a frame late), so exit starts from the composed row instead of cutting it out.
+            val entryRowState = remember { MutableTransitionState(false) }
+            SideEffect {
+                entryRowState.targetState = entryDateTimePicker != null
+            }
+            AnimatedVisibility(
+                visibleState = entryRowState,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clipToBounds(),
+                enter = slideInVertically(tween(425, easing = FastOutSlowInEasing)) { -it * 2 } +
+                    expandVertically(tween(425, easing = FastOutSlowInEasing), expandFrom = Alignment.Top) +
+                    fadeIn(tween(425, easing = FastOutSlowInEasing)),
+                exit = slideOutVertically(tween(425, easing = FastOutSlowInEasing)) { -it * 2 } +
+                    shrinkVertically(tween(425, easing = FastOutSlowInEasing), shrinkTowards = Alignment.Top) +
+                    fadeOut(tween(425, easing = FastOutSlowInEasing)),
+            ) {
+                lastEntryDateTimePicker?.let { picker ->
+                    EntryDateTimeRow(
+                        picker = picker,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 4.dp),
+                    )
+                }
             }
 
             Box(

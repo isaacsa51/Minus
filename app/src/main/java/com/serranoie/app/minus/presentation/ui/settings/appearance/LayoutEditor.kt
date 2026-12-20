@@ -80,6 +80,8 @@ internal fun LayoutEditor(
     onPillPresetSelected: (Int) -> Unit = {},
     onPillActionToggle: (PillAction) -> Unit = {},
     onEntryDateTimePickerToggle: () -> Unit = {},
+    onCreditQuickToggle: () -> Unit = {},
+    onCreatePocketClick: () -> Unit = {},
     onCalculatorNumpadLayoutToggle: () -> Unit = {},
     onBudgetSignToggleToggle: () -> Unit = {},
     onExtraNoteToggle: () -> Unit = {},
@@ -123,7 +125,9 @@ internal fun LayoutEditor(
                     state,
                     onPillPresetSelected,
                     onPillActionToggle,
-                    onEntryDateTimePickerToggle
+                    onEntryDateTimePickerToggle,
+                    onCreditQuickToggle,
+                    onCreatePocketClick,
                 )
 
                 1 -> NumpadOptions(state, onCalculatorNumpadLayoutToggle)
@@ -357,7 +361,7 @@ private fun LayoutEditorPreview() {
         Surface(color = MaterialTheme.colorScheme.surface) {
             LayoutEditor(
                 state = SettingsUiState(
-                    hasSavingsPockets = true,
+                    hasSavingsPockets = false,
                     isCreditQuickToggleEnabled = true,
                     isEntryDateTimePickerEnabled = true,
                 ),

@@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.CreditCard
 import androidx.compose.material.icons.rounded.EventRepeat
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.SwapVert
@@ -49,7 +48,6 @@ import com.serranoie.app.minus.presentation.ui.theme.component.SettingsToggleIte
 @Composable
 fun FeatureLabScreen(
     state: SettingsUiState,
-    onCreditQuickToggle: () -> Unit,
     onShowPastTransactionsToggle: () -> Unit,
     onReserveUpcomingChargesToggle: () -> Unit,
     onInvertHistoryListToggle: () -> Unit = {},
@@ -107,21 +105,12 @@ fun FeatureLabScreen(
                     title = stringResource(R.string.settings_feature_group_budget)
                 ) {
                     SettingsToggleItem(
-                        icon = Icons.Rounded.CreditCard,
-                        title = stringResource(R.string.settings_feature_credit_toggle_title),
-                        description = stringResource(R.string.settings_feature_credit_toggle_details),
-                        checked = state.isCreditQuickToggleEnabled,
-                        onToggle = onCreditQuickToggle,
-                        position = PaddedListItemPosition.First,
-                        modifier = Modifier.testTag("FeatureLabCreditToggle"),
-                    )
-                    SettingsToggleItem(
                         icon = Icons.Rounded.EventRepeat,
                         title = stringResource(R.string.settings_feature_reserve_upcoming_charges_title),
                         description = stringResource(R.string.settings_feature_reserve_upcoming_charges_description),
                         checked = state.isReserveUpcomingChargesEnabled,
                         onToggle = onReserveUpcomingChargesToggle,
-                        position = PaddedListItemPosition.Last,
+                        position = PaddedListItemPosition.Single,
                         modifier = Modifier.testTag("FeatureLabReserveUpcomingCharges"),
                     )
                 }
@@ -236,7 +225,6 @@ private fun FeatureLabScreenPreview() {
                 isCategoryGridModeEnabled = false,
                 isExtraNoteEnabled = true,
             ),
-            onCreditQuickToggle = {},
             onShowPastTransactionsToggle = {},
             onReserveUpcomingChargesToggle = {},
             onBack = {},

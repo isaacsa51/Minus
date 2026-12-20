@@ -14,6 +14,9 @@ sealed class Screen(val route: String) {
 
     data object Analytics : Screen("analytics")
 
+    /** Analytics opened and scrolled to the Savings pockets card. */
+    data object AnalyticsPockets : Screen("analytics/pockets")
+
     data object Subscriptions : Screen("subscriptions")
 
     data object Settings : Screen("settings")

@@ -348,6 +348,7 @@ fun SelectablePaddedItem(
  * @param modifier Modifier to be applied to the container
  * @param title Optional title displayed above the group
  * @param paddingValues Padding values applied around the group container
+ * @param itemSpacing Vertical space between items
  * @param content The composable content to be displayed inside the group
  */
 @Composable
@@ -355,6 +356,7 @@ fun PaddedListGroup(
     modifier: Modifier = Modifier,
     title: String? = null,
     paddingValues: PaddingValues = PaddingValues(16.dp),
+    itemSpacing: Dp = 3.dp,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Column(modifier = modifier.padding(paddingValues)) {
@@ -368,7 +370,7 @@ fun PaddedListGroup(
         }
 
         Column(
-            verticalArrangement = Arrangement.spacedBy(3.dp)
+            verticalArrangement = Arrangement.spacedBy(itemSpacing)
         ) {
             content()
         }

@@ -52,7 +52,6 @@ class FeatureLabScreenshotTest {
                 isExtraNoteEnabled = true,
                 isNewCategoryTagEnabled = true,
             ),
-            onCreditQuickToggle = {},
             onShowPastTransactionsToggle = {},
             onReserveUpcomingChargesToggle = {},
             onBack = {},

@@ -411,6 +411,15 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             settingsRepository.setCreditQuickToggleEnabled(newValue)
         }
+        // The feature toggle owns the CREDIT pill action: off removes it from the layout, on adds it back.
+        val layout = uiState.value.pillLayout
+        savePillLayout(
+            when {
+                !newValue -> layout.without(PillAction.CREDIT)
+                PillAction.CREDIT in layout.actions -> layout
+                else -> layout.toggle(PillAction.CREDIT)
+            }
+        )
     }
 
     fun onCutoffDayChange(day: Int) {

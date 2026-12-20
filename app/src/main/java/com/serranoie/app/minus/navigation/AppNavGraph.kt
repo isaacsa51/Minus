@@ -136,10 +136,11 @@ fun AppNavGraph(
             )
         }
 
-        screen(Screen.Analytics.route, popDirection, animated) {
+        val analyticsContent: @Composable (isRoot: Boolean, focusPockets: Boolean) -> Unit = { isRoot, focusPockets ->
             AnalyticsScreen(
                 activityResultRegistryOwner = activityResultRegistryOwner,
-                isRootDestination = startDestination == Screen.Analytics.route,
+                isRootDestination = isRoot,
+                focusPockets = focusPockets,
                 onNavigateToMainWithWallet = {
                     navController.navigate(
                         Screen.Main.createRoute(openWallet = true, forceWalletSetup = true),
@@ -154,6 +155,14 @@ fun AppNavGraph(
                     navController.navigate(Screen.Subscriptions.route)
                 },
             )
+        }
+
+        screen(Screen.Analytics.route, popDirection, animated) {
+            analyticsContent(startDestination == Screen.Analytics.route, false)
+        }
+
+        screen(Screen.AnalyticsPockets.route, popDirection, animated) {
+            analyticsContent(false, true)
         }
 
         screen(Screen.Subscriptions.route, popDirection, animated) {
@@ -233,7 +242,6 @@ fun AppNavGraph(
 
             FeatureLabScreen(
                 state = uiState,
-                onCreditQuickToggle = viewModel::onCreditQuickToggleFeatureToggle,
                 onShowPastTransactionsToggle = viewModel::onShowPastTransactionsToggle,
                 onReserveUpcomingChargesToggle = viewModel::onReserveUpcomingChargesToggle,
                 onInvertHistoryListToggle = viewModel::onInvertHistoryListToggle,
@@ -335,6 +343,10 @@ fun AppNavGraph(
                 onCalculatorNumpadLayoutToggle = viewModel::onCalculatorNumpadLayoutToggle,
                 onBudgetSignToggleToggle = viewModel::onBudgetSignToggleToggle,
                 onEntryDateTimePickerToggle = viewModel::onEntryDateTimePickerToggle,
+                onCreditQuickToggle = viewModel::onCreditQuickToggleFeatureToggle,
+                onCreatePocketClick = {
+                    navController.navigate(Screen.AnalyticsPockets.route)
+                },
                 onPillPresetSelected = viewModel::onPillPresetSelected,
                 onPillActionToggle = viewModel::onPillActionToggle,
                 onExtraNoteToggle = viewModel::onExtraNoteToggle,

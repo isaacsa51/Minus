@@ -14,15 +14,20 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CreditCard
 import androidx.compose.material.icons.rounded.EditCalendar
 import androidx.compose.material.icons.rounded.ManageHistory
 import androidx.compose.material.icons.rounded.Savings
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,9 +63,12 @@ internal fun PillPreview(state: SettingsUiState) {
     var setAside by remember { mutableStateOf(false) }
     var credit by remember { mutableStateOf(true) }
     var recurring by remember { mutableStateOf(false) }
-    val pillAmount = remember { NumberFormat.getCurrencyInstance(Locale.US).format(MOCK_PILL_AMOUNT) }
+    val pillAmount =
+        remember { NumberFormat.getCurrencyInstance(Locale.US).format(MOCK_PILL_AMOUNT) }
 
-    Column(Modifier.animateContentSize().testTag("PillLayoutPreview")) {
+    Column(Modifier
+        .animateContentSize()
+        .testTag("PillLayoutPreview")) {
         Row(Modifier.height(48.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
                 modifier = Modifier
@@ -118,11 +126,15 @@ internal fun PillOptions(
     onPresetSelected: (Int) -> Unit,
     onActionToggle: (PillAction) -> Unit,
     onEntryDateTimePickerToggle: () -> Unit,
+    onCreditQuickToggle: () -> Unit = {},
+    onCreatePocketClick: () -> Unit = {},
 ) {
     val layout = state.pillLayout
     Column {
         FlexibleListGroup {
-            Column(Modifier.selectableGroup().padding(vertical = 8.dp)) {
+            Column(Modifier
+                .selectableGroup()
+                .padding(vertical = 8.dp)) {
                 PillLayout.PRESETS.forEachIndexed { index, preset ->
                     PresetRow(
                         index = index,
@@ -134,19 +146,53 @@ internal fun PillOptions(
             }
         }
 
-        PaddedListGroup {
-            PillAction.entries.forEachIndexed { index, action ->
-                SettingsToggleItem(
-                    icon = action.icon,
-                    title = action.title(),
-                    description = stringResource(action.descriptionFor(state)),
-                    checked = action in layout.actions,
-                    onToggle = { onActionToggle(action) },
-                    position = if (index == 0) PaddedListItemPosition.First else PaddedListItemPosition.Middle,
-                    modifier = Modifier.testTag("PillActionToggle_${action.name}"),
-                    expandDescription = false,
-                )
+        PaddedListGroup(itemSpacing = 2.dp) {
+            PillAction.entries.filter { it != PillAction.CREDIT }.forEachIndexed { index, action ->
+                Column {
+                    SettingsToggleItem(
+                        icon = action.icon,
+                        title = action.title(),
+                        description = stringResource(action.descriptionFor(state)),
+                        checked = action in layout.actions,
+                        onToggle = { onActionToggle(action) },
+                        position = if (index == 0) PaddedListItemPosition.First else PaddedListItemPosition.Middle,
+                        modifier = Modifier.testTag("PillActionToggle_${action.name}"),
+                        expandDescription = false,
+                    )
+                    if (action == PillAction.SAVINGS && !state.hasSavingsPockets) {
+                        CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
+                            FilledTonalButton(
+                                onClick = onCreatePocketClick,
+                                shape = RoundedCornerShape(
+                                    topStart = 4.dp,
+                                    topEnd = 4.dp,
+                                    bottomStart = 16.dp,
+                                    bottomEnd = 16.dp,
+                                ),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 2.dp)
+                                    .testTag("AppearanceCreatePocketButton"),
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.pockets_new),
+                                    style = MaterialTheme.typography.labelLargeEmphasized,
+                                )
+                            }
+                        }
+                    }
+                }
             }
+            SettingsToggleItem(
+                icon = Icons.Rounded.CreditCard,
+                title = stringResource(R.string.settings_feature_credit_toggle_title),
+                description = stringResource(R.string.settings_feature_credit_toggle_details),
+                checked = state.isCreditQuickToggleEnabled,
+                onToggle = onCreditQuickToggle,
+                position = PaddedListItemPosition.Middle,
+                modifier = Modifier.testTag("AppearanceCreditQuickToggleItem"),
+                expandDescription = false,
+            )
             SettingsToggleItem(
                 icon = Icons.Rounded.EditCalendar,
                 title = stringResource(R.string.settings_entry_date_time_title),
@@ -163,7 +209,6 @@ internal fun PillOptions(
 
 private fun PillAction.descriptionFor(state: SettingsUiState): Int = when {
     this == PillAction.SAVINGS && !state.hasSavingsPockets -> R.string.settings_pill_action_savings_needs_pocket
-    this == PillAction.CREDIT && !state.isCreditQuickToggleEnabled -> R.string.settings_pill_action_credit_needs_feature
     else -> R.string.settings_pill_action_shown
 }
 

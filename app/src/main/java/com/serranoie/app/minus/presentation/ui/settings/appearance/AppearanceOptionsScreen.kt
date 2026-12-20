@@ -112,6 +112,8 @@ fun AppearanceOptionsScreen(
     onCalculatorNumpadLayoutToggle: () -> Unit = {},
     onBudgetSignToggleToggle: () -> Unit = {},
     onEntryDateTimePickerToggle: () -> Unit = {},
+    onCreditQuickToggle: () -> Unit = {},
+    onCreatePocketClick: () -> Unit = {},
     onPillPresetSelected: (Int) -> Unit = {},
     onPillActionToggle: (PillAction) -> Unit = {},
     onExtraNoteToggle: () -> Unit = {},
@@ -122,6 +124,8 @@ fun AppearanceOptionsScreen(
 ) {
     var editingLayout by rememberSaveable { mutableStateOf(false) }
     BackHandler(enabled = editingLayout) { editingLayout = false }
+
+    val view = LocalView.current
 
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
         rememberTopAppBarState()
@@ -159,6 +163,8 @@ fun AppearanceOptionsScreen(
                         onPillPresetSelected = onPillPresetSelected,
                         onPillActionToggle = onPillActionToggle,
                         onEntryDateTimePickerToggle = onEntryDateTimePickerToggle,
+                        onCreditQuickToggle = onCreditQuickToggle,
+                        onCreatePocketClick = onCreatePocketClick,
                         onCalculatorNumpadLayoutToggle = onCalculatorNumpadLayoutToggle,
                         onBudgetSignToggleToggle = onBudgetSignToggleToggle,
                         onExtraNoteToggle = onExtraNoteToggle,
@@ -239,7 +245,10 @@ fun AppearanceOptionsScreen(
                     )
                 }
                 FilledTonalButton(
-                    onClick = { editingLayout = true },
+                    onClick = {
+                        editingLayout = true
+                        HapticUtil.performLightHaptic(view)
+                    },
                     shape = PaddedListItemPosition.Last.toShape(),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -248,7 +257,10 @@ fun AppearanceOptionsScreen(
                 ) {
                     Icon(Icons.Rounded.DashboardCustomize, contentDescription = null)
                     Spacer(Modifier.width(4.dp))
-                    Text(stringResource(R.string.settings_layout_edit_button), style = MaterialTheme.typography.labelMediumEmphasized)
+                    Text(
+                        stringResource(R.string.settings_layout_edit_button),
+                        style = MaterialTheme.typography.labelLargeEmphasized
+                    )
                 }
             }
 
