@@ -1,26 +1,19 @@
 package com.serranoie.app.minus.presentation.ui.analytics
 
 import androidx.compose.foundation.BorderStroke
-import com.serranoie.app.minus.domain.calculator.PocketPeriodFlow
-import com.serranoie.app.minus.presentation.ui.theme.bodyMediumCondensed
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.foundation.layout.heightIn
-import java.text.NumberFormat
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.material3.toShape
-import androidx.compose.material3.MaterialShapes
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -34,12 +27,13 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,23 +42,30 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.serranoie.app.minus.R
+import com.serranoie.app.minus.domain.calculator.PocketPeriodFlow
 import com.serranoie.app.minus.domain.calculator.SavingsPocketStatus
 import com.serranoie.app.minus.domain.model.SavingsPocket
 import com.serranoie.app.minus.presentation.ui.theme.MinusTheme
+import com.serranoie.app.minus.presentation.ui.theme.bodyMediumCondensed
+import com.serranoie.app.minus.presentation.ui.theme.component.input.SolidContainerTextInput
 import com.serranoie.app.minus.presentation.ui.theme.labelMediumCondensed
-import com.serranoie.app.minus.presentation.util.combineColors
 import com.serranoie.app.minus.presentation.util.Utils.confirmFeedback
+import com.serranoie.app.minus.presentation.util.combineColors
 import com.serranoie.app.minus.presentation.util.font.format.formatCurrencySymbolOnly
 import com.serranoie.app.minus.presentation.util.font.format.localizedFormatter
+import com.serranoie.app.minus.presentation.util.haptic.HapticUtil
 import java.math.BigDecimal
 import java.math.RoundingMode
+import java.text.NumberFormat
 
 @Composable
 fun pocketDisplayName(pocket: SavingsPocket): String =
@@ -210,6 +211,7 @@ private fun PocketPeriodSummary(flow: PocketPeriodFlow, currencyCode: String) {
     val body = when {
         flow.added.signum() > 0 && flow.withdrawn.signum() > 0 ->
             stringResource(R.string.pockets_period_added_and_withdrawn, added, withdrawn)
+
         flow.withdrawn.signum() > 0 -> stringResource(R.string.pockets_period_withdrawn, withdrawn)
         else -> stringResource(R.string.pockets_period_added, added)
     }
@@ -250,9 +252,16 @@ private fun NewPocketSegment(shape: Shape, onClick: () -> Unit) {
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+            Icon(
+                Icons.Rounded.Add,
+                contentDescription = null,
+                modifier = Modifier.size(ButtonDefaults.IconSize)
+            )
             Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
-            Text(stringResource(R.string.pockets_new), style = MaterialTheme.typography.labelLargeEmphasized)
+            Text(
+                stringResource(R.string.pockets_new),
+                style = MaterialTheme.typography.labelLargeEmphasized
+            )
         }
     }
 }
@@ -260,7 +269,12 @@ private fun NewPocketSegment(shape: Shape, onClick: () -> Unit) {
 private fun segmentShape(index: Int, count: Int): Shape {
     val top = if (index == 0) SegmentOuterRadius else SegmentInnerRadius
     val bottom = if (index == count - 1) SegmentOuterRadius else SegmentInnerRadius
-    return RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom)
+    return RoundedCornerShape(
+        topStart = top,
+        topEnd = top,
+        bottomStart = bottom,
+        bottomEnd = bottom
+    )
 }
 
 @Composable
@@ -327,9 +341,12 @@ private fun PocketRow(
     onWithdraw: () -> Unit,
     onDelete: () -> Unit,
 ) {
+    val view = LocalView.current
     val target = status.pocket.target?.takeIf { it.signum() > 0 }
     val isEmpty = status.balance.signum() <= 0
-    val progress = target?.let { status.balance.divide(it, 4, RoundingMode.HALF_UP).toFloat().coerceIn(0f, 1f) }
+    val progress = target?.let {
+        status.balance.divide(it, 4, RoundingMode.HALF_UP).toFloat().coerceIn(0f, 1f)
+    }
     Surface(shape = shape, color = segmentColor()) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -350,7 +367,10 @@ private fun PocketRow(
                                     formatCurrencySymbolOnly(target, currencyCode),
                                     localizedFormatter("MMM yyyy")(it),
                                 )
-                            } ?: stringResource(R.string.pockets_of_target, formatCurrencySymbolOnly(target, currencyCode)),
+                            } ?: stringResource(
+                                R.string.pockets_of_target,
+                                formatCurrencySymbolOnly(target, currencyCode)
+                            ),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -389,7 +409,10 @@ private fun PocketRow(
                             onClick = onDelete,
                             shapes = ButtonDefaults.shapes(),
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
+                            border = BorderStroke(
+                                1.dp,
+                                MaterialTheme.colorScheme.error.copy(alpha = 0.5f)
+                            ),
                             modifier = Modifier.weight(1f),
                         ) {
                             Icon(
@@ -398,20 +421,32 @@ private fun PocketRow(
                                 modifier = Modifier.size(ButtonDefaults.IconSize),
                             )
                             Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
-                            Text(stringResource(R.string.pockets_delete), style = MaterialTheme.typography.labelMediumCondensed)
+                            Text(
+                                stringResource(R.string.pockets_delete),
+                                style = MaterialTheme.typography.labelMediumCondensed
+                            )
                         }
                     } else {
                         OutlinedButton(
-                            onClick = onWithdraw,
+                            onClick = {
+                                onWithdraw()
+                                HapticUtil.performConfirmHaptic(view)
+                            },
                             enabled = !isEmpty,
                             shapes = ButtonDefaults.shapes(),
                             modifier = Modifier.weight(1f),
                         ) {
-                            Text(stringResource(R.string.pockets_take_out), style = MaterialTheme.typography.labelMediumCondensed)
+                            Text(
+                                stringResource(R.string.pockets_take_out),
+                                style = MaterialTheme.typography.labelMediumCondensed
+                            )
                         }
                     }
                     FilledTonalButton(
-                        onClick = onDeposit,
+                        onClick = {
+                            onDeposit()
+                            HapticUtil.performConfirmHaptic(view)
+                        },
                         shapes = ButtonDefaults.shapes(),
                         modifier = Modifier.weight(1f),
                     ) {
@@ -450,32 +485,37 @@ private fun PocketAmountDialog(
         onDismissRequest = onDismiss,
         title = { Text(title, style = MaterialTheme.typography.titleMediumEmphasized) },
         text = {
-            OutlinedTextField(
+            SolidContainerTextInput(
                 value = amountText,
                 onValueChange = { if (isAmountInput(it)) amountText = it },
-                label = { Text(stringResource(R.string.pockets_amount_label)) },
-                supportingText = max?.let {
-                    {
-                        Text(
-                            stringResource(
-                                R.string.pockets_take_out_max,
-                                formatCurrencySymbolOnly(it, currencyCode)
-                            )
-                        )
-                    }
-                },
+                label = stringResource(R.string.pockets_amount_label),
                 singleLine = true,
+                isFirst = true,
+                isLast = true,
+                supportingText = max?.let {
+                    stringResource(
+                        R.string.pockets_take_out_max,
+                        formatCurrencySymbolOnly(it, currencyCode)
+                    )
+                },
                 isError = amountText.isNotBlank() && !valid,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                modifier = Modifier.fillMaxWidth(),
             )
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+            TextButton(onClick = onDismiss) {
+                Text(
+                    stringResource(R.string.cancel),
+                    style = MaterialTheme.typography.labelMediumEmphasized
+                )
+            }
         },
         confirmButton = {
             Button(onClick = { amount?.let(onConfirm) }, enabled = valid) {
-                Text(stringResource(R.string.save))
+                Text(
+                    stringResource(R.string.save),
+                    style = MaterialTheme.typography.labelMediumEmphasized
+                )
             }
         },
     )
@@ -500,31 +540,41 @@ private fun NewPocketDialog(
             )
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedTextField(
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                SolidContainerTextInput(
                     value = name,
                     onValueChange = { if (it.length <= 40) name = it },
-                    label = { Text(stringResource(R.string.pockets_name_label)) },
+                    label = stringResource(R.string.pockets_name_label),
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                    isFirst = true,
+                    isLast = false,
                 )
-                OutlinedTextField(
+                SolidContainerTextInput(
                     value = targetText,
                     onValueChange = { if (isAmountInput(it)) targetText = it },
-                    label = { Text(stringResource(R.string.pockets_target_label)) },
+                    label = stringResource(R.string.pockets_target_label),
                     singleLine = true,
+                    isFirst = false,
+                    isLast = true,
                     isError = targetText.isNotBlank() && target == null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    modifier = Modifier.fillMaxWidth(),
                 )
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+            TextButton(onClick = onDismiss) {
+                Text(
+                    stringResource(R.string.cancel),
+                    style = MaterialTheme.typography.labelMediumEmphasized
+                )
+            }
         },
         confirmButton = {
             Button(onClick = { onSave(name, target) }, enabled = valid) {
-                Text(stringResource(R.string.save))
+                Text(
+                    stringResource(R.string.save),
+                    style = MaterialTheme.typography.labelMediumEmphasized
+                )
             }
         },
     )
@@ -594,8 +644,27 @@ private fun SavingsPocketsCardPeriodEndedPreview() {
                 onDeposit = { _, _ -> },
                 onWithdraw = { _, _ -> },
                 onDelete = {},
-                periodFlow = PocketPeriodFlow(added = BigDecimal("1200"), withdrawn = BigDecimal("150")),
+                periodFlow = PocketPeriodFlow(
+                    added = BigDecimal("1200"),
+                    withdrawn = BigDecimal("150")
+                ),
             )
         }
     }
 }
+
+@Suppress("UnusedPrivateMember")
+@Preview(name = "New pocket dialog")
+@Composable
+private fun NewPocketDialogPreview() {
+    MinusTheme {
+        Surface {
+            NewPocketDialog(
+                onDismiss = {},
+                onSave = { _, _ -> },
+            )
+        }
+    }
+}
+
+

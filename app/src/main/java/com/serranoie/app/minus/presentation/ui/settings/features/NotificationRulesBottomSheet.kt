@@ -56,8 +56,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -71,7 +69,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
@@ -80,7 +77,6 @@ import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.platform.LocalContext
@@ -100,12 +96,12 @@ import androidx.core.graphics.drawable.toBitmap
 import com.serranoie.app.minus.R
 import com.serranoie.app.minus.presentation.ui.theme.component.PaddedListItemPosition
 import com.serranoie.app.minus.presentation.ui.theme.component.toShape
+import com.serranoie.app.minus.presentation.ui.theme.component.input.SolidContainerTextInput
 import com.serranoie.app.minus.domain.notification.NotificationRuleTester
 import com.serranoie.app.minus.domain.notification.RuleAction
 import com.serranoie.app.minus.domain.notification.RuleKind
 import com.serranoie.app.minus.domain.notification.RuleTestResult
 import com.serranoie.app.minus.presentation.ui.theme.MinusTheme
-import com.serranoie.app.minus.presentation.ui.theme.labelMediumCondensed
 import com.serranoie.app.minus.presentation.ui.theme.labelSmallCondensed
 import com.serranoie.app.minus.presentation.util.font.format.formatCurrencySymbolOnly
 import com.serranoie.app.minus.presentation.util.haptic.HapticUtil
@@ -221,7 +217,7 @@ internal fun NotificationRuleBottomSheetContent(
                     .padding(top = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                FilterFieldCard(
+                SolidContainerTextInput(
                     value = draft.containsText,
                     onValueChange = { draft = draft.copy(containsText = it) },
                     label = stringResource(R.string.notification_rules_contains_label),
@@ -231,7 +227,7 @@ internal fun NotificationRuleBottomSheetContent(
                     modifier = Modifier.focusRequester(phraseFocus),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                 )
-                FilterFieldCard(
+                SolidContainerTextInput(
                     value = draft.cardEnding,
                     onValueChange = { draft = draft.copy(cardEnding = sanitizeCardEnding(it)) },
                     label = stringResource(R.string.notification_rules_card_label),
@@ -363,53 +359,6 @@ internal fun NotificationRuleBottomSheetContent(
         )
 
         null -> Unit
-    }
-}
-
-@Composable
-private fun FilterFieldCard(
-    value: String,
-    onValueChange: (String) -> Unit,
-    label: String,
-    singleLine: Boolean,
-    isFirst: Boolean,
-    isLast: Boolean,
-    modifier: Modifier = Modifier,
-    placeholder: String? = null,
-    isError: Boolean = false,
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-) {
-    val shape = RoundedCornerShape(
-        topStart = if (isFirst) 18.dp else 4.dp,
-        topEnd = if (isFirst) 18.dp else 4.dp,
-        bottomStart = if (isLast) 18.dp else 4.dp,
-        bottomEnd = if (isLast) 18.dp else 4.dp,
-    )
-
-    Column(modifier = Modifier.fillMaxWidth()) {
-        TextField(
-            value = value,
-            onValueChange = onValueChange,
-            modifier = modifier
-                .fillMaxWidth()
-                .clip(shape),
-            label = { Text(label, style = MaterialTheme.typography.labelMediumCondensed) },
-            placeholder = placeholder?.let { { Text(it) } },
-            isError = isError,
-            singleLine = singleLine,
-            minLines = if (singleLine) 1 else 2,
-            maxLines = if (singleLine) 1 else 4,
-            keyboardOptions = keyboardOptions,
-            shape = shape,
-            colors = TextFieldDefaults.colors(
-                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-                errorContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-                focusedIndicatorColor = Color.Transparent,
-                unfocusedIndicatorColor = Color.Transparent,
-                errorIndicatorColor = Color.Transparent,
-            ),
-        )
     }
 }
 
