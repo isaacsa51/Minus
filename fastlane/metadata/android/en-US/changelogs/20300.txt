@@ -2,9 +2,6 @@
 - chore: center minus app logo optically(?
 - feat: open recurrency dialog on click
 - feat: budget display cycles on tap total available and total spent
-- chore: change CC label value and text styling
-- chore: add missing haptics and enhance text inputs
-- feat: move credit toggle to layout settings and add pocket focus navigation
 - feat: custom rules for notification listener (#371)
 - feat: pill layout editor in appearance settings (#369)
 - fix: cap editor amount at two decimals and keep typed trailing zeros
