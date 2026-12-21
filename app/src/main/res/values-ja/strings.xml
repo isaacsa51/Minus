@@ -428,11 +428,35 @@
     <string name="settings_calculator_numpad_subtitle">Google 電卓のようにテンキーを配置し、演算子を常に表示します。変わるのは配置だけで、保存の動作は同じです</string>
     <string name="settings_budget_sign_toggle_title">− / + ボタンを表示</string>
     <string name="settings_budget_sign_toggle_subtitle">カテゴリの横で、入力を予算から差し引くか予算に加えるかを選べます</string>
+    <string name="settings_entry_date_time_title">新規入力の日付と時刻</string>
+    <string name="settings_entry_date_time_subtitle">入力中に日付と時刻のボタンを表示し、過去の日や時刻の支出を記録できるようにします</string>
+    <string name="pill_action_date_time">日付と時刻</string>
+    <string name="settings_pill_layout_title">トップバーのアクション</string>
+    <string name="settings_layout_edit_button">レイアウトとアクションを編集</string>
+    <string name="settings_layout_page_numpad">テンキー</string>
+    <string name="settings_layout_page_categories">カテゴリ</string>
+    <string name="settings_pill_action_savings_needs_pocket">貯金ポケットがあると表示されます。「分析」の「貯金ポケット」で作成してください</string>
+    <string name="settings_pill_action_credit_needs_feature">「特徴」で「クレジットカード払い」をオンにすると表示されます</string>
+    <string-array name="settings_layout_preview_categories">
+        <item>食料品</item>
+        <item>コーヒー</item>
+        <item>交通</item>
+        <item>家賃</item>
+        <item>ジム</item>
+        <item>ギフト</item>
+    </string-array>
+    <string name="settings_pill_layout_preset_payments_grouped">支払いをまとめる</string>
+    <string name="settings_pill_layout_preset_separate">すべて個別</string>
+    <string name="settings_pill_layout_preset_payments_first">支払いを先に</string>
+    <string name="settings_pill_layout_preset_one_group">すべてを1つのグループに</string>
+    <string name="settings_pill_action_shown">金額の入力中に表示されます</string>
+    <string name="settings_pill_action_credit">クレジットカード払い</string>
+    <string name="settings_pill_action_recurring">定期支払い</string>
     <string name="numpad_budget_subtract">予算から差し引く</string>
     <string name="numpad_budget_add">予算に加える</string>
     <string name="settings_censor_mode_title">プライバシーモード</string>
     <string name="settings_censor_mode_subtitle">アプリ内のすべての財務値を非表示にしたりぼかしたり</string>
-    <string name="settings_feature_credit_toggle_title">クレジットカードを支払いとして使用</string>
+    <string name="settings_feature_credit_toggle_title">クレジットカード払い</string>
     <string name="settings_feature_credit_toggle_subtitle">タップして詳細を表示</string>
     <string name="settings_feature_credit_toggle_details">有効化されると、クレジットカードで行われた支払いをマークできるようになりました。 \n請求日を明らかにすることで、利子を支払う前に銀行に支払う金額が分かります。 請求期間とは別の通知を通じて。</string>
     <string name="settings_feature_credit_toggle_switch_label">CCの使用を有効にする</string>
@@ -492,6 +516,60 @@
     <string name="notification_scan_queued_message">%1$s を次の期間に保存しました。</string>
     <!-- Comma separated, lowercase. Words that mean a notification is NOT a charge: refunds, incoming money, balances and promotions. Matched as plain substrings, so avoid short words that appear inside longer ones. -->
     <string name="notification_scan_deny_words">返金,払い戻し,入金,振込入金,残高,キャッシュバック,otp,認証コード,割引,キャンペーン</string>
+    <string name="notification_auto_save_note">通知から自動保存されました</string>
+    <string name="notification_rules_title">通知ルール</string>
+    <string name="notification_rules_back">戻る</string>
+    <string name="notification_rules_create">ルールを作成</string>
+    <string name="notification_rules_empty">ルールはまだありません。通知から支出を保存したりリマインドしたりするには、ルールを作成してください。</string>
+    <string name="notification_rules_save">ルールを保存</string>
+    <string name="notification_rules_cancel">キャンセル</string>
+    <string name="notification_rules_done">完了</string>
+    <string name="notification_rules_delete">ルールを削除</string>
+    <string name="notification_rules_edit">ルールを編集</string>
+    <string name="notification_rules_refresh">現在の通知を確認</string>
+    <string name="notification_rules_refresh_disconnected">現在の通知を読み取るにはスキャンをオンにしてください</string>
+    <string name="notification_rules_refresh_none">ルールに一致する現在の通知はありません</string>
+    <string name="notification_rules_sentence_mark_as">次として記録</string>
+    <string name="notification_rules_kind_title">記録の種類</string>
+    <string name="notification_rules_kind_expense">支出</string>
+    <string name="notification_rules_kind_income">収入</string>
+    <string name="notification_rules_banner_expense">支出</string>
+    <string name="notification_rules_banner_income">収入</string>
+    <string name="notification_rules_banner_placeholder">サンプル通知がここに表示されます</string>
+    <string name="notification_rules_test_filter">フィルタをテスト</string>
+    <string name="notification_rules_all_from">%1$s からのすべての通知</string>
+    <string name="notification_rules_categories">通知カテゴリ</string>
+    <string name="notification_rules_expenses">支出</string>
+    <string name="notification_rules_incomes">収入</string>
+    <string name="notification_rules_section_empty">この種類のルールはまだありません</string>
+    <string name="notification_rules_never_seen">最近の通知はありません</string>
+    <string name="notification_rules_summary_filter">"%1$s"</string>
+    <string name="notification_rules_summary_ending">末尾 %1$s</string>
+    <string name="notification_rules_summary_remind">差し引くリマインダー</string>
+    <string name="notification_rules_summary_auto">取引を自動保存</string>
+    <string name="notification_rules_too_broad">このルールはすべてのアプリのすべての通知に一致します。絞り込むには、アプリ、テキスト、カード末尾を追加してください。</string>
+    <string name="notification_rules_sample_label">テスト用のサンプル通知を貼り付けてください</string>
+    <string name="notification_rules_test_no_match">このルールに一致しません</string>
+    <string name="notification_rules_test_match_no_amount_expense" tools:ignore="MissingTranslation">支出を検出しましたが、金額が見つかりません</string>
+    <string name="notification_rules_test_match_no_amount_income" tools:ignore="MissingTranslation">収入を検出しましたが、金額が見つかりません</string>
+    <string name="notification_rules_test_match_expense">支出を検出しました。%1$s を保存します</string>
+    <string name="notification_rules_test_match_income">収入、%1$s を現在の予算に追加します</string>
+    <string name="notification_rules_more">その他のオプション</string>
+    <string name="notification_rules_enabled">有効</string>
+    <string name="notification_rules_sentence_when">次のアプリから通知を受け取り</string>
+    <string name="notification_rules_sentence_that_contains">次を含む場合</string>
+    <string name="notification_rules_sentence_then">そのとき</string>
+    <string name="notification_rules_any_app">任意のアプリ</string>
+    <string name="notification_rules_anything">何でも</string>
+    <string name="notification_rules_contains_card">%1$s、カード *%2$s</string>
+    <string name="notification_rules_pick_app_title">アプリを選択</string>
+    <string name="notification_rules_contains_label">含むテキスト</string>
+    <string name="notification_rules_contains_support">通知内の語句（例: TDC Oro）</string>
+    <string name="notification_rules_card_label">カード末尾</string>
+    <string name="notification_rules_card_support">下4桁（例: 2561）</string>
+    <string name="notification_rules_action_title">どうしますか？</string>
+    <string name="notification_rules_action_remind">差し引くようリマインド</string>
+    <string name="notification_rules_action_auto">取引を自動保存</string>
     <string name="settings_feature_experimental">実験的機能</string>
     <string name="settings_feature_state_on">オン</string>
     <string name="settings_feature_state_off">オフ</string>
@@ -637,6 +715,8 @@
     <string name="budget_pill_exhausted_triple">%1$s、 %2$s 、 %3$s の予算を使い切りました</string>
     <!-- Spend Budget Card -->
     <string name="spend_budget_card_spent_label">使用済み：</string>
+    <string name="spend_budget_card_available_label">利用可能</string>
+    <string name="spend_budget_card_toggle_action">支出額と利用可能額を切り替え</string>
     <string name="spend_budget_card_available_percent_format">利用可能: %1$s%%</string>
     <!-- Categories Chart -->
     <string name="categories_chart_uncategorized">未分類</string>
