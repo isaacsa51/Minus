@@ -428,11 +428,35 @@
     <string name="settings_calculator_numpad_subtitle">숫자 패드를 Google 계산기처럼 배치하고 연산자를 항상 표시합니다. 배치만 바뀌며 저장 방식은 같습니다</string>
     <string name="settings_budget_sign_toggle_title">− / + 버튼 표시</string>
     <string name="settings_budget_sign_toggle_subtitle">카테고리 옆에서 입력을 예산에서 뺄지 더할지 선택합니다</string>
+    <string name="settings_entry_date_time_title">새 항목의 날짜 및 시간</string>
+    <string name="settings_entry_date_time_subtitle">입력하는 동안 날짜 및 시간 버튼을 표시해 이전 날짜나 시간의 지출을 기록할 수 있습니다</string>
+    <string name="pill_action_date_time">날짜 및 시간</string>
+    <string name="settings_pill_layout_title">상단 바 작업</string>
+    <string name="settings_layout_edit_button">레이아웃 및 작업 편집</string>
+    <string name="settings_layout_page_numpad">숫자 키패드</string>
+    <string name="settings_layout_page_categories">카테고리</string>
+    <string name="settings_pill_action_savings_needs_pocket">저축 포켓이 있으면 표시됩니다. 분석의 저축 포켓에서 만드세요</string>
+    <string name="settings_pill_action_credit_needs_feature">기능에서 결제 수단으로 신용카드를 켜면 표시됩니다</string>
+    <string-array name="settings_layout_preview_categories">
+        <item>장보기</item>
+        <item>커피</item>
+        <item>교통</item>
+        <item>월세</item>
+        <item>헬스장</item>
+        <item>선물</item>
+    </string-array>
+    <string name="settings_pill_layout_preset_payments_grouped">결제 함께</string>
+    <string name="settings_pill_layout_preset_separate">모두 따로</string>
+    <string name="settings_pill_layout_preset_payments_first">결제 먼저</string>
+    <string name="settings_pill_layout_preset_one_group">모두 한 그룹으로</string>
+    <string name="settings_pill_action_shown">금액을 입력하는 동안 표시됩니다</string>
+    <string name="settings_pill_action_credit">신용카드 결제</string>
+    <string name="settings_pill_action_recurring">반복 결제</string>
     <string name="numpad_budget_subtract">예산에서 빼기</string>
     <string name="numpad_budget_add">예산에 더하기</string>
     <string name="settings_censor_mode_title">개인 정보 보호 모드</string>
     <string name="settings_censor_mode_subtitle">앱 내 모든 금액 정보 숨기기 및 블러 처리</string>
-    <string name="settings_feature_credit_toggle_title">결제 수단으로 신용카드 사용</string>
+    <string name="settings_feature_credit_toggle_title">결제 수단으로 신용카드</string>
     <string name="settings_feature_credit_toggle_subtitle">탭하여 자세히 보기</string>
     <string name="settings_feature_credit_toggle_details">활성화하면 신용카드로 결제한 내역을 표시할 수 있습니다. 청구일을 지정하면 청구 기간과 별도로 은행에 이자 발생 전 납부해야 할 금액을 알 수 있습니다.</string>
     <string name="settings_feature_credit_toggle_switch_label">신용카드 사용 설정</string>
@@ -492,6 +516,60 @@
     <string name="notification_scan_queued_message">%1$s이(가) 다음 기간으로 저장되었습니다.</string>
     <!-- Comma separated, lowercase. Words that mean a notification is NOT a charge: refunds, incoming money, balances and promotions. Matched as plain substrings, so avoid short words that appear inside longer ones. -->
     <string name="notification_scan_deny_words">환불,취소,입금,이체입금,잔액,캐시백,otp,인증번호,할인,이벤트</string>
+    <string name="notification_auto_save_note">알림을 통해 자동 저장됨</string>
+    <string name="notification_rules_title">알림 규칙</string>
+    <string name="notification_rules_back">뒤로</string>
+    <string name="notification_rules_create">규칙 만들기</string>
+    <string name="notification_rules_empty">아직 규칙이 없습니다. 알림에서 지출을 저장하거나 리마인더를 받으려면 규칙을 만드세요.</string>
+    <string name="notification_rules_save">규칙 저장</string>
+    <string name="notification_rules_cancel">취소</string>
+    <string name="notification_rules_done">완료</string>
+    <string name="notification_rules_delete">규칙 삭제</string>
+    <string name="notification_rules_edit">규칙 편집</string>
+    <string name="notification_rules_refresh">현재 알림 확인</string>
+    <string name="notification_rules_refresh_disconnected">현재 알림을 읽으려면 스캔을 켜세요</string>
+    <string name="notification_rules_refresh_none">규칙과 일치하는 현재 알림이 없습니다</string>
+    <string name="notification_rules_sentence_mark_as">다음으로 표시</string>
+    <string name="notification_rules_kind_title">표시 유형</string>
+    <string name="notification_rules_kind_expense">지출</string>
+    <string name="notification_rules_kind_income">수입</string>
+    <string name="notification_rules_banner_expense">지출</string>
+    <string name="notification_rules_banner_income">수입</string>
+    <string name="notification_rules_banner_placeholder">샘플 알림이 여기에 표시됩니다</string>
+    <string name="notification_rules_test_filter">필터 테스트</string>
+    <string name="notification_rules_all_from">%1$s의 모든 알림</string>
+    <string name="notification_rules_categories">알림 카테고리</string>
+    <string name="notification_rules_expenses">지출</string>
+    <string name="notification_rules_incomes">수입</string>
+    <string name="notification_rules_section_empty">아직 이 유형의 규칙이 없습니다</string>
+    <string name="notification_rules_never_seen">최근 알림 없음</string>
+    <string name="notification_rules_summary_filter">"%1$s"</string>
+    <string name="notification_rules_summary_ending">끝자리 %1$s</string>
+    <string name="notification_rules_summary_remind">차감 리마인더</string>
+    <string name="notification_rules_summary_auto">거래 자동 저장</string>
+    <string name="notification_rules_too_broad">이 규칙은 모든 앱의 모든 알림과 일치합니다. 범위를 좁히려면 앱, 텍스트 또는 카드 끝자리를 추가하세요.</string>
+    <string name="notification_rules_sample_label">테스트할 샘플 알림을 붙여넣으세요</string>
+    <string name="notification_rules_test_no_match">이 규칙과 일치하지 않음</string>
+    <string name="notification_rules_test_match_no_amount_expense" tools:ignore="MissingTranslation">지출이 감지되었지만 금액을 찾을 수 없습니다</string>
+    <string name="notification_rules_test_match_no_amount_income" tools:ignore="MissingTranslation">수입이 감지되었지만 금액을 찾을 수 없습니다</string>
+    <string name="notification_rules_test_match_expense">지출이 감지되었습니다. %1$s 저장 예정</string>
+    <string name="notification_rules_test_match_income">수입, 진행 중인 예산에 %1$s 추가</string>
+    <string name="notification_rules_more">옵션 더보기</string>
+    <string name="notification_rules_enabled">사용</string>
+    <string name="notification_rules_sentence_when">다음 앱에서 알림을 받고</string>
+    <string name="notification_rules_sentence_that_contains">다음을 포함하면</string>
+    <string name="notification_rules_sentence_then">그러면</string>
+    <string name="notification_rules_any_app">모든 앱</string>
+    <string name="notification_rules_anything">모든 내용</string>
+    <string name="notification_rules_contains_card">%1$s, 카드 *%2$s</string>
+    <string name="notification_rules_pick_app_title">앱 선택</string>
+    <string name="notification_rules_contains_label">포함할 텍스트</string>
+    <string name="notification_rules_contains_support">알림의 단어(예: TDC Oro)</string>
+    <string name="notification_rules_card_label">카드 끝자리</string>
+    <string name="notification_rules_card_support">마지막 4자리(예: 2561)</string>
+    <string name="notification_rules_action_title">어떻게 할까요?</string>
+    <string name="notification_rules_action_remind">차감하도록 알림</string>
+    <string name="notification_rules_action_auto">거래 자동 저장</string>
     <string name="settings_feature_experimental">실험적 기능</string>
     <string name="settings_feature_state_on">켜짐</string>
     <string name="settings_feature_state_off">꺼짐</string>
@@ -637,6 +715,8 @@
     <string name="budget_pill_exhausted_triple">%1$s, %2$s 및 %3$s 예산 모두 사용</string>
     <!-- Spend Budget Card -->
     <string name="spend_budget_card_spent_label">지출액</string>
+    <string name="spend_budget_card_available_label">사용 가능</string>
+    <string name="spend_budget_card_toggle_action">지출액과 사용 가능 금액 간 전환</string>
     <string name="spend_budget_card_available_percent_format">사용 가능: %1$s%%</string>
     <!-- Categories Chart -->
     <string name="categories_chart_uncategorized">미분류</string>
