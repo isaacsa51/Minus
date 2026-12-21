@@ -318,7 +318,7 @@
     <string name="settings_amoled_subtitle">다크 모드에서 배경과 표면을 순수한 검정으로 사용</string>
     <string name="settings_censor_mode_title">개인 정보 보호 모드</string>
     <string name="settings_censor_mode_subtitle">앱 내 모든 금액 정보 숨기기 및 블러 처리</string>
-    <string name="settings_feature_credit_toggle_title">결제 수단으로 신용카드 사용</string>
+    <string name="settings_feature_credit_toggle_title">결제 수단으로 신용카드</string>
     <string name="settings_feature_credit_toggle_subtitle">탭하여 자세히 보기</string>
     <string name="settings_feature_credit_toggle_details">활성화하면 신용카드로 결제한 내역을 표시할 수 있습니다. 청구일을 지정하면 청구 기간과 별도로 은행에 이자 발생 전 납부해야 할 금액을 알 수 있습니다.</string>
     <string name="settings_feature_credit_toggle_switch_label">신용카드 사용 설정</string>

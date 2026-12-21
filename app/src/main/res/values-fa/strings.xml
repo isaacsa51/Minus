@@ -285,7 +285,7 @@
     <string name="settings_material_you_subtitle">استفاده از رنگ‌های تصویر زمینه برای اعمال پوسته پویای برنامه</string>
     <string name="settings_censor_mode_title">حالت حریم خصوصی</string>
     <string name="settings_censor_mode_subtitle">مخفی و تار کردن تمام مبالغ مالی در سراسر برنامه</string>
-    <string name="settings_feature_credit_toggle_title">استفاده از کارت اعتباری برای پرداخت</string>
+    <string name="settings_feature_credit_toggle_title">کارت اعتباری به عنوان پرداخت</string>
     <string name="settings_feature_credit_toggle_subtitle">برای مشاهده جزئیات بیشتر ضربه بزنید</string>
     <string name="settings_feature_credit_toggle_details">با فعال کردن این گزینه، می‌توانید پرداخت‌های انجام‌شده با کارت اعتباری را مشخص کنید.\nبا تعیین تاریخ صدور صورت‌حساب، قبل از اعمال جریمه و طی یک اعلان مجزا، متوجه خواهید شد که چقدر باید به بانک پرداخت کنید.</string>
     <string name="settings_feature_credit_toggle_switch_label">فعال‌سازی استفاده از کارت اعتباری</string>

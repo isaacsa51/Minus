@@ -183,11 +183,6 @@ fun SettingsToggleItem(
         }
 
         Spacer(modifier = Modifier.width(12.dp))
-        VerticalDivider(
-            modifier = Modifier.height(32.dp),
-            color = dividerColor,
-        )
-        Spacer(modifier = Modifier.width(12.dp))
 
         Switch(
             checked = checked,

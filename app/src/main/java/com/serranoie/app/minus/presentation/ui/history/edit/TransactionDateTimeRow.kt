@@ -17,12 +17,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.serranoie.app.minus.R
 import com.serranoie.app.minus.presentation.ui.theme.MinusTheme
 import com.serranoie.app.minus.presentation.util.font.format.prettyDate
+import com.serranoie.app.minus.presentation.util.haptic.HapticUtil
 import java.time.LocalDate
 import java.time.LocalTime
 
@@ -34,23 +36,34 @@ internal fun TransactionDateTimeRow(
     onDateClick: () -> Unit,
     onTimeClick: () -> Unit,
     modifier: Modifier = Modifier,
+    today: LocalDate? = null,
+    fillWidth: Boolean = false,
 ) {
+    val view = LocalView.current
+
     Row(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.End),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        val chipModifier =
+            if (fillWidth) Modifier
+                .height(40.dp)
+                .weight(1f) else Modifier.height(40.dp)
         Surface(
-            onClick = onDateClick,
+            onClick = {
+                onDateClick()
+                HapticUtil.performUIHaptic(view)
+            },
             shape = MaterialTheme.shapes.medium,
-            color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.7f),
+            color = MaterialTheme.colorScheme.surface,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.height(40.dp),
+            modifier = chipModifier,
         ) {
             Row(
                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
             ) {
                 Icon(
                     imageVector = Icons.Rounded.CalendarToday,
@@ -59,12 +72,16 @@ internal fun TransactionDateTimeRow(
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    text = prettyDate(
-                        date.atStartOfDay(),
-                        forceShowDate = true,
-                        showTime = false,
-                        human = false,
-                    ),
+                    text = if (date == today) {
+                        stringResource(R.string.today)
+                    } else {
+                        prettyDate(
+                            date.atStartOfDay(),
+                            forceShowDate = true,
+                            showTime = false,
+                            human = false,
+                        )
+                    },
                     style = MaterialTheme.typography.labelMediumEmphasized,
                     maxLines = 1,
                 )
@@ -72,16 +89,17 @@ internal fun TransactionDateTimeRow(
         }
 
         Surface(
-            onClick = onTimeClick,
+            onClick = { onTimeClick()
+                HapticUtil.performUIHaptic(view)},
             shape = MaterialTheme.shapes.medium,
-            color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.7f),
+            color = MaterialTheme.colorScheme.surface,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.height(40.dp),
+            modifier = chipModifier,
         ) {
             Row(
                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
             ) {
                 Icon(
                     imageVector = Icons.Rounded.AccessTime,

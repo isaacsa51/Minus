@@ -66,6 +66,14 @@ fun formatCurrencySymbolOnly(
     }
 }
 
+fun currencyFractionDigits(currencyCode: String): Int =
+    SupportedCurrency.findByCode(currencyCode)?.defaultFractionDigits ?: 2
+
+fun typedFractionDigits(input: String): Int = input.substringAfter('.', "").length.coerceAtMost(2)
+
+fun typedAmountFormat(currencyCode: String, input: String): NumberFormat =
+    symbolOnlyCurrencyFormat(currencyCode, minimumFractionDigits = typedFractionDigits(input))
+
 /**
  * Creates a NumberFormat that renders currency with symbol only (no currency code).
  * [maximumFractionDigits] defaults to the currency's natural decimal count (-1 = use currency default).

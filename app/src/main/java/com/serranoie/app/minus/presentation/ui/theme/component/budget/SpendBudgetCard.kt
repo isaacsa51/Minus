@@ -3,7 +3,14 @@ package com.serranoie.app.minus.presentation.ui.theme.component.budget
 import android.content.Context
 import android.content.res.Configuration
 import android.util.Log
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.basicMarquee
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,20 +20,31 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.SwapVert
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -120,14 +138,72 @@ private fun DrawScope.drawWavyPattern(
     drawPath(path = wavyPath, color = color)
 }
 
+internal fun spendBudgetCardAmount(budget: BigDecimal, spend: BigDecimal, showAvailable: Boolean): BigDecimal =
+    if (showAvailable) budget - spend else spend
+
+@Composable
+private fun rememberAmountText(amount: BigDecimal, currency: String): AnnotatedString {
+    val context: Context = LocalContext.current
+    val valueFontSize = MaterialTheme.typography.titleLargeEmphasized.fontSize
+    val symbolStyle = MaterialTheme.typography.titleSmallCondensed.toSpanStyle()
+    val formattedAmountValue = numberFormat(context, amount, currency)
+    return remember(formattedAmountValue, currency, valueFontSize, symbolStyle) {
+        val currencySymbol = SupportedCurrency.findByCode(currency)?.symbol ?: ""
+        val isSymbolAtEnd = SupportedCurrency.findByCode(currency)?.symbolPosition == SymbolPosition.END
+        val trimmedSymbol = currencySymbol.trim()
+        if (currencySymbol.length > 2) {
+            if (isSymbolAtEnd) {
+                val amountText = formattedAmountValue.removeSuffix(trimmedSymbol).removeSuffix(currencySymbol).trim()
+                AnnotatedString.Builder().apply {
+                    pushStyle(SpanStyle(fontSize = valueFontSize, fontWeight = FontWeight.Light))
+                    append(amountText)
+                    pop()
+                    pushStyle(
+                        symbolStyle.copy(
+                            fontSize = valueFontSize * 0.65f,
+                            fontWeight = FontWeight.Bold,
+                            baselineShift = BaselineShift(0f)
+                        )
+                    )
+                    append(" $trimmedSymbol")
+                    pop()
+                }.toAnnotatedString()
+            } else if (formattedAmountValue.startsWith(currencySymbol)) {
+                val amountText = formattedAmountValue.removePrefix(currencySymbol).trim()
+                AnnotatedString.Builder().apply {
+                    pushStyle(
+                        symbolStyle.copy(
+                            fontSize = valueFontSize * 0.65f,
+                            fontWeight = FontWeight.Bold,
+                            baselineShift = BaselineShift(0f)
+                        )
+                    )
+                    append(currencySymbol)
+                    pop()
+                    pushStyle(SpanStyle(fontSize = valueFontSize, fontWeight = FontWeight.Light))
+                    append(amountText)
+                    pop()
+                }.toAnnotatedString()
+            } else {
+                AnnotatedString(formattedAmountValue)
+            }
+        } else {
+            AnnotatedString(formattedAmountValue)
+        }
+    }
+}
+
 @Composable
 fun SpendBudgetCard(
     modifier: Modifier = Modifier,
     budget: BigDecimal,
     spend: BigDecimal,
     currency: String = "USD",
+    initiallyShowAvailable: Boolean = false,
 ) {
-    val context: Context = LocalContext.current
+    var showAvailable by rememberSaveable { mutableStateOf(initiallyShowAvailable) }
+    val haptic = LocalHapticFeedback.current
+    val toggleLabel = stringResource(R.string.spend_budget_card_toggle_action)
 
     val percentSpent = remember(budget, spend) {
         if (budget > BigDecimal.ZERO) {
@@ -181,6 +257,10 @@ fun SpendBudgetCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .fillMaxHeight()
+                .clickable(onClickLabel = toggleLabel) {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    showAvailable = !showAvailable
+                }
                 .drawBehind {
                     drawWavyPattern(
                         color = harmonizedColor.main,
@@ -199,82 +279,40 @@ fun SpendBudgetCard(
                     .padding(vertical = 16.dp, horizontal = 24.dp),
             ) {
                 val valueFontSize = MaterialTheme.typography.titleLargeEmphasized.fontSize
-                val symbolStyle = MaterialTheme.typography.titleSmallCondensed.toSpanStyle()
-                val formattedAmountValue = numberFormat(context, spend, currency)
-                val annotatedSpend = remember(formattedAmountValue, currency, valueFontSize, symbolStyle) {
-                    val currencySymbol = SupportedCurrency.findByCode(currency)?.symbol ?: ""
-                    val isSymbolAtEnd = SupportedCurrency.findByCode(currency)?.symbolPosition == SymbolPosition.END
-                    val trimmedSymbol = currencySymbol.trim()
-                    if (currencySymbol.length > 2) {
-                        if (isSymbolAtEnd) {
-                            val amount = formattedAmountValue.removeSuffix(trimmedSymbol).removeSuffix(currencySymbol).trim()
-                            AnnotatedString.Builder().apply {
-                                pushStyle(
-                                    SpanStyle(
-                                        fontSize = valueFontSize,
-                                        fontWeight = FontWeight.Light
-                                    )
-                                )
-                                append(amount)
-                                pop()
-                                pushStyle(
-                                    symbolStyle.copy(
-                                        fontSize = valueFontSize * 0.65f,
-                                        fontWeight = FontWeight.Bold,
-                                        baselineShift = BaselineShift(0f)
-                                    )
-                                )
-                                append(" $trimmedSymbol")
-                                pop()
-                            }.toAnnotatedString()
-                        } else if (formattedAmountValue.startsWith(currencySymbol)) {
-                            val amount = formattedAmountValue.removePrefix(currencySymbol).trim()
-                            AnnotatedString.Builder().apply {
-                                pushStyle(
-                                    symbolStyle.copy(
-                                        fontSize = valueFontSize * 0.65f,
-                                        fontWeight = FontWeight.Bold,
-                                        baselineShift = BaselineShift(0f)
-                                    )
-                                )
-                                append(currencySymbol)
-                                pop()
-                                pushStyle(
-                                    SpanStyle(
-                                        fontSize = valueFontSize,
-                                        fontWeight = FontWeight.Light
-                                    )
-                                )
-                                append(amount)
-                                pop()
-                            }.toAnnotatedString()
-                        } else {
-                            AnnotatedString(formattedAmountValue)
-                        }
-                    } else {
-                        AnnotatedString(formattedAmountValue)
+                AnimatedContent(
+                    targetState = showAvailable,
+                    transitionSpec = {
+                        (slideInVertically { it / 2 } + fadeIn()) togetherWith
+                            (slideOutVertically { -it / 2 } + fadeOut())
+                    },
+                    label = "spendBudgetCardAmount",
+                ) { available ->
+                    Column {
+                        Text(
+                            text = rememberAmountText(spendBudgetCardAmount(budget, spend, available), currency),
+                            style = MaterialTheme.typography.displaySmallEmphasized,
+                            fontSize = valueFontSize,
+                            overflow = TextOverflow.Ellipsis,
+                            softWrap = false,
+                            modifier = Modifier.censor()
+                        )
+
+                        Text(
+                            text = stringResource(
+                                if (available) R.string.spend_budget_card_available_label
+                                else R.string.spend_budget_card_spent_label
+                            ),
+                            style = MaterialTheme.typography.labelMediumCondensed,
+                            color = textColor.copy(alpha = 0.6f),
+                            overflow = TextOverflow.Ellipsis,
+                            softWrap = false,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .basicMarquee(),
+                            textAlign = TextAlign.Start,
+                        )
                     }
                 }
-                Text(
-                    text = annotatedSpend,
-                    style = MaterialTheme.typography.displaySmallEmphasized,
-                    fontSize = valueFontSize,
-                    overflow = TextOverflow.Ellipsis,
-                    softWrap = false,
-                    modifier = Modifier.censor()
-                )
-
-                Text(
-                    text = stringResource(R.string.spend_budget_card_spent_label),
-                    style = MaterialTheme.typography.labelMediumCondensed,
-                    color = textColor.copy(alpha = 0.6f),
-                    overflow = TextOverflow.Ellipsis,
-                    softWrap = false,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .basicMarquee(),
-                    textAlign = TextAlign.Start,
-                )
 
                 Spacer(modifier = Modifier.height(6.dp))
 
@@ -291,6 +329,17 @@ fun SpendBudgetCard(
                     )
                 }
             }
+
+            Icon(
+                imageVector = Icons.Rounded.SwapVert,
+                contentDescription = null,
+                tint = textColor.copy(alpha = 0.6f),
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(top = 14.dp, end = 16.dp)
+                    .size(18.dp)
+                    .rotate(45f),
+            )
         }
     }
 }

@@ -60,6 +60,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -211,10 +212,12 @@ fun Analytics(
     actions: AnalyticsActions = AnalyticsActions(),
     activityResultRegistryOwner: ActivityResultRegistryOwner? = null,
     showTutorialOverride: Boolean? = null,
+    focusPockets: Boolean = false,
 ) {
     val context = LocalContext.current
     val view = LocalView.current
     val scrollState = rememberScrollState()
+    val pocketsRequester = remember { BringIntoViewRequester() }
     var showHistorySheet by remember { mutableStateOf(false) }
     var historyExpandedDates by remember { mutableStateOf(setOf<LocalDate>()) }
     var showCreditSheet by remember { mutableStateOf(false) }
@@ -568,6 +571,12 @@ fun Analytics(
                             }
                             if (!shown.isHistoricalView) {
                                 Spacer(modifier = Modifier.height(16.dp))
+                                LaunchedEffect(focusPockets) {
+                                    if (focusPockets) {
+                                        withFrameNanos { }
+                                        pocketsRequester.bringIntoView()
+                                    }
+                                }
                                 SavingsPocketsCard(
                                     pockets = pockets,
                                     currencyCode = shown.currencyCode,
@@ -581,7 +590,9 @@ fun Analytics(
                                 } else {
                                     null
                                 },
-                                    modifier = Modifier.padding(horizontal = 16.dp),
+                                    modifier = Modifier
+                                        .padding(horizontal = 16.dp)
+                                        .bringIntoViewRequester(pocketsRequester),
                                 )
                             }
                             if (shown.wholeBudget > BigDecimal.ZERO) {

@@ -325,9 +325,9 @@
     <string name="settings_amoled_subtitle">Usa fondos y superficies de negro puro en el modo oscuro</string>
     <string name="settings_censor_mode_title">Modo de privacidad</string>
     <string name="settings_censor_mode_subtitle">Oculta y difumina todos los valores financieros en la aplicación</string>
-    <string name="settings_feature_credit_toggle_title">Utilizar Tarjeta de Crédito como pago</string>
+    <string name="settings_feature_credit_toggle_title">Tarjeta de Crédito como pago</string>
     <string name="settings_feature_credit_toggle_subtitle">Toca para ver los detalles</string>
-    <string name="settings_feature_credit_toggle_details">Cuando está activado, ahora podrás marcar pagos hechos con tarjeta de crédito.\\nDeclarando una fecha de corte sabrás cuanto pagarle a tu banco antes que tengas que pagar intereses mediante una notificación independiente del periodo que estés.</string>
+    <string name="settings_feature_credit_toggle_details">Cuando está activado, ahora podrás marcar pagos hechos con tarjeta de crédito.\nDeclarando una fecha de corte sabrás cuanto pagarle a tu banco antes que tengas que pagar intereses mediante una notificación independiente del periodo que estés.</string>
     <string name="settings_feature_credit_toggle_switch_label">Habilitar uso de TDC</string>
     <string name="settings_category_behavior_title">Comportamiento de las categorias</string>
     <string name="settings_category_behavior_subtitle">Configure el comportamiento del selector de categorías al etiquetar una transacción.</string>

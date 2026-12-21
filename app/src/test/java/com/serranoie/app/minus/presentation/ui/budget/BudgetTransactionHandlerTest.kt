@@ -194,6 +194,7 @@ class BudgetTransactionHandlerTest {
         comment: String,
         isRecurrentEnabled: Boolean = false,
         budgetSettings: BudgetSettings? = null,
+        dateTime: LocalDateTime? = null,
     ): ApplyTransactionResult {
         every { budgetRepository.getAllCategories() } returns flowOf(listOf(Category(id = 9L, name = "Food+Drinks")))
         coEvery { budgetRepository.findOrCreateCategory(any()) } answers {
@@ -209,7 +210,30 @@ class BudgetTransactionHandlerTest {
             note = "lunch run",
             budgetSettings = budgetSettings,
             resolveActivePeriodId = { 7L },
+            dateTime = dateTime,
         )
+    }
+
+    @Test
+    fun `a picked entry date and time is saved instead of now`() = runTest {
+        val picked = LocalDateTime.of(2026, 1, 10, 13, 0)
+        val saved = slot<Transaction>()
+
+        applySplit(input = "42", comment = "food", dateTime = picked)
+
+        coVerify { budgetRepository.addTransaction(capture(saved)) }
+        assertThat(saved.captured.date).isEqualTo(picked)
+    }
+
+    @Test
+    fun `a picked entry date and time is saved on every split part`() = runTest {
+        val picked = LocalDateTime.of(2026, 1, 10, 13, 0)
+        val saved = slot<List<Transaction>>()
+
+        applySplit(input = "15+125", comment = "uber+food", dateTime = picked)
+
+        coVerify { budgetRepository.addTransactions(capture(saved)) }
+        assertThat(saved.captured.map { it.date }.toSet()).containsExactly(picked)
     }
 
     @Test

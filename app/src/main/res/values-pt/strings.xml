@@ -319,7 +319,7 @@
     <string name="settings_amoled_subtitle">Usar fundos e superfícies em preto puro no modo escuro</string>
     <string name="settings_censor_mode_title">Modo de privacidade</string>
     <string name="settings_censor_mode_subtitle">Ocultar e desfocar todos os valores financeiros no app</string>
-    <string name="settings_feature_credit_toggle_title">Usar Cartão de Crédito como pagamento</string>
+    <string name="settings_feature_credit_toggle_title">Cartão de Crédito como pagamento</string>
     <string name="settings_feature_credit_toggle_subtitle">Toque para ver mais detalhes</string>
     <string name="settings_feature_credit_toggle_details">Após a ativação, poderá marcar os pagamentos efetuados com cartão de crédito. Ao definir uma data de vencimento, saberá quanto pagar ao seu banco antes de incidirem juros, através de uma notificação separada do período de faturação.</string>
     <string name="settings_feature_credit_toggle_switch_label">Ativar o uso da CC</string>

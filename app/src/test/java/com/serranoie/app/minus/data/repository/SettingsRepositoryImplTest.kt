@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import com.google.common.truth.Truth.assertThat
 import com.serranoie.app.minus.domain.model.BudgetPeriod
+import com.serranoie.app.minus.domain.model.PillLayout
 import com.serranoie.app.minus.domain.model.RemainingBudgetStrategy
 import com.serranoie.app.minus.domain.model.SavingsPreferences
 import com.serranoie.app.minus.domain.model.SavingsSplitPreset
@@ -58,6 +59,27 @@ class SettingsRepositoryImplTest {
     @Test
     fun `getRemainingFromLastPeriod on an empty store is zero`() = runTest {
         assertThat(repo.getRemainingFromLastPeriod()).isEqualTo(BigDecimal.ZERO)
+    }
+
+    @Test
+    fun `an empty store yields the default pill layout`() = runTest {
+        assertThat(repo.getSettings().pillLayout).isEqualTo(PillLayout.DEFAULT)
+    }
+
+    @Test
+    fun `pill layout round-trips`() = runTest {
+        val layout = PillLayout.decode("R,C|S")!!
+
+        repo.setPillLayout(layout)
+
+        assertThat(repo.getSettings().pillLayout).isEqualTo(layout)
+    }
+
+    @Test
+    fun `a corrupt stored pill layout falls back to the default`() = runTest {
+        repo.setString("pill_layout", "S|S")
+
+        assertThat(repo.getSettings().pillLayout).isEqualTo(PillLayout.DEFAULT)
     }
 
     @Test

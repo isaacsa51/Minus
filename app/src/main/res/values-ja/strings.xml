@@ -317,7 +317,7 @@
     <string name="settings_amoled_subtitle">ダークモードで背景と表面を純粋な黒にする</string>
     <string name="settings_censor_mode_title">プライバシーモード</string>
     <string name="settings_censor_mode_subtitle">アプリ内のすべての財務値を非表示にしたりぼかしたり</string>
-    <string name="settings_feature_credit_toggle_title">クレジットカードを支払いとして使用</string>
+    <string name="settings_feature_credit_toggle_title">クレジットカード払い</string>
     <string name="settings_feature_credit_toggle_subtitle">タップして詳細を表示</string>
     <string name="settings_feature_credit_toggle_details">有効化されると、クレジットカードで行われた支払いをマークできるようになりました。 \n請求日を明らかにすることで、利子を支払う前に銀行に支払う金額が分かります。 請求期間とは別の通知を通じて。</string>
     <string name="settings_feature_credit_toggle_switch_label">CCの使用を有効にする</string>

@@ -8,6 +8,7 @@ import com.android.ide.common.rendering.api.SessionParams
 import com.serranoie.app.minus.domain.model.BudgetPeriod
 import com.serranoie.app.minus.domain.model.BudgetSettings
 import com.serranoie.app.minus.domain.model.BudgetState
+import com.serranoie.app.minus.domain.model.PillLayout
 import com.serranoie.app.minus.domain.model.SavingsPocket
 import com.serranoie.app.minus.presentation.ui.budget.BudgetUiState
 import com.serranoie.app.minus.presentation.ui.editor.AnimState
@@ -17,6 +18,7 @@ import org.junit.Rule
 import org.junit.Test
 import java.math.BigDecimal
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.util.Locale
 
 class EditorScreenshotTest {
@@ -133,6 +135,35 @@ class EditorScreenshotTest {
     }
 
     @Test
+    fun editorEditingWithEntryDateTime() {
+        Locale.setDefault(Locale.US)
+
+        paparazzi.snapshot {
+            MinusTheme {
+                Editor(
+                    onSetCategoryLimit = null,
+                    uiState = sampleBudgetUiState().copy(
+                        numpadInput = "250",
+                        isNumpadValid = true,
+                        animState = AnimState.EDITING,
+                        tags = listOf("food", "work"),
+                        entryDateTime = LocalDateTime.of(2026, 1, 10, 13, 0),
+                    ),
+                    animState = AnimState.EDITING,
+                    onFocus = {},
+                    onOpenHistory = {},
+                    onOpenSettings = {},
+                    onCommentClick = {},
+                    onFinishBudgetEarly = {},
+                    onBudgetSignSelected = {},
+                    onEntryDateTimeSelected = {},
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+        }
+    }
+
+    @Test
     fun editorSetAsideWithSeveralPockets() {
         Locale.setDefault(Locale.US)
 
@@ -155,6 +186,71 @@ class EditorScreenshotTest {
                     onOpenSettings = {},
                     onCommentClick = {},
                     onFinishBudgetEarly = {},
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+        }
+    }
+
+    @Test
+    fun editorEditingPillRowWithAllActions() {
+        Locale.setDefault(Locale.US)
+
+        paparazzi.snapshot {
+            MinusTheme {
+                Editor(
+                    onSetCategoryLimit = null,
+                    uiState = sampleBudgetUiState().copy(
+                        numpadInput = "42",
+                        isNumpadValid = true,
+                        animState = AnimState.EDITING,
+                        tags = listOf("food"),
+                        pockets = listOf(SavingsPocket(id = 1, name = "")),
+                        isSetAsideEnabled = false,
+                        isCreditEnabled = true,
+                        isRecurrentEnabled = false,
+                    ),
+                    animState = AnimState.EDITING,
+                    onFocus = {},
+                    onOpenHistory = {},
+                    onOpenSettings = {},
+                    onCommentClick = {},
+                    onFinishBudgetEarly = {},
+                    onCreditToggle = {},
+                    onRecurrentToggle = {},
+                    showCreditQuickToggleFeature = true,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+        }
+    }
+
+    @Test
+    fun editorEditingWithAllButtonsGrouped() {
+        Locale.setDefault(Locale.US)
+
+        paparazzi.snapshot {
+            MinusTheme {
+                Editor(
+                    onSetCategoryLimit = null,
+                    uiState = sampleBudgetUiState().copy(
+                        numpadInput = "42",
+                        isNumpadValid = true,
+                        animState = AnimState.EDITING,
+                        tags = listOf("food"),
+                        pockets = listOf(SavingsPocket(id = 1, name = "")),
+                        isRecurrentEnabled = true,
+                    ),
+                    animState = AnimState.EDITING,
+                    onFocus = {},
+                    onOpenHistory = {},
+                    onOpenSettings = {},
+                    onCommentClick = {},
+                    onFinishBudgetEarly = {},
+                    onCreditToggle = {},
+                    onRecurrentToggle = {},
+                    showCreditQuickToggleFeature = true,
+                    pillLayout = requireNotNull(PillLayout.decode("S,C,R")),
                     modifier = Modifier.fillMaxSize(),
                 )
             }
@@ -275,7 +371,6 @@ class EditorScreenshotTest {
             totalSpentInPeriod = BigDecimal("522.45"),
         ),
         transactions = emptyList(),
-        selectedDate = LocalDate.of(2026, 1, 15),
         currentPeriodStartedAtMillis = LocalDate.of(2026, 1, 1).toEpochDay(),
         currentPeriodId = 7L,
     )

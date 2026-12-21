@@ -1,13 +1,13 @@
 name: Build Minus Watch APK (manual)
 
 # Manual builder for the STANDALONE Wear OS APK (:wear module — the app that
-# runs ON the watch). Produces Minus-Watch-v<x>.apk, signed with the same
+# runs ON the watch). Produces Minus-WatchApp-v<x>.apk, signed with the same
 # release key as :app.
 #
 # The normal path is release.yml: every `v*` tag builds and attaches all three
-# APKs (Minus, Minus-WearOS, Minus-Watch) via the Fastfile. This workflow is the
+# APKs (Minus, Minus-Phone-WatchSync, Minus-WatchApp) via the Fastfile. This workflow is the
 # out-of-band tool for:
-#   - Backfilling Minus-Watch onto a version that shipped before this existed.
+#   - Backfilling Minus-WatchApp onto a version that shipped before this existed.
 #   - Re-running just the wear build for a tag without re-running the full release.
 #
 # Run modes ("Run workflow"):

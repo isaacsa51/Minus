@@ -22,6 +22,9 @@ import com.serranoie.app.minus.domain.model.PeriodMappingMode
 import com.serranoie.app.minus.domain.model.ThemeMode
 import com.serranoie.app.minus.domain.model.TypographyMode
 import com.serranoie.app.minus.domain.model.UserSettings
+import com.serranoie.app.minus.domain.model.PillAction
+import com.serranoie.app.minus.domain.model.PillLayout
+import com.serranoie.app.minus.domain.model.SavingsPocket
 import com.serranoie.app.minus.domain.model.SavingsPreferences
 import com.serranoie.app.minus.domain.usecase.SyncGoalPocketUseCase
 import com.serranoie.app.minus.domain.usecase.UpdatePeriodEndNotificationTimeUseCase
@@ -41,6 +44,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Before
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.math.BigDecimal
@@ -67,6 +71,7 @@ class SettingsViewModelTest {
         every { settingsRepository.observeString(any()) } returns flowOf(null)
         every { budgetRepository.getBudgetSettings() } returns flowOf(null)
         every { budgetRepository.getActiveCategories() } returns flowOf(emptyList())
+        every { budgetRepository.getSavingsPockets() } returns flowOf(emptyList())
         every { context.getSystemService(Context.ALARM_SERVICE) } returns alarmManager
         every { alarmManager.canScheduleExactAlarms() } returns true
     }
@@ -196,6 +201,57 @@ class SettingsViewModelTest {
         assertTrue(viewModel.uiState.value.isBudgetSignToggleEnabled)
         viewModel.onBudgetSignToggleToggle()
         coVerify { settingsRepository.setBudgetSignToggleEnabled(false) }
+    }
+
+    @Test
+    fun `pill layout shows the saved layout`() = runTest {
+        val saved = PillLayout.decode("R,C|S")!!
+        every { settingsRepository.observeSettings() } returns flowOf(UserSettings.DEFAULT.copy(pillLayout = saved))
+
+        newViewModel().uiState.test {
+            assertThat(expectMostRecentItem().pillLayout).isEqualTo(saved)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `picking a preset saves the visible buttons in the preset order`() = runTest {
+        newViewModel().onPillPresetSelected(2)
+
+        coVerify { settingsRepository.setPillLayout(PillLayout.decode("R,C|S")!!) }
+    }
+
+    @Test
+    fun `hiding a button saves the layout without it`() = runTest {
+        newViewModel().onPillActionToggle(PillAction.CREDIT)
+
+        coVerify { settingsRepository.setPillLayout(PillLayout.decode("S|R")!!) }
+    }
+
+    @Test
+    fun `savings button notice shows when there are no savings pockets`() = runTest {
+        newViewModel().uiState.test {
+            assertThat(expectMostRecentItem().hasSavingsPockets).isFalse()
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `savings button notice hides once a savings pocket exists`() = runTest {
+        every { budgetRepository.getSavingsPockets() } returns flowOf(listOf(SavingsPocket(id = 1, name = "Trip")))
+
+        newViewModel().uiState.test {
+            assertThat(expectMostRecentItem().hasSavingsPockets).isTrue()
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `entry date time picker is off by default and the switch turns it on`() = runTest {
+        val viewModel = newViewModel()
+        assertFalse(viewModel.uiState.value.isEntryDateTimePickerEnabled)
+        viewModel.onEntryDateTimePickerToggle()
+        coVerify { settingsRepository.setEntryDateTimePickerEnabled(true) }
     }
 
     @Test

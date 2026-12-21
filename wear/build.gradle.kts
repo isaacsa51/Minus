@@ -110,11 +110,7 @@ android {
         outputs.all {
             val output = this as? BaseVariantOutputImpl
             if (output != null) {
-                // "Minus-Watch" = the app that runs ON the watch (this module).
-                // ":app" already ships "Minus-WearOS-v<x>.apk" (phone app + Wear
-                // OS bridge) — keep the names distinct so both can be attached
-                // to the same GitHub Release.
-                output.outputFileName = "Minus-Watch-v$versionLabel.apk"
+                output.outputFileName = "Minus-WatchApp-v$versionLabel.apk"
             }
         }
     }

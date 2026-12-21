@@ -41,4 +41,23 @@ class SpendBudgetCardScreenshotTest {
             }
         }
     }
+
+    @Test
+    fun spendBudgetCardAvailable() {
+        Locale.setDefault(Locale.US)
+        paparazzi.snapshot {
+            MinusTheme {
+                Box(modifier = Modifier.padding(16.dp)) {
+                    SpendBudgetCard(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(100.dp),
+                        budget = BigDecimal("60000"),
+                        spend = BigDecimal("30740"),
+                        initiallyShowAvailable = true,
+                    )
+                }
+            }
+        }
+    }
 }

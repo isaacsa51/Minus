@@ -44,7 +44,9 @@ import com.serranoie.app.minus.presentation.ui.settings.appearance.AppearanceOpt
 import com.serranoie.app.minus.presentation.ui.settings.bugreport.BugReportScreen
 import com.serranoie.app.minus.presentation.ui.settings.features.CsvSyncGuideScreen
 import com.serranoie.app.minus.presentation.ui.settings.features.FeatureLabScreen
+import com.serranoie.app.minus.presentation.ui.settings.features.NotificationAppRulesScreen
 import com.serranoie.app.minus.presentation.ui.settings.features.NotificationScanScreen
+import com.serranoie.app.minus.presentation.ui.settings.features.NotificationRulesViewModel
 import com.serranoie.app.minus.presentation.ui.settings.features.NotificationScanViewModel
 import com.serranoie.app.minus.presentation.ui.subscriptions.SubscriptionsScreen
 import logcat.logcat
@@ -134,10 +136,11 @@ fun AppNavGraph(
             )
         }
 
-        screen(Screen.Analytics.route, popDirection, animated) {
+        val analyticsContent: @Composable (isRoot: Boolean, focusPockets: Boolean) -> Unit = { isRoot, focusPockets ->
             AnalyticsScreen(
                 activityResultRegistryOwner = activityResultRegistryOwner,
-                isRootDestination = startDestination == Screen.Analytics.route,
+                isRootDestination = isRoot,
+                focusPockets = focusPockets,
                 onNavigateToMainWithWallet = {
                     navController.navigate(
                         Screen.Main.createRoute(openWallet = true, forceWalletSetup = true),
@@ -152,6 +155,14 @@ fun AppNavGraph(
                     navController.navigate(Screen.Subscriptions.route)
                 },
             )
+        }
+
+        screen(Screen.Analytics.route, popDirection, animated) {
+            analyticsContent(startDestination == Screen.Analytics.route, false)
+        }
+
+        screen(Screen.AnalyticsPockets.route, popDirection, animated) {
+            analyticsContent(false, true)
         }
 
         screen(Screen.Subscriptions.route, popDirection, animated) {
@@ -231,13 +242,8 @@ fun AppNavGraph(
 
             FeatureLabScreen(
                 state = uiState,
-                onCreditQuickToggle = viewModel::onCreditQuickToggleFeatureToggle,
                 onShowPastTransactionsToggle = viewModel::onShowPastTransactionsToggle,
-                onCategoryPickerDirectPopupToggle = viewModel::onCategoryPickerDirectPopupFeatureToggle,
-                onCategoryGridModeToggle = viewModel::onCategoryGridModeToggle,
-                onExtraNoteToggle = viewModel::onExtraNoteToggle,
                 onReserveUpcomingChargesToggle = viewModel::onReserveUpcomingChargesToggle,
-                onNewCategoryTagToggle = viewModel::onNewCategoryTagToggle,
                 onInvertHistoryListToggle = viewModel::onInvertHistoryListToggle,
                 onNavigateToCsvSyncGuide = {
                     navController.navigate(Screen.CsvSyncGuide.route)
@@ -260,13 +266,51 @@ fun AppNavGraph(
                 }
             }
 
+            val rulesViewModel: NotificationRulesViewModel = hiltViewModel()
+            val rulesState by rulesViewModel.uiState.collectAsStateWithLifecycle()
+
+            LaunchedEffect(lifecycleOwner) {
+                lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                    rulesViewModel.refreshLastSeen()
+                }
+            }
+
             NotificationScanScreen(
                 state = uiState,
                 onEnabledToggle = viewModel::onEnabledToggle,
                 onAppToggle = viewModel::onAppToggle,
                 onQueryChange = viewModel::onQueryChange,
                 onOpenAccessSettings = viewModel::openAccessSettings,
+                rules = rulesState,
+                onSaveRule = rulesViewModel::saveRule,
+                onOpenApp = { navController.navigate(Screen.NotificationAppRules.createRoute(it)) },
+                onSetAppEnabled = rulesViewModel::setAppEnabled,
+                onRefreshRules = rulesViewModel::refreshCurrentNotifications,
                 onBack = { navController.popBackStack() },
+            )
+        }
+
+        screen(
+            popDirection = popDirection,
+            animated = animated,
+            route = Screen.NotificationAppRules.route,
+            arguments = listOf(
+                navArgument(Screen.NotificationAppRules.ARG_PACKAGE) {
+                    type = NavType.StringType
+                },
+            ),
+        ) { backStackEntry ->
+            val packageArg = backStackEntry.arguments?.getString(Screen.NotificationAppRules.ARG_PACKAGE).orEmpty()
+            val rulesViewModel: NotificationRulesViewModel = hiltViewModel()
+            val rulesState by rulesViewModel.uiState.collectAsStateWithLifecycle()
+
+            NotificationAppRulesScreen(
+                sourcePackage = packageArg.takeUnless { it == Screen.NotificationAppRules.ANY_APP },
+                state = rulesState,
+                onSave = rulesViewModel::saveRule,
+                onToggleRule = rulesViewModel::setEnabled,
+                onDeleteRule = rulesViewModel::deleteRule,
+                onSetAppEnabled = rulesViewModel::setAppEnabled,
             )
         }
 
@@ -298,6 +342,17 @@ fun AppNavGraph(
                 onAmoledToggle = viewModel::onAmoledToggle,
                 onCalculatorNumpadLayoutToggle = viewModel::onCalculatorNumpadLayoutToggle,
                 onBudgetSignToggleToggle = viewModel::onBudgetSignToggleToggle,
+                onEntryDateTimePickerToggle = viewModel::onEntryDateTimePickerToggle,
+                onCreditQuickToggle = viewModel::onCreditQuickToggleFeatureToggle,
+                onCreatePocketClick = {
+                    navController.navigate(Screen.AnalyticsPockets.route)
+                },
+                onPillPresetSelected = viewModel::onPillPresetSelected,
+                onPillActionToggle = viewModel::onPillActionToggle,
+                onExtraNoteToggle = viewModel::onExtraNoteToggle,
+                onNewCategoryTagToggle = viewModel::onNewCategoryTagToggle,
+                onCategoryPickerDirectPopupToggle = viewModel::onCategoryPickerDirectPopupFeatureToggle,
+                onCategoryGridModeToggle = viewModel::onCategoryGridModeToggle,
                 onBack = { navController.popBackStack() }
             )
         }

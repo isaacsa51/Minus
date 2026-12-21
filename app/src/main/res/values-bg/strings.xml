@@ -321,7 +321,7 @@
     <string name="settings_amoled_subtitle">Използвайте чисто черен фон и повърхности в тъмен режим</string>
     <string name="settings_censor_mode_title">Режим за поверителност</string>
     <string name="settings_censor_mode_subtitle">Скриване и замъгляване на всички финансови стойности в приложението</string>
-    <string name="settings_feature_credit_toggle_title">Използване на кредитна карта за плащане</string>
+    <string name="settings_feature_credit_toggle_title">Кредитна карта като плащане</string>
     <string name="settings_feature_credit_toggle_subtitle">Натиснете за повече подробности</string>
     <string name="settings_feature_credit_toggle_details">Когато е активирано, вече можете да отбелязвате плащания, направени с кредитна карта. \nЧрез посочване на дата за плащане ще знаете колко трябва да платите на банката си, преди да дължите лихва, чрез известие, отделно от бюджетния период.</string>
     <string name="settings_feature_credit_toggle_switch_label">Включване на кредитни карти</string>

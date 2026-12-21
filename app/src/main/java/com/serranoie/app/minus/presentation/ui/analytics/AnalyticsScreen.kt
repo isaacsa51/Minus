@@ -19,6 +19,7 @@ fun AnalyticsScreen(
     onNavigateToMain: () -> Unit,
     onNavigateToSubscriptions: () -> Unit = {},
     isRootDestination: Boolean = false,
+    focusPockets: Boolean = false,
     viewModel: AnalyticsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -54,6 +55,7 @@ fun AnalyticsScreen(
         archivedBudgets = uiState.archivedBudgets,
         categories = uiState.categories,
         pockets = uiState.pockets,
+        focusPockets = focusPockets,
         actions = AnalyticsActions(
             onCreateNewPeriod = {
                 viewModel.onCreateNewPeriod()

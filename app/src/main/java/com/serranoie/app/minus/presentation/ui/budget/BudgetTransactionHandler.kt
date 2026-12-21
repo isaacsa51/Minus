@@ -64,6 +64,7 @@ class BudgetTransactionHandler @Inject constructor(
         note: String = "",
         budgetSettings: BudgetSettings?,
         resolveActivePeriodId: suspend () -> Long,
+        dateTime: LocalDateTime? = null,
     ): ApplyTransactionResult {
         if ('+' in comment) {
             val split = try {
@@ -81,7 +82,7 @@ class BudgetTransactionHandler @Inject constructor(
                 is SplitOutcome.Split -> return if (isRecurrentEnabled) {
                     ApplyTransactionResult.SplitWithRecurrent
                 } else {
-                    applySplit(split.parts, isCreditEnabled, note, budgetSettings, resolveActivePeriodId)
+                    applySplit(split.parts, isCreditEnabled, note, budgetSettings, resolveActivePeriodId, dateTime)
                 }
             }
         }
@@ -132,7 +133,7 @@ class BudgetTransactionHandler @Inject constructor(
                     amount = amount,
                     comment = comment,
                     note = note.trim(),
-                    date = LocalDateTime.now(),
+                    date = dateTime ?: LocalDateTime.now(),
                     periodId = 0L,
                     categoryId = categoryId,
                     isCredit = isCreditEnabled,
@@ -147,7 +148,7 @@ class BudgetTransactionHandler @Inject constructor(
                 amount = amount,
                 comment = comment,
                 note = note.trim(),
-                date = LocalDateTime.now(),
+                date = dateTime ?: LocalDateTime.now(),
                 periodId = activePeriodId,
                 categoryId = categoryId,
                 isCredit = isCreditEnabled,
@@ -177,6 +178,7 @@ class BudgetTransactionHandler @Inject constructor(
         note: String,
         budgetSettings: BudgetSettings?,
         resolveActivePeriodId: suspend () -> Long,
+        dateTime: LocalDateTime?,
     ): ApplyTransactionResult = try {
         val now = LocalDateTime.now()
         val isQueued = budgetSettings != null && now.toLocalDate().isAfter(budgetSettings.getPeriodEndDate())
@@ -186,7 +188,7 @@ class BudgetTransactionHandler @Inject constructor(
                 amount = part.amount,
                 comment = part.category,
                 note = note.trim(),
-                date = now,
+                date = dateTime ?: now,
                 periodId = periodId,
                 categoryId = budgetRepository.findOrCreateCategory(part.category).id,
                 isCredit = isCreditEnabled,

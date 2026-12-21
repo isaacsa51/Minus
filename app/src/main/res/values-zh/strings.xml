@@ -319,7 +319,7 @@
     <string name="settings_amoled_subtitle">在深色模式下为背景和界面使用纯黑色</string>
     <string name="settings_censor_mode_title">隐私模式</string>
     <string name="settings_censor_mode_subtitle">隐藏并模糊应用内的所有财务数值</string>
-    <string name="settings_feature_credit_toggle_title">使用信用卡支付</string>
+    <string name="settings_feature_credit_toggle_title">信用卡支付</string>
     <string name="settings_feature_credit_toggle_subtitle">点击查看详情</string>
     <string name="settings_feature_credit_toggle_details">启用时，你可以标记支出为信用卡支付。\n设定账单日后，就可以借助独立于账单周期的通知来查看最长免息期。</string>
     <string name="settings_feature_credit_toggle_switch_label">启用 CC 使用情况</string>

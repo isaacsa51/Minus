@@ -322,7 +322,7 @@
     <string name="settings_amoled_subtitle">Utiliser des fonds et surfaces noir pur en mode sombre</string>
     <string name="settings_censor_mode_title">Mode privé</string>
     <string name="settings_censor_mode_subtitle">Cacher et flouter toutes les valeurs financières dans l\'application</string>
-    <string name="settings_feature_credit_toggle_title">Utiliser la carte de crédit comme paiement</string>
+    <string name="settings_feature_credit_toggle_title">Carte de crédit comme paiement</string>
     <string name="settings_feature_credit_toggle_subtitle">Appuyez pour voir plus de détails</string>
     <string name="settings_feature_credit_toggle_details">Une fois activé, vous pouvez marquer les paiements effectués avec une carte de crédit. \nEn déclarant une date de facturation, vous saurez combien payer à votre banque avant de devoir payer des intérêts.</string>
     <string name="settings_feature_credit_toggle_switch_label">Activer l\'usage CC</string>
