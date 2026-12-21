@@ -437,11 +437,35 @@
     <string name="settings_calculator_numpad_subtitle">Подрежда цифровата клавиатура като в Google Калкулатор, с винаги видими оператори. Променя се само подредбата, запазването работи по същия начин</string>
     <string name="settings_budget_sign_toggle_title">Показване на бутоните − / +</string>
     <string name="settings_budget_sign_toggle_subtitle">Избери до категориите дали записът се изважда от бюджета или се добавя към него</string>
+    <string name="settings_entry_date_time_title">Дата и час за нови записи</string>
+    <string name="settings_entry_date_time_subtitle">Показва бутони за дата и час, докато пишете, за да запишете разход за по-ранен ден или час</string>
+    <string name="pill_action_date_time">Дата и час</string>
+    <string name="settings_pill_layout_title">Действия в горната лента</string>
+    <string name="settings_layout_edit_button">Редактиране на оформлението и действията</string>
+    <string name="settings_layout_page_numpad">Цифрова клавиатура</string>
+    <string name="settings_layout_page_categories">Категории</string>
+    <string name="settings_pill_action_savings_needs_pocket">Появява се, когато имате спестовна касичка. Създайте такава в Анализи, в Спестовни касички</string>
+    <string name="settings_pill_action_credit_needs_feature">Появява се, когато Кредитна карта като плащане е включено във Функции</string>
+    <string-array name="settings_layout_preview_categories">
+        <item>Хранителни стоки</item>
+        <item>Кафе</item>
+        <item>Транспорт</item>
+        <item>Наем</item>
+        <item>Фитнес</item>
+        <item>Подаръци</item>
+    </string-array>
+    <string name="settings_pill_layout_preset_payments_grouped">Плащания заедно</string>
+    <string name="settings_pill_layout_preset_separate">Всичко поотделно</string>
+    <string name="settings_pill_layout_preset_payments_first">Първо плащанията</string>
+    <string name="settings_pill_layout_preset_one_group">Всичко в една група</string>
+    <string name="settings_pill_action_shown">Показва се, докато въвеждате сума</string>
+    <string name="settings_pill_action_credit">Плащане с кредитна карта</string>
+    <string name="settings_pill_action_recurring">Повтарящо се плащане</string>
     <string name="numpad_budget_subtract">Извади от бюджета</string>
     <string name="numpad_budget_add">Добави към бюджета</string>
     <string name="settings_censor_mode_title">Режим за поверителност</string>
     <string name="settings_censor_mode_subtitle">Скриване и замъгляване на всички финансови стойности в приложението</string>
-    <string name="settings_feature_credit_toggle_title">Използване на кредитна карта за плащане</string>
+    <string name="settings_feature_credit_toggle_title">Кредитна карта като плащане</string>
     <string name="settings_feature_credit_toggle_subtitle">Натиснете за повече подробности</string>
     <string name="settings_feature_credit_toggle_details">Когато е активирано, вече можете да отбелязвате плащания, направени с кредитна карта. \nЧрез посочване на дата за плащане ще знаете колко трябва да платите на банката си, преди да дължите лихва, чрез известие, отделно от бюджетния период.</string>
     <string name="settings_feature_credit_toggle_switch_label">Включване на кредитни карти</string>
@@ -501,6 +525,60 @@
     <string name="notification_scan_queued_message">%1$s е запазено за следващия ви период.</string>
     <!-- Comma separated, lowercase. Words that mean a notification is NOT a charge: refunds, incoming money, balances and promotions. Matched as plain substrings, so avoid short words that appear inside longer ones. -->
     <string name="notification_scan_deny_words">възстановяване,възстановена,захранване,превод от,баланс,наличност,кешбек,otp,код за потвърждение,отстъпка,промоция</string>
+    <string name="notification_auto_save_note">Запазено автоматично чрез известие</string>
+    <string name="notification_rules_title">Правила за известия</string>
+    <string name="notification_rules_back">Назад</string>
+    <string name="notification_rules_create">Създаване на правило</string>
+    <string name="notification_rules_empty">Все още няма правила. Създайте правило, за да запазвате разходи от известията си или да получавате напомняния.</string>
+    <string name="notification_rules_save">Запазване на правилото</string>
+    <string name="notification_rules_cancel">Откажи</string>
+    <string name="notification_rules_done">Потвърди</string>
+    <string name="notification_rules_delete">Изтриване на правилото</string>
+    <string name="notification_rules_edit">Редактиране на правилото</string>
+    <string name="notification_rules_refresh">Проверка на текущите известия</string>
+    <string name="notification_rules_refresh_disconnected">Включете сканирането, за да се четат текущите известия</string>
+    <string name="notification_rules_refresh_none">Нито едно текущо известие не отговаря на правило</string>
+    <string name="notification_rules_sentence_mark_as">го отбележи като</string>
+    <string name="notification_rules_kind_title">Отбелязване като</string>
+    <string name="notification_rules_kind_expense">разход</string>
+    <string name="notification_rules_kind_income">приход</string>
+    <string name="notification_rules_banner_expense">Разход</string>
+    <string name="notification_rules_banner_income">Приход</string>
+    <string name="notification_rules_banner_placeholder">Примерното ви известие ще се покаже тук</string>
+    <string name="notification_rules_test_filter">Тестване на филтъра</string>
+    <string name="notification_rules_all_from">Всички известия от %1$s</string>
+    <string name="notification_rules_categories">Категории известия</string>
+    <string name="notification_rules_expenses">Разходи</string>
+    <string name="notification_rules_incomes">Приходи</string>
+    <string name="notification_rules_section_empty">Все още няма правила от този тип</string>
+    <string name="notification_rules_never_seen">Няма скорошни известия</string>
+    <string name="notification_rules_summary_filter">"%1$s"</string>
+    <string name="notification_rules_summary_ending">с окончание %1$s</string>
+    <string name="notification_rules_summary_remind">напомняне за приспадане</string>
+    <string name="notification_rules_summary_auto">автоматично запазване на транзакцията</string>
+    <string name="notification_rules_too_broad">Това правило съвпада с всяко известие от всяко приложение. Добавете приложение, текст или окончание на карта, за да го стесните.</string>
+    <string name="notification_rules_sample_label">Поставете примерно известие за тест</string>
+    <string name="notification_rules_test_no_match">Не съвпада с това правило</string>
+    <string name="notification_rules_test_match_no_amount_expense" tools:ignore="MissingTranslation">Открит е разход, но не е намерена сума</string>
+    <string name="notification_rules_test_match_no_amount_income" tools:ignore="MissingTranslation">Открит е приход, но не е намерена сума</string>
+    <string name="notification_rules_test_match_expense">Открит е разход. Ще бъде запазено %1$s</string>
+    <string name="notification_rules_test_match_income">Приход, %1$s ще бъде добавено към текущия бюджет</string>
+    <string name="notification_rules_more">Още опции</string>
+    <string name="notification_rules_enabled">Включено</string>
+    <string name="notification_rules_sentence_when">Когато получа известие от</string>
+    <string name="notification_rules_sentence_that_contains">което съдържа</string>
+    <string name="notification_rules_sentence_then">тогава</string>
+    <string name="notification_rules_any_app">всяко приложение</string>
+    <string name="notification_rules_anything">каквото и да е</string>
+    <string name="notification_rules_contains_card">%1$s, карта *%2$s</string>
+    <string name="notification_rules_pick_app_title">Изберете приложение</string>
+    <string name="notification_rules_contains_label">Текстът съдържа</string>
+    <string name="notification_rules_contains_support">Думи от известието, напр. TDC Oro</string>
+    <string name="notification_rules_card_label">Окончание на картата</string>
+    <string name="notification_rules_card_support">Последните 4 цифри, напр. 2561</string>
+    <string name="notification_rules_action_title">Какво трябва да се случи?</string>
+    <string name="notification_rules_action_remind">напомни ми да го приспадна</string>
+    <string name="notification_rules_action_auto">запази транзакцията автоматично</string>
     <string name="settings_feature_experimental">Експериментално</string>
     <string name="settings_feature_state_on">Включено</string>
     <string name="settings_feature_state_off">Изключено</string>
@@ -646,6 +724,8 @@
     <string name="budget_pill_exhausted_triple">Изразходвани %1$s, %2$s и %3$s бюджети</string>
     <!-- Spend Budget Card -->
     <string name="spend_budget_card_spent_label">Изразходвано</string>
+    <string name="spend_budget_card_available_label">Налично</string>
+    <string name="spend_budget_card_toggle_action">Превключване между похарчено и налично</string>
     <string name="spend_budget_card_available_percent_format">Налични: %1$s%%</string>
     <!-- Categories Chart -->
     <string name="categories_chart_uncategorized">Без категория</string>
