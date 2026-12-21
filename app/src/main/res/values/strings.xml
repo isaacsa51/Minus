@@ -515,7 +515,7 @@
     <string name="settings_layout_page_numpad">Numpad</string>
     <string name="settings_layout_page_categories">Categories</string>
     <string name="settings_pill_action_savings_needs_pocket">Appears once you have a savings pocket. Create one in Analytics, under Savings pockets</string>
-    <string name="settings_pill_action_credit_needs_feature">Appears once Use Credit Card as payment is on in Features</string>
+    <string name="settings_pill_action_credit_needs_feature">Appears once Credit Card as payment is on in Features</string>
     <string-array name="settings_layout_preview_categories">
         <item>Groceries</item>
         <item>Coffee</item>

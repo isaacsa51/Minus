@@ -991,4 +991,85 @@
     <string name="numpad_budget_subtract">کم کردن از بودجه</string>
     <string name="numpad_budget_add">افزودن به بودجه</string>
     <string name="settings_demo_data_loaded">داده‌های نمایشی بارگذاری شد</string>
+
+    <string name="settings_entry_date_time_title">تاریخ و زمان در ورودی‌های جدید</string>
+    <string name="settings_entry_date_time_subtitle">هنگام تایپ، دکمه‌های تاریخ و زمان را نشان می‌دهد تا هزینه‌ای را برای روز یا ساعتی قبل‌تر ثبت کنید</string>
+    <string name="pill_action_date_time">تاریخ و زمان</string>
+    <string name="settings_pill_layout_title">اقدامات نوار بالا</string>
+    <string name="settings_layout_edit_button">ویرایش چیدمان و اقدامات</string>
+    <string name="settings_layout_page_numpad">صفحه‌کلید عددی</string>
+    <string name="settings_layout_page_categories">دسته‌ها</string>
+    <string name="settings_pill_action_savings_needs_pocket">وقتی یک قلک پس‌انداز داشته باشید نمایش داده می‌شود. یکی را در آمار و ارقام، بخش قلک‌های پس‌انداز بسازید</string>
+    <string name="settings_pill_action_credit_needs_feature">وقتی «کارت اعتباری به عنوان پرداخت» در ویژگی‌ها روشن باشد نمایش داده می‌شود</string>
+    <string-array name="settings_layout_preview_categories">
+        <item>خواربار</item>
+        <item>قهوه</item>
+        <item>حمل‌ونقل</item>
+        <item>اجاره</item>
+        <item>باشگاه</item>
+        <item>هدیه‌ها</item>
+    </string-array>
+    <string name="settings_pill_layout_preset_payments_grouped">پرداخت‌ها با هم</string>
+    <string name="settings_pill_layout_preset_separate">همه جدا</string>
+    <string name="settings_pill_layout_preset_payments_first">اول پرداخت‌ها</string>
+    <string name="settings_pill_layout_preset_one_group">همه در یک گروه</string>
+    <string name="settings_pill_action_shown">هنگام تایپ مبلغ نمایش داده می‌شود</string>
+    <string name="settings_pill_action_credit">پرداخت با کارت اعتباری</string>
+    <string name="settings_pill_action_recurring">پرداخت تکرارشونده</string>
+    <string name="notification_auto_save_note">به‌طور خودکار از طریق اعلان ذخیره شد</string>
+    <string name="notification_rules_title">قوانین اعلان</string>
+    <string name="notification_rules_back">بازگشت</string>
+    <string name="notification_rules_create">ایجاد قانون</string>
+    <string name="notification_rules_empty">هنوز قانونی وجود ندارد. یکی بسازید تا هزینه‌ها را از اعلان‌هایتان ذخیره کنید یا یادآوری دریافت کنید.</string>
+    <string name="notification_rules_save">ذخیره قانون</string>
+    <string name="notification_rules_cancel">لغو</string>
+    <string name="notification_rules_done">انجام شد</string>
+    <string name="notification_rules_delete">حذف قانون</string>
+    <string name="notification_rules_edit">ویرایش قانون</string>
+    <string name="notification_rules_refresh">بررسی اعلان‌های فعلی</string>
+    <string name="notification_rules_refresh_disconnected">برای خواندن اعلان‌های فعلی، اسکن را روشن کنید</string>
+    <string name="notification_rules_refresh_none">هیچ اعلان فعلی با قانونی مطابقت ندارد</string>
+    <string name="notification_rules_sentence_mark_as">آن را علامت بزن به عنوان</string>
+    <string name="notification_rules_kind_title">علامت‌گذاری به عنوان</string>
+    <string name="notification_rules_kind_expense">هزینه</string>
+    <string name="notification_rules_kind_income">درآمد</string>
+    <string name="notification_rules_banner_expense">هزینه</string>
+    <string name="notification_rules_banner_income">درآمد</string>
+    <string name="notification_rules_banner_placeholder">اعلان نمونه شما اینجا نمایش داده می‌شود</string>
+    <string name="notification_rules_test_filter">آزمایش فیلتر</string>
+    <string name="notification_rules_all_from">همه اعلان‌ها از %1$s</string>
+    <string name="notification_rules_categories">دسته‌های اعلان</string>
+    <string name="notification_rules_expenses">هزینه‌ها</string>
+    <string name="notification_rules_incomes">درآمدها</string>
+    <string name="notification_rules_section_empty">هنوز قانونی از این نوع وجود ندارد</string>
+    <string name="notification_rules_never_seen">اعلان اخیری وجود ندارد</string>
+    <string name="notification_rules_summary_filter">"%1$s"</string>
+    <string name="notification_rules_summary_ending">با پایان %1$s</string>
+    <string name="notification_rules_summary_remind">یادآوری برای کسر آن</string>
+    <string name="notification_rules_summary_auto">ذخیره خودکار تراکنش</string>
+    <string name="notification_rules_too_broad">این قانون با همه اعلان‌های همه برنامه‌ها مطابقت دارد. برای محدود کردن آن، یک برنامه، متن یا ارقام پایانی کارت اضافه کنید.</string>
+    <string name="notification_rules_sample_label">برای آزمایش، یک اعلان نمونه جای‌گذاری کنید</string>
+    <string name="notification_rules_test_no_match">با این قانون مطابقت ندارد</string>
+    <string name="notification_rules_test_match_no_amount_expense">هزینه شناسایی شد، اما مبلغی پیدا نشد</string>
+    <string name="notification_rules_test_match_no_amount_income">درآمد شناسایی شد، اما مبلغی پیدا نشد</string>
+    <string name="notification_rules_test_match_expense">هزینه شناسایی شد. %1$s ذخیره می‌شود</string>
+    <string name="notification_rules_test_match_income">درآمد، %1$s به بودجه جاری اضافه می‌شود</string>
+    <string name="notification_rules_more">گزینه‌های بیشتر</string>
+    <string name="notification_rules_enabled">فعال</string>
+    <string name="notification_rules_sentence_when">وقتی اعلانی دریافت می‌کنم از</string>
+    <string name="notification_rules_sentence_that_contains">که شامل این باشد</string>
+    <string name="notification_rules_sentence_then">سپس</string>
+    <string name="notification_rules_any_app">هر برنامه‌ای</string>
+    <string name="notification_rules_anything">هر چیزی</string>
+    <string name="notification_rules_contains_card">%1$s، کارت *%2$s</string>
+    <string name="notification_rules_pick_app_title">انتخاب برنامه</string>
+    <string name="notification_rules_contains_label">متن شامل</string>
+    <string name="notification_rules_contains_support">کلماتی از اعلان، مثلاً TDC Oro</string>
+    <string name="notification_rules_card_label">ارقام پایانی کارت</string>
+    <string name="notification_rules_card_support">۴ رقم آخر، مثلاً 2561</string>
+    <string name="notification_rules_action_title">چه اتفاقی باید بیفتد؟</string>
+    <string name="notification_rules_action_remind">به من یادآوری کن آن را کسر کنم</string>
+    <string name="notification_rules_action_auto">تراکنش را به‌طور خودکار ذخیره کن</string>
+    <string name="spend_budget_card_available_label">موجود</string>
+    <string name="spend_budget_card_toggle_action">جابه‌جایی بین خرج‌شده و موجود</string>
 </resources>

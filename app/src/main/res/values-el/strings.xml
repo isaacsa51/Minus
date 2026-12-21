@@ -993,4 +993,85 @@
     <string name="numpad_budget_subtract">Αφαίρεση από τον προϋπολογισμό</string>
     <string name="numpad_budget_add">Προσθήκη στον προϋπολογισμό</string>
     <string name="settings_demo_data_loaded">Τα δεδομένα επίδειξης φορτώθηκαν</string>
+
+    <string name="settings_entry_date_time_title">Ημερομηνία και ώρα σε νέες καταχωρήσεις</string>
+    <string name="settings_entry_date_time_subtitle">Εμφανίζει κουμπιά ημερομηνίας και ώρας κατά την πληκτρολόγηση, για να καταγράψετε ένα έξοδο σε προηγούμενη ημέρα ή ώρα</string>
+    <string name="pill_action_date_time">Ημερομηνία και ώρα</string>
+    <string name="settings_pill_layout_title">Ενέργειες επάνω γραμμής</string>
+    <string name="settings_layout_edit_button">Επεξεργασία διάταξης και ενεργειών</string>
+    <string name="settings_layout_page_numpad">Αριθμητικό πληκτρολόγιο</string>
+    <string name="settings_layout_page_categories">Κατηγορίες</string>
+    <string name="settings_pill_action_savings_needs_pocket">Εμφανίζεται όταν έχετε έναν κουμπαρά αποταμίευσης. Δημιουργήστε έναν στις Αναλύσεις, στους Κουμπαράδες αποταμίευσης</string>
+    <string name="settings_pill_action_credit_needs_feature">Εμφανίζεται όταν η επιλογή Πιστωτική κάρτα ως πληρωμή είναι ενεργή στα Χαρακτηριστικά</string>
+    <string-array name="settings_layout_preview_categories">
+        <item>Σούπερ μάρκετ</item>
+        <item>Καφές</item>
+        <item>Μετακινήσεις</item>
+        <item>Ενοίκιο</item>
+        <item>Γυμναστήριο</item>
+        <item>Δώρα</item>
+    </string-array>
+    <string name="settings_pill_layout_preset_payments_grouped">Πληρωμές μαζί</string>
+    <string name="settings_pill_layout_preset_separate">Όλα χωριστά</string>
+    <string name="settings_pill_layout_preset_payments_first">Πρώτα οι πληρωμές</string>
+    <string name="settings_pill_layout_preset_one_group">Όλα σε μία ομάδα</string>
+    <string name="settings_pill_action_shown">Εμφανίζεται ενώ πληκτρολογείτε ένα ποσό</string>
+    <string name="settings_pill_action_credit">Πληρωμή με πιστωτική κάρτα</string>
+    <string name="settings_pill_action_recurring">Επαναλαμβανόμενη πληρωμή</string>
+    <string name="notification_auto_save_note">Αποθηκεύτηκε αυτόματα μέσω ειδοποίησης</string>
+    <string name="notification_rules_title">Κανόνες ειδοποιήσεων</string>
+    <string name="notification_rules_back">Πίσω</string>
+    <string name="notification_rules_create">Δημιουργία κανόνα</string>
+    <string name="notification_rules_empty">Δεν υπάρχουν ακόμη κανόνες. Δημιουργήστε έναν για να αποθηκεύετε έξοδα από τις ειδοποιήσεις σας ή να λαμβάνετε υπενθυμίσεις.</string>
+    <string name="notification_rules_save">Αποθήκευση κανόνα</string>
+    <string name="notification_rules_cancel">Ακύρωση</string>
+    <string name="notification_rules_done">Ολοκληρώθηκε</string>
+    <string name="notification_rules_delete">Διαγραφή κανόνα</string>
+    <string name="notification_rules_edit">Επεξεργασία κανόνα</string>
+    <string name="notification_rules_refresh">Έλεγχος τρεχουσών ειδοποιήσεων</string>
+    <string name="notification_rules_refresh_disconnected">Ενεργοποιήστε τη σάρωση για ανάγνωση των τρεχουσών ειδοποιήσεων</string>
+    <string name="notification_rules_refresh_none">Καμία τρέχουσα ειδοποίηση δεν ταιριάζει με κανόνα</string>
+    <string name="notification_rules_sentence_mark_as">να επισημανθεί ως</string>
+    <string name="notification_rules_kind_title">Επισήμανση ως</string>
+    <string name="notification_rules_kind_expense">έξοδο</string>
+    <string name="notification_rules_kind_income">έσοδο</string>
+    <string name="notification_rules_banner_expense">Έξοδο</string>
+    <string name="notification_rules_banner_income">Έσοδο</string>
+    <string name="notification_rules_banner_placeholder">Το δείγμα ειδοποίησης θα εμφανιστεί εδώ</string>
+    <string name="notification_rules_test_filter">Δοκιμή φίλτρου</string>
+    <string name="notification_rules_all_from">Όλες οι ειδοποιήσεις από %1$s</string>
+    <string name="notification_rules_categories">Κατηγορίες ειδοποιήσεων</string>
+    <string name="notification_rules_expenses">Έξοδα</string>
+    <string name="notification_rules_incomes">Έσοδα</string>
+    <string name="notification_rules_section_empty">Δεν υπάρχουν ακόμη κανόνες αυτού του τύπου</string>
+    <string name="notification_rules_never_seen">Δεν υπάρχουν πρόσφατες ειδοποιήσεις</string>
+    <string name="notification_rules_summary_filter">"%1$s"</string>
+    <string name="notification_rules_summary_ending">με κατάληξη %1$s</string>
+    <string name="notification_rules_summary_remind">υπενθύμιση για αφαίρεση</string>
+    <string name="notification_rules_summary_auto">αυτόματη αποθήκευση συναλλαγής</string>
+    <string name="notification_rules_too_broad">Αυτός ο κανόνας ταιριάζει με κάθε ειδοποίηση από κάθε εφαρμογή. Προσθέστε εφαρμογή, κείμενο ή κατάληξη κάρτας για να τον περιορίσετε.</string>
+    <string name="notification_rules_sample_label">Επικολλήστε ένα δείγμα ειδοποίησης για δοκιμή</string>
+    <string name="notification_rules_test_no_match">Δεν ταιριάζει με αυτόν τον κανόνα</string>
+    <string name="notification_rules_test_match_no_amount_expense">Εντοπίστηκε έξοδο, αλλά δεν βρέθηκε ποσό</string>
+    <string name="notification_rules_test_match_no_amount_income">Εντοπίστηκε έσοδο, αλλά δεν βρέθηκε ποσό</string>
+    <string name="notification_rules_test_match_expense">Εντοπίστηκε έξοδο. Θα αποθηκευόταν %1$s</string>
+    <string name="notification_rules_test_match_income">Έσοδο, προσθήκη %1$s στον τρέχοντα προϋπολογισμό</string>
+    <string name="notification_rules_more">Περισσότερες επιλογές</string>
+    <string name="notification_rules_enabled">Ενεργός</string>
+    <string name="notification_rules_sentence_when">Όταν λαμβάνω ειδοποίηση από</string>
+    <string name="notification_rules_sentence_that_contains">που περιέχει</string>
+    <string name="notification_rules_sentence_then">τότε</string>
+    <string name="notification_rules_any_app">οποιαδήποτε εφαρμογή</string>
+    <string name="notification_rules_anything">οτιδήποτε</string>
+    <string name="notification_rules_contains_card">%1$s, κάρτα *%2$s</string>
+    <string name="notification_rules_pick_app_title">Επιλογή εφαρμογής</string>
+    <string name="notification_rules_contains_label">Το κείμενο περιέχει</string>
+    <string name="notification_rules_contains_support">Λέξεις από την ειδοποίηση, π.χ. TDC Oro</string>
+    <string name="notification_rules_card_label">Κατάληξη κάρτας</string>
+    <string name="notification_rules_card_support">Τελευταία 4 ψηφία, π.χ. 2561</string>
+    <string name="notification_rules_action_title">Τι πρέπει να συμβεί;</string>
+    <string name="notification_rules_action_remind">υπενθύμισέ μου να το αφαιρέσω</string>
+    <string name="notification_rules_action_auto">αποθήκευσε τη συναλλαγή αυτόματα</string>
+    <string name="spend_budget_card_available_label">Διαθέσιμο</string>
+    <string name="spend_budget_card_toggle_action">Εναλλαγή μεταξύ δαπανημένου και διαθέσιμου</string>
 </resources>

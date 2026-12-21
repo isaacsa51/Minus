@@ -30,4 +30,8 @@
     <string name="category_save">Сохранить</string>
     <string name="category_none_yet">Категорий пока нет</string>
     <string name="category_input_hint">Категория</string>
+
+    <string name="overview_budget_title_open">Открытый бюджет</string>
+    <string name="overview_whole_balance">весь баланс</string>
+    <string name="overview_no_end_date">без даты окончания</string>
 </resources>

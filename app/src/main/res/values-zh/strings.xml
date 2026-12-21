@@ -991,4 +991,85 @@
     <string name="numpad_budget_subtract">从预算中扣除</string>
     <string name="numpad_budget_add">加入预算</string>
     <string name="settings_demo_data_loaded">已加载演示数据</string>
+
+    <string name="settings_entry_date_time_title">新记录的日期和时间</string>
+    <string name="settings_entry_date_time_subtitle">输入时显示日期和时间按钮，以便记录较早日期或时间的支出</string>
+    <string name="pill_action_date_time">日期和时间</string>
+    <string name="settings_pill_layout_title">顶栏操作</string>
+    <string name="settings_layout_edit_button">编辑布局和操作</string>
+    <string name="settings_layout_page_numpad">数字键盘</string>
+    <string name="settings_layout_page_categories">类别</string>
+    <string name="settings_pill_action_savings_needs_pocket">有储蓄口袋后显示。请在“分析数据”的“储蓄口袋”中创建</string>
+    <string name="settings_pill_action_credit_needs_feature">在“功能”中开启“信用卡支付”后显示</string>
+    <string-array name="settings_layout_preview_categories">
+        <item>杂货</item>
+        <item>咖啡</item>
+        <item>交通</item>
+        <item>房租</item>
+        <item>健身房</item>
+        <item>礼物</item>
+    </string-array>
+    <string name="settings_pill_layout_preset_payments_grouped">支付合并</string>
+    <string name="settings_pill_layout_preset_separate">全部分开</string>
+    <string name="settings_pill_layout_preset_payments_first">支付优先</string>
+    <string name="settings_pill_layout_preset_one_group">全部合为一组</string>
+    <string name="settings_pill_action_shown">输入金额时显示</string>
+    <string name="settings_pill_action_credit">信用卡付款</string>
+    <string name="settings_pill_action_recurring">定期付款</string>
+    <string name="notification_auto_save_note">已通过通知自动保存</string>
+    <string name="notification_rules_title">通知规则</string>
+    <string name="notification_rules_back">返回</string>
+    <string name="notification_rules_create">创建规则</string>
+    <string name="notification_rules_empty">还没有规则。创建一条规则，即可从通知中保存支出或获得提醒。</string>
+    <string name="notification_rules_save">保存规则</string>
+    <string name="notification_rules_cancel">取消</string>
+    <string name="notification_rules_done">完成</string>
+    <string name="notification_rules_delete">删除规则</string>
+    <string name="notification_rules_edit">编辑规则</string>
+    <string name="notification_rules_refresh">检查当前通知</string>
+    <string name="notification_rules_refresh_disconnected">开启扫描以读取当前通知</string>
+    <string name="notification_rules_refresh_none">没有当前通知匹配规则</string>
+    <string name="notification_rules_sentence_mark_as">将其标记为</string>
+    <string name="notification_rules_kind_title">标记为</string>
+    <string name="notification_rules_kind_expense">支出</string>
+    <string name="notification_rules_kind_income">收入</string>
+    <string name="notification_rules_banner_expense">支出</string>
+    <string name="notification_rules_banner_income">收入</string>
+    <string name="notification_rules_banner_placeholder">示例通知将显示在这里</string>
+    <string name="notification_rules_test_filter">测试筛选器</string>
+    <string name="notification_rules_all_from">来自 %1$s 的所有通知</string>
+    <string name="notification_rules_categories">通知类别</string>
+    <string name="notification_rules_expenses">支出</string>
+    <string name="notification_rules_incomes">收入</string>
+    <string name="notification_rules_section_empty">还没有此类规则</string>
+    <string name="notification_rules_never_seen">没有最近的通知</string>
+    <string name="notification_rules_summary_filter">"%1$s"</string>
+    <string name="notification_rules_summary_ending">尾号 %1$s</string>
+    <string name="notification_rules_summary_remind">提醒扣除</string>
+    <string name="notification_rules_summary_auto">自动保存交易</string>
+    <string name="notification_rules_too_broad">此规则会匹配所有应用的所有通知。添加应用、文本或卡片尾号以缩小范围。</string>
+    <string name="notification_rules_sample_label">粘贴示例通知进行测试</string>
+    <string name="notification_rules_test_no_match">不匹配此规则</string>
+    <string name="notification_rules_test_match_no_amount_expense">检测到支出，但未找到金额</string>
+    <string name="notification_rules_test_match_no_amount_income">检测到收入，但未找到金额</string>
+    <string name="notification_rules_test_match_expense">检测到支出。将保存 %1$s</string>
+    <string name="notification_rules_test_match_income">收入，将 %1$s 加入当前预算</string>
+    <string name="notification_rules_more">更多选项</string>
+    <string name="notification_rules_enabled">已启用</string>
+    <string name="notification_rules_sentence_when">当我收到来自以下应用的通知</string>
+    <string name="notification_rules_sentence_that_contains">且包含</string>
+    <string name="notification_rules_sentence_then">则</string>
+    <string name="notification_rules_any_app">任意应用</string>
+    <string name="notification_rules_anything">任意内容</string>
+    <string name="notification_rules_contains_card">%1$s，卡片 *%2$s</string>
+    <string name="notification_rules_pick_app_title">选择应用</string>
+    <string name="notification_rules_contains_label">文本包含</string>
+    <string name="notification_rules_contains_support">通知中的文字，例如 TDC Oro</string>
+    <string name="notification_rules_card_label">卡片尾号</string>
+    <string name="notification_rules_card_support">后 4 位，例如 2561</string>
+    <string name="notification_rules_action_title">应该执行什么操作？</string>
+    <string name="notification_rules_action_remind">提醒我扣除</string>
+    <string name="notification_rules_action_auto">自动保存交易</string>
+    <string name="spend_budget_card_available_label">可用</string>
+    <string name="spend_budget_card_toggle_action">在已花费和可用之间切换</string>
 </resources>

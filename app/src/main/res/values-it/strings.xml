@@ -993,4 +993,85 @@
     <string name="numpad_budget_subtract">Sottrai dal bilancio</string>
     <string name="numpad_budget_add">Aggiungi al bilancio</string>
     <string name="settings_demo_data_loaded">Dati demo caricati</string>
+
+    <string name="settings_entry_date_time_title">Data e ora per le nuove voci</string>
+    <string name="settings_entry_date_time_subtitle">Mostra i pulsanti di data e ora durante la digitazione, per registrare una spesa in un giorno o un\'ora precedenti</string>
+    <string name="pill_action_date_time">Data e ora</string>
+    <string name="settings_pill_layout_title">Azioni della barra superiore</string>
+    <string name="settings_layout_edit_button">Modifica layout e azioni</string>
+    <string name="settings_layout_page_numpad">Tastierino numerico</string>
+    <string name="settings_layout_page_categories">Categorie</string>
+    <string name="settings_pill_action_savings_needs_pocket">Compare quando hai un salvadanaio. Creane uno in Analisi, in Salvadanai</string>
+    <string name="settings_pill_action_credit_needs_feature">Compare quando Carta di credito come pagamento è attivo in Caratteristiche</string>
+    <string-array name="settings_layout_preview_categories">
+        <item>Spesa</item>
+        <item>Caffè</item>
+        <item>Trasporti</item>
+        <item>Affitto</item>
+        <item>Palestra</item>
+        <item>Regali</item>
+    </string-array>
+    <string name="settings_pill_layout_preset_payments_grouped">Pagamenti insieme</string>
+    <string name="settings_pill_layout_preset_separate">Tutto separato</string>
+    <string name="settings_pill_layout_preset_payments_first">Prima i pagamenti</string>
+    <string name="settings_pill_layout_preset_one_group">Tutto in un gruppo</string>
+    <string name="settings_pill_action_shown">Mostrato mentre digiti un importo</string>
+    <string name="settings_pill_action_credit">Pagamento con carta di credito</string>
+    <string name="settings_pill_action_recurring">Pagamento ricorrente</string>
+    <string name="notification_auto_save_note">Salvato automaticamente tramite notifica</string>
+    <string name="notification_rules_title">Regole delle notifiche</string>
+    <string name="notification_rules_back">Indietro</string>
+    <string name="notification_rules_create">Crea regola</string>
+    <string name="notification_rules_empty">Ancora nessuna regola. Creane una per salvare le spese dalle tue notifiche o ricevere un promemoria.</string>
+    <string name="notification_rules_save">Salva regola</string>
+    <string name="notification_rules_cancel">Annulla</string>
+    <string name="notification_rules_done">Fatto</string>
+    <string name="notification_rules_delete">Elimina regola</string>
+    <string name="notification_rules_edit">Modifica regola</string>
+    <string name="notification_rules_refresh">Controlla le notifiche attuali</string>
+    <string name="notification_rules_refresh_disconnected">Attiva la scansione per leggere le notifiche attuali</string>
+    <string name="notification_rules_refresh_none">Nessuna notifica attuale corrisponde a una regola</string>
+    <string name="notification_rules_sentence_mark_as">contrassegnala come</string>
+    <string name="notification_rules_kind_title">Segna come</string>
+    <string name="notification_rules_kind_expense">spesa</string>
+    <string name="notification_rules_kind_income">entrata</string>
+    <string name="notification_rules_banner_expense">Spesa</string>
+    <string name="notification_rules_banner_income">Entrata</string>
+    <string name="notification_rules_banner_placeholder">La tua notifica di esempio apparirà qui</string>
+    <string name="notification_rules_test_filter">Prova il filtro</string>
+    <string name="notification_rules_all_from">Tutte le notifiche da %1$s</string>
+    <string name="notification_rules_categories">Categorie di notifiche</string>
+    <string name="notification_rules_expenses">Spese</string>
+    <string name="notification_rules_incomes">Entrate</string>
+    <string name="notification_rules_section_empty">Ancora nessuna regola di questo tipo</string>
+    <string name="notification_rules_never_seen">Nessuna notifica recente</string>
+    <string name="notification_rules_summary_filter">"%1$s"</string>
+    <string name="notification_rules_summary_ending">che termina con %1$s</string>
+    <string name="notification_rules_summary_remind">promemoria per detrarla</string>
+    <string name="notification_rules_summary_auto">salvataggio automatico della transazione</string>
+    <string name="notification_rules_too_broad">Questa regola corrisponde a ogni notifica di ogni app. Aggiungi un\'app, un testo o le cifre finali della carta per restringerla.</string>
+    <string name="notification_rules_sample_label">Incolla una notifica di esempio da provare</string>
+    <string name="notification_rules_test_no_match">Non corrisponde a questa regola</string>
+    <string name="notification_rules_test_match_no_amount_expense">Spesa rilevata, ma nessun importo trovato</string>
+    <string name="notification_rules_test_match_no_amount_income">Entrata rilevata, ma nessun importo trovato</string>
+    <string name="notification_rules_test_match_expense">Spesa rilevata. Verrebbe salvato %1$s</string>
+    <string name="notification_rules_test_match_income">Entrata, %1$s verrà aggiunto al budget in corso</string>
+    <string name="notification_rules_more">Altre opzioni</string>
+    <string name="notification_rules_enabled">Attiva</string>
+    <string name="notification_rules_sentence_when">Quando ricevo una notifica da</string>
+    <string name="notification_rules_sentence_that_contains">che contiene</string>
+    <string name="notification_rules_sentence_then">allora</string>
+    <string name="notification_rules_any_app">qualsiasi app</string>
+    <string name="notification_rules_anything">qualsiasi cosa</string>
+    <string name="notification_rules_contains_card">%1$s, carta *%2$s</string>
+    <string name="notification_rules_pick_app_title">Scegli app</string>
+    <string name="notification_rules_contains_label">Il testo contiene</string>
+    <string name="notification_rules_contains_support">Parole della notifica, ad es. TDC Oro</string>
+    <string name="notification_rules_card_label">Cifre finali della carta</string>
+    <string name="notification_rules_card_support">Ultime 4 cifre, ad es. 2561</string>
+    <string name="notification_rules_action_title">Cosa deve succedere?</string>
+    <string name="notification_rules_action_remind">ricordami di detrarla</string>
+    <string name="notification_rules_action_auto">salva la transazione automaticamente</string>
+    <string name="spend_budget_card_available_label">Disponibile</string>
+    <string name="spend_budget_card_toggle_action">Passa tra speso e disponibile</string>
 </resources>

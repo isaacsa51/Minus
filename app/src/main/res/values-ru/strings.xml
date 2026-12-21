@@ -1029,4 +1029,85 @@
     <string name="numpad_budget_subtract">Вычесть из бюджета</string>
     <string name="numpad_budget_add">Добавить к бюджету</string>
     <string name="settings_demo_data_loaded">Демо-данные загружены</string>
+
+  <string name="settings_entry_date_time_title">Дата и время для новых записей</string>
+  <string name="settings_entry_date_time_subtitle">Показывать кнопки даты и времени при вводе, чтобы записать расход за прошедший день или время</string>
+  <string name="pill_action_date_time">Дата и время</string>
+  <string name="settings_pill_layout_title">Действия верхней панели</string>
+  <string name="settings_layout_edit_button">Изменить макет и действия</string>
+  <string name="settings_layout_page_numpad">Цифровая клавиатура</string>
+  <string name="settings_layout_page_categories">Категории</string>
+  <string name="settings_pill_action_savings_needs_pocket">Появляется, когда у вас есть копилка. Создайте её в разделе «Аналитика», в блоке «Копилки»</string>
+  <string name="settings_pill_action_credit_needs_feature">Появляется, когда в разделе «Возможности» включена «Оплата кредитной картой»</string>
+  <string-array name="settings_layout_preview_categories">
+    <item>Продукты</item>
+    <item>Кофе</item>
+    <item>Транспорт</item>
+    <item>Аренда</item>
+    <item>Спортзал</item>
+    <item>Подарки</item>
+  </string-array>
+  <string name="settings_pill_layout_preset_payments_grouped">Платежи вместе</string>
+  <string name="settings_pill_layout_preset_separate">Всё отдельно</string>
+  <string name="settings_pill_layout_preset_payments_first">Сначала платежи</string>
+  <string name="settings_pill_layout_preset_one_group">Всё в одной группе</string>
+  <string name="settings_pill_action_shown">Показывается при вводе суммы</string>
+  <string name="settings_pill_action_credit">Оплата кредитной картой</string>
+  <string name="settings_pill_action_recurring">Регулярный платёж</string>
+  <string name="notification_auto_save_note">Сохранено автоматически из уведомления</string>
+  <string name="notification_rules_title">Правила уведомлений</string>
+  <string name="notification_rules_back">Назад</string>
+  <string name="notification_rules_create">Создать правило</string>
+  <string name="notification_rules_empty">Правил пока нет. Создайте правило, чтобы сохранять расходы из уведомлений или получать напоминания.</string>
+  <string name="notification_rules_save">Сохранить правило</string>
+  <string name="notification_rules_cancel">Отмена</string>
+  <string name="notification_rules_done">Готово</string>
+  <string name="notification_rules_delete">Удалить правило</string>
+  <string name="notification_rules_edit">Изменить правило</string>
+  <string name="notification_rules_refresh">Проверить текущие уведомления</string>
+  <string name="notification_rules_refresh_disconnected">Включите сканирование, чтобы читать текущие уведомления</string>
+  <string name="notification_rules_refresh_none">Ни одно текущее уведомление не подходит под правило</string>
+  <string name="notification_rules_sentence_mark_as">отметить как</string>
+  <string name="notification_rules_kind_title">Отметить как</string>
+  <string name="notification_rules_kind_expense">расход</string>
+  <string name="notification_rules_kind_income">доход</string>
+  <string name="notification_rules_banner_expense">Расход</string>
+  <string name="notification_rules_banner_income">Доход</string>
+  <string name="notification_rules_banner_placeholder">Здесь появится пример уведомления</string>
+  <string name="notification_rules_test_filter">Проверить фильтр</string>
+  <string name="notification_rules_all_from">Все уведомления от %1$s</string>
+  <string name="notification_rules_categories">Категории уведомлений</string>
+  <string name="notification_rules_expenses">Расходы</string>
+  <string name="notification_rules_incomes">Доходы</string>
+  <string name="notification_rules_section_empty">Правил этого типа пока нет</string>
+  <string name="notification_rules_never_seen">Нет недавних уведомлений</string>
+  <string name="notification_rules_summary_filter">"%1$s"</string>
+  <string name="notification_rules_summary_ending">с окончанием %1$s</string>
+  <string name="notification_rules_summary_remind">напоминание вычесть</string>
+  <string name="notification_rules_summary_auto">автоматическое сохранение транзакции</string>
+  <string name="notification_rules_too_broad">Это правило подходит под любое уведомление любого приложения. Добавьте приложение, текст или окончание карты, чтобы сузить его.</string>
+  <string name="notification_rules_sample_label">Вставьте пример уведомления для проверки</string>
+  <string name="notification_rules_test_no_match">Не подходит под это правило</string>
+  <string name="notification_rules_test_match_no_amount_expense">Обнаружен расход, но сумма не найдена</string>
+  <string name="notification_rules_test_match_no_amount_income">Обнаружен доход, но сумма не найдена</string>
+  <string name="notification_rules_test_match_expense">Обнаружен расход. Будет сохранено %1$s</string>
+  <string name="notification_rules_test_match_income">Доход, %1$s будет добавлено к текущему бюджету</string>
+  <string name="notification_rules_more">Другие параметры</string>
+  <string name="notification_rules_enabled">Включено</string>
+  <string name="notification_rules_sentence_when">Когда я получаю уведомление от</string>
+  <string name="notification_rules_sentence_that_contains">которое содержит</string>
+  <string name="notification_rules_sentence_then">тогда</string>
+  <string name="notification_rules_any_app">любого приложения</string>
+  <string name="notification_rules_anything">что угодно</string>
+  <string name="notification_rules_contains_card">%1$s, карта *%2$s</string>
+  <string name="notification_rules_pick_app_title">Выбрать приложение</string>
+  <string name="notification_rules_contains_label">Текст содержит</string>
+  <string name="notification_rules_contains_support">Слова из уведомления, например TDC Oro</string>
+  <string name="notification_rules_card_label">Окончание карты</string>
+  <string name="notification_rules_card_support">Последние 4 цифры, например 2561</string>
+  <string name="notification_rules_action_title">Что должно произойти?</string>
+  <string name="notification_rules_action_remind">напомнить мне вычесть</string>
+  <string name="notification_rules_action_auto">сохранить транзакцию автоматически</string>
+  <string name="spend_budget_card_available_label">Доступно</string>
+  <string name="spend_budget_card_toggle_action">Переключить между потраченным и доступным</string>
 </resources>

@@ -596,7 +596,7 @@ private fun ActionDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.notification_rules_action_title)) },
+        title = { Text(stringResource(R.string.notification_rules_action_title), style = MaterialTheme.typography.labelLargeEmphasized) },
         text = {
             Column {
                 RuleAction.entries.forEach { action ->
