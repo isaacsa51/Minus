@@ -437,11 +437,35 @@
     <string name="settings_calculator_numpad_subtitle">नंबर पैड को Google कैलकुलेटर की तरह व्यवस्थित करें, ऑपरेटर हमेशा दिखते रहें। सिर्फ़ लेआउट बदलता है, सेव करना पहले जैसा ही है</string>
     <string name="settings_budget_sign_toggle_title">− / + बटन दिखाएँ</string>
     <string name="settings_budget_sign_toggle_subtitle">श्रेणियों के पास चुनें कि कोई एंट्री बजट से घटेगी या उसमें जुड़ेगी</string>
+    <string name="settings_entry_date_time_title">नई एंट्री पर तारीख और समय</string>
+    <string name="settings_entry_date_time_subtitle">टाइप करते समय तारीख और समय के बटन दिखाएं, ताकि किसी पिछले दिन या समय का खर्च दर्ज कर सकें</string>
+    <string name="pill_action_date_time">तारीख और समय</string>
+    <string name="settings_pill_layout_title">टॉप बार एक्शन</string>
+    <string name="settings_layout_edit_button">लेआउट और एक्शन बदलें</string>
+    <string name="settings_layout_page_numpad">नंबर पैड</string>
+    <string name="settings_layout_page_categories">श्रेणियाँ</string>
+    <string name="settings_pill_action_savings_needs_pocket">बचत पॉकेट होने पर दिखता है। एनालिटिक्स में बचत पॉकेट के अंदर एक बनाएं</string>
+    <string name="settings_pill_action_credit_needs_feature">सुविधाएं में पेमेंट के लिए क्रेडिट कार्ड चालू होने पर दिखता है</string>
+    <string-array name="settings_layout_preview_categories">
+        <item>किराना</item>
+        <item>कॉफ़ी</item>
+        <item>परिवहन</item>
+        <item>किराया</item>
+        <item>जिम</item>
+        <item>उपहार</item>
+    </string-array>
+    <string name="settings_pill_layout_preset_payments_grouped">पेमेंट एक साथ</string>
+    <string name="settings_pill_layout_preset_separate">सब अलग-अलग</string>
+    <string name="settings_pill_layout_preset_payments_first">पहले पेमेंट</string>
+    <string name="settings_pill_layout_preset_one_group">सब एक ग्रुप में</string>
+    <string name="settings_pill_action_shown">राशि टाइप करते समय दिखता है</string>
+    <string name="settings_pill_action_credit">क्रेडिट कार्ड पेमेंट</string>
+    <string name="settings_pill_action_recurring">आवर्ती भुगतान</string>
     <string name="numpad_budget_subtract">बजट से घटाएँ</string>
     <string name="numpad_budget_add">बजट में जोड़ें</string>
     <string name="settings_censor_mode_title">प्राइवेसी मोड</string>
     <string name="settings_censor_mode_subtitle">ऐप में सभी फाइनेंशियल वैल्यू को छिपाएं और धुंधला करें</string>
-    <string name="settings_feature_credit_toggle_title">पेमेंट के लिए क्रेडिट कार्ड का इस्तेमाल करें</string>
+    <string name="settings_feature_credit_toggle_title">पेमेंट के लिए क्रेडिट कार्ड</string>
     <string name="settings_feature_credit_toggle_subtitle">ज़्यादा जानकारी के लिए टैप करें</string>
     <string name="settings_feature_credit_toggle_details">चालू होने पर, आप अब क्रेडिट कार्ड से किए गए पेमेंट को मार्क कर सकते हैं। बिलिंग की तारीख बताकर, आपको पता चल जाएगा कि ब्याज लगने से पहले बैंक को कितना पेमेंट करना है; यह जानकारी बिलिंग पीरियड से अलग एक नोटिफ़िकेशन के ज़रिए मिलेगी।</string>
     <string name="settings_feature_credit_toggle_switch_label">CC का इस्तेमाल चालू करें</string>
@@ -501,6 +525,60 @@
     <string name="notification_scan_queued_message">%1$s आपकी अगली अवधि के लिए सेव हुआ।</string>
     <!-- Comma separated, lowercase. Words that mean a notification is NOT a charge: refunds, incoming money, balances and promotions. Matched as plain substrings, so avoid short words that appear inside longer ones. -->
     <string name="notification_scan_deny_words">रिफ़ंड,वापसी,क्रेडिट,जमा,बैलेंस,कैशबैक,otp,वेरिफ़िकेशन कोड,छूट,ऑफ़र</string>
+    <string name="notification_auto_save_note">नोटिफ़िकेशन से अपने-आप सेव हुआ</string>
+    <string name="notification_rules_title">नोटिफ़िकेशन नियम</string>
+    <string name="notification_rules_back">वापस</string>
+    <string name="notification_rules_create">नियम बनाएं</string>
+    <string name="notification_rules_empty">अभी कोई नियम नहीं है। अपने नोटिफ़िकेशन से खर्च सेव करने या रिमाइंडर पाने के लिए एक नियम बनाएं।</string>
+    <string name="notification_rules_save">नियम सेव करें</string>
+    <string name="notification_rules_cancel">रद्द करें</string>
+    <string name="notification_rules_done">हो गया</string>
+    <string name="notification_rules_delete">नियम हटाएं</string>
+    <string name="notification_rules_edit">नियम बदलें</string>
+    <string name="notification_rules_refresh">मौजूदा नोटिफ़िकेशन जांचें</string>
+    <string name="notification_rules_refresh_disconnected">मौजूदा नोटिफ़िकेशन पढ़ने के लिए स्कैनिंग चालू करें</string>
+    <string name="notification_rules_refresh_none">कोई भी मौजूदा नोटिफ़िकेशन किसी नियम से मेल नहीं खाता</string>
+    <string name="notification_rules_sentence_mark_as">इसे इस रूप में मार्क करें</string>
+    <string name="notification_rules_kind_title">इस रूप में मार्क करें</string>
+    <string name="notification_rules_kind_expense">खर्च</string>
+    <string name="notification_rules_kind_income">आय</string>
+    <string name="notification_rules_banner_expense">खर्च</string>
+    <string name="notification_rules_banner_income">आय</string>
+    <string name="notification_rules_banner_placeholder">आपका सैंपल नोटिफ़िकेशन यहां दिखेगा</string>
+    <string name="notification_rules_test_filter">फ़िल्टर टेस्ट करें</string>
+    <string name="notification_rules_all_from">%1$s के सभी नोटिफ़िकेशन</string>
+    <string name="notification_rules_categories">नोटिफ़िकेशन श्रेणियाँ</string>
+    <string name="notification_rules_expenses">खर्च</string>
+    <string name="notification_rules_incomes">आय</string>
+    <string name="notification_rules_section_empty">इस तरह का अभी कोई नियम नहीं है</string>
+    <string name="notification_rules_never_seen">कोई हाल का नोटिफ़िकेशन नहीं</string>
+    <string name="notification_rules_summary_filter">"%1$s"</string>
+    <string name="notification_rules_summary_ending">आख़िरी अंक %1$s</string>
+    <string name="notification_rules_summary_remind">घटाने का रिमाइंडर</string>
+    <string name="notification_rules_summary_auto">लेन-देन अपने-आप सेव हो रहा है</string>
+    <string name="notification_rules_too_broad">यह नियम हर ऐप के हर नोटिफ़िकेशन से मेल खाता है। इसे सीमित करने के लिए कोई ऐप, टेक्स्ट या कार्ड के आख़िरी अंक जोड़ें।</string>
+    <string name="notification_rules_sample_label">टेस्ट करने के लिए एक सैंपल नोटिफ़िकेशन पेस्ट करें</string>
+    <string name="notification_rules_test_no_match">इस नियम से मेल नहीं खाता</string>
+    <string name="notification_rules_test_match_no_amount_expense" tools:ignore="MissingTranslation">खर्च मिला, लेकिन कोई राशि नहीं मिली</string>
+    <string name="notification_rules_test_match_no_amount_income" tools:ignore="MissingTranslation">आय मिली, लेकिन कोई राशि नहीं मिली</string>
+    <string name="notification_rules_test_match_expense">खर्च मिला। %1$s सेव होगा</string>
+    <string name="notification_rules_test_match_income">आय, मौजूदा बजट में %1$s जोड़ा जाएगा</string>
+    <string name="notification_rules_more">और विकल्प</string>
+    <string name="notification_rules_enabled">चालू</string>
+    <string name="notification_rules_sentence_when">जब मुझे इससे नोटिफ़िकेशन मिले</string>
+    <string name="notification_rules_sentence_that_contains">जिसमें यह हो</string>
+    <string name="notification_rules_sentence_then">तब</string>
+    <string name="notification_rules_any_app">कोई भी ऐप</string>
+    <string name="notification_rules_anything">कुछ भी</string>
+    <string name="notification_rules_contains_card">%1$s, कार्ड *%2$s</string>
+    <string name="notification_rules_pick_app_title">ऐप चुनें</string>
+    <string name="notification_rules_contains_label">टेक्स्ट में शामिल है</string>
+    <string name="notification_rules_contains_support">नोटिफ़िकेशन के शब्द, जैसे TDC Oro</string>
+    <string name="notification_rules_card_label">कार्ड के आख़िरी अंक</string>
+    <string name="notification_rules_card_support">आख़िरी 4 अंक, जैसे 2561</string>
+    <string name="notification_rules_action_title">क्या होना चाहिए?</string>
+    <string name="notification_rules_action_remind">मुझे घटाने की याद दिलाएं</string>
+    <string name="notification_rules_action_auto">लेन-देन अपने-आप सेव करें</string>
     <string name="settings_feature_experimental">एक्सपेरिमेंटल</string>
     <string name="settings_feature_state_on">चालू</string>
     <string name="settings_feature_state_off">बंद</string>
@@ -646,6 +724,8 @@
     <string name="budget_pill_exhausted_triple">%1$s, %2$s और %3$s का बजट खर्च हो गया है</string>
     <!-- Spend Budget Card -->
     <string name="spend_budget_card_spent_label">खर्च किया गया</string>
+    <string name="spend_budget_card_available_label">उपलब्ध</string>
+    <string name="spend_budget_card_toggle_action">खर्च और उपलब्ध के बीच बदलें</string>
     <string name="spend_budget_card_available_percent_format">उपलब्ध: %1$s%%</string>
     <!-- Categories Chart -->
     <string name="categories_chart_uncategorized">बिना कैटेगरी वाले</string>
