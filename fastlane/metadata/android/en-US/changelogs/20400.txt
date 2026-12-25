@@ -1,0 +1,3 @@
+- feat: add trusted host fingerprints for com.sameerasw.island
+- fix(wear): align Wear budget state calculations with phone metrics
+- feat: collapse category tag to icon when budget sign toggle is shown
