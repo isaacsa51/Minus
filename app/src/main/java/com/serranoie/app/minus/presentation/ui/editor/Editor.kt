@@ -116,6 +116,7 @@ import com.serranoie.app.minus.presentation.ui.editor.calculation.evaluateCalcul
 import com.serranoie.app.minus.presentation.ui.editor.category.CategoryLimitsUi
 import com.serranoie.app.minus.presentation.ui.editor.category.CategoryToolbar
 import com.serranoie.app.minus.presentation.ui.editor.category.EditableCategoryTag
+import com.serranoie.app.minus.presentation.ui.editor.category.shouldShowCategoryTagOnlyIcon
 import com.serranoie.app.minus.presentation.ui.editor.category.FocusController
 import com.serranoie.app.minus.presentation.ui.editor.category.NewCategoryTag
 import com.serranoie.app.minus.presentation.ui.editor.category.PocketTag
@@ -963,6 +964,10 @@ private fun EditingContent(
                                 .padding(bottom = 26.dp),
                         )
                     } else {
+                        val categoryTagOnlyIcon = shouldShowCategoryTagOnlyIcon(
+                            tagsCount = tags.size,
+                            hasBudgetSignToggle = onBudgetSignSelected != null,
+                        )
                         if (categoryGridModeEnabled) {
                             var isInlineNoteEditing by remember { mutableStateOf(false) }
                             var isInlineCategoryEditing by remember { mutableStateOf(false) }
@@ -1002,7 +1007,7 @@ private fun EditingContent(
                                             ) else m
                                         },
                                         extendWidth = toolbarWidth,
-                                        onlyIcon = false,
+                                        onlyIcon = categoryTagOnlyIcon,
                                         onEdit = { editing ->
                                             isInlineCategoryEditing = editing
                                             trackRowEditing(editing || isInlineNoteEditing)
@@ -1043,6 +1048,7 @@ private fun EditingContent(
                                 limits = limits,
                                 splitInput = input,
                                 currencyCode = currencyCode,
+                                categoryTagOnlyIcon = categoryTagOnlyIcon,
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(bottom = 26.dp)

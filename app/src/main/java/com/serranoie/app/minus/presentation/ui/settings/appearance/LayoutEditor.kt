@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import com.serranoie.app.minus.R
 import com.serranoie.app.minus.domain.model.PillAction
 import com.serranoie.app.minus.presentation.ui.editor.category.CategoryToolbar
+import com.serranoie.app.minus.presentation.ui.editor.category.shouldShowCategoryTagOnlyIcon
 import com.serranoie.app.minus.presentation.ui.editor.category.FocusController
 import com.serranoie.app.minus.presentation.ui.editor.category.NewCategoryTag
 import com.serranoie.app.minus.presentation.ui.settings.SettingsUiState
@@ -243,6 +244,10 @@ private fun CategoriesPreview(state: SettingsUiState) {
                     onHideCategoryGrid = { gridVisible = false },
                     modifier = Modifier.weight(1f),
                     startCategoryEdit = state.isCategoryPickerDirectPopupEnabled,
+                    categoryTagOnlyIcon = shouldShowCategoryTagOnlyIcon(
+                        tagsCount = tags.size,
+                        hasBudgetSignToggle = state.isBudgetSignToggleEnabled,
+                    ),
                 )
             }
         }

@@ -116,17 +116,11 @@ fun EditableNoteTag(
     ) {
         Row(
             modifier = Modifier
-                // Grow/shrink the pill smoothly between the collapsed chip and the full-width
-                // field instead of snapping. Anchored to the trailing edge so it expands
-                // leftwards from where the chip sat in the End-arranged toolbar.
                 .animateContentSize(
                     animationSpec = tween(durationMillis = 220, easing = EaseInOutQuad),
                     alignment = Alignment.CenterEnd,
                 )
                 .then(
-                    // While editing, take the full track so the field fills the row; the
-                    // horizontalScroll parent leaks unbounded width, so a plain widthIn cap
-                    // isn't enough to make the inner fillMaxWidth resolve.
                     if (isEdit && extendWidth > 0.dp) {
                         Modifier.width(extendWidth)
                     } else {
@@ -162,8 +156,6 @@ fun EditableNoteTag(
             AnimatedContent(
                 label = "openCloseNoteEditor",
                 targetState = isEdit,
-                // Just crossfade the chip label and the field; snap the container size so the
-                // pill's grow/shrink is owned once, by animateContentSize on the Row above.
                 transitionSpec = {
                     (fadeIn(tween(durationMillis = 180)) togetherWith
                         fadeOut(tween(durationMillis = 180)))

@@ -230,7 +230,7 @@ fun EditableCategoryTag(
                 Icon(
                     modifier = Modifier.size(20.dp),
                     imageVector = Icons.Rounded.Sell,
-                    contentDescription = null,
+                    contentDescription = if (onlyIcon && value.text.isEmpty()) placeholderLabel else null,
                 )
 
                 AnimatedVisibility(
@@ -238,7 +238,7 @@ fun EditableCategoryTag(
                     enter = scaleIn(tween(durationMillis = 150)),
                     exit = scaleOut(tween(durationMillis = 150)),
                 ) {
-                    if (onlyIcon) {
+                    if (onlyIcon && value.text.isEmpty()) {
                         Spacer(Modifier.width(12.dp))
                     } else {
                         Spacer(Modifier.width(4.dp))

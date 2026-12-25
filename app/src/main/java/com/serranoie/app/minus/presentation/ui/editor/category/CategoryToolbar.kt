@@ -96,6 +96,11 @@ class FocusController {
 }
 
 
+internal fun shouldShowCategoryTagOnlyIcon(
+    tagsCount: Int,
+    hasBudgetSignToggle: Boolean,
+): Boolean = hasBudgetSignToggle && tagsCount > 3
+
 @Composable
 fun CategoryToolbar(
     tags: List<String>,
@@ -120,6 +125,7 @@ fun CategoryToolbar(
     currencyCode: String = "USD",
     modifier: Modifier = Modifier,
     startCategoryEdit: Boolean = false,
+    categoryTagOnlyIcon: Boolean = false,
 ) {
     val localDensity = LocalDensity.current
 
@@ -254,7 +260,7 @@ fun CategoryToolbar(
                     onCommentUpdate = onCommentUpdate,
                     editorFocusController = editorFocusController,
                     extendWidth = toolbarWidth,
-                    onlyIcon = false,
+                    onlyIcon = categoryTagOnlyIcon,
                     onEdit = { editing ->
                         isCategoryEdit = editing
                         onEditingChanged(editing || isNoteEdit)

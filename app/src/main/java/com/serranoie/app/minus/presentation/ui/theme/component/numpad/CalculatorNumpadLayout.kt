@@ -6,12 +6,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Backspace
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Remove
@@ -21,6 +23,7 @@ import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
@@ -33,8 +36,10 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.serranoie.app.minus.R
+import com.serranoie.app.minus.presentation.ui.theme.MinusTheme
 import com.serranoie.app.minus.presentation.util.font.format.getFloatDivider
 import com.serranoie.app.minus.presentation.util.font.format.join
 import com.serranoie.app.minus.presentation.util.font.format.tryConvertStringToNumber
@@ -238,6 +243,60 @@ fun BudgetSignToggle(
                     contentDescription = null,
                     modifier = Modifier.size(ToggleButtonDefaults.IconSize),
                 )
+            }
+        }
+    }
+}
+
+@Preview(showBackground = true, widthDp = 393, heightDp = 420)
+@Composable
+private fun CalculatorNumpadLayoutPreview() {
+    MinusTheme {
+        Surface(modifier = Modifier.fillMaxSize()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 14.dp),
+            ) {
+                CalculatorNumpadLayout(
+                    editorState = EditorState(
+                        mode = EditMode.ADD,
+                        rawSpentValue = "123",
+                        stage = EditStage.EDIT_SPENT,
+                        currentSpent = "123",
+                        currentComment = "",
+                        editedTransaction = null,
+                    ),
+                    isCalculation = false,
+                    backspaceIcon = Icons.AutoMirrored.Rounded.Backspace,
+                    onNumberInput = {},
+                    onDotInput = {},
+                    onOperatorInput = {},
+                    onEqualsInput = {},
+                    onBackspace = {},
+                    onBackspaceLongPress = {},
+                    onDelete = {},
+                    onApply = {},
+                    onApplyLongPress = null,
+                    numberHintAnchorModifier = Modifier,
+                    applyHintAnchorModifier = Modifier,
+                )
+            }
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun BudgetSignTogglePreview() {
+    MinusTheme {
+        Surface {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                BudgetSignToggle(adding = false, onSelected = {})
+                BudgetSignToggle(adding = true, onSelected = {})
             }
         }
     }
