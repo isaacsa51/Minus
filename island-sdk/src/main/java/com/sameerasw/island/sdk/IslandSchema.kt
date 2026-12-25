@@ -10,11 +10,17 @@ object IslandSchema {
     const val META_SETTINGS_ACTIVITY = "com.sameerasw.island.provider.settings"
 
     const val DEFAULT_HOST_PACKAGE = "com.sameerasw.essentials"
+    const val ISLAND_HOST_PACKAGE = "com.sameerasw.island"
     val TRUSTED_HOST_FINGERPRINTS = mapOf(
         DEFAULT_HOST_PACKAGE to setOf(
             "85aa83a986206e5ba82d2f765c27cb1d14eb754b2150476fa4282aa15a0a1cea",
             "d12baa8855dd7c54044d720d6692ce4a1d1d958a0ca9648be100335b8def4a58",
             "cdee67de78f75fdb9d93e559922451a4b4c81b3e1d464da966e2a1a9258d472e",
+        ),
+        ISLAND_HOST_PACKAGE to setOf(
+            "ad31a3129a575c209f31311fbd468e1ee5934654d4779958a07cc228489040e7",
+            "f483412633ae5c9c1fadad55120b685cec2b67f208dc516f061d9f98ca7bcd6e",
+            "5a6818d35e4efeb1baa36862663c770da488a91553aa1bd25813e10391b465d4",
         ),
     )
     val ALLOWED_HOSTS = TRUSTED_HOST_FINGERPRINTS.keys
